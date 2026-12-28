@@ -50,7 +50,7 @@
         <div class="w-10 h-10 rounded-xl bg-sky-100 border-2 border-sky-300 flex items-center justify-center text-xl">📘</div>
         <div>
           <h1 class="text-lg sm:text-xl font-bold text-sky-900 leading-tight">三年級115上學期期末複習&amp;口試</h1>
-          <p class="text-xs text-slate-500">10-Q Oral Exam • Pre-Exam Listen &amp; Repeat • 10 Replayable Levels</p>
+          <p class="text-xs text-slate-500">10-Q Oral Exam • Levels 1–9 Open • Level 10 PK Unlocked After Oral</p>
         </div>
       </div>
 
@@ -76,7 +76,7 @@
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-sky-100 border-2 border-sky-300 text-3xl mb-3">👋</div>
         <h2 class="text-2xl font-bold text-sky-900">輸入班級座號即可登入</h2>
         <p class="text-slate-600 mt-1 text-sm sm:text-base">
-          考前可先做<strong>聽讀練習</strong>；到老師筆電完成 10 題口試並<strong>重新登入</strong>，即可解鎖 10 個複習關卡！
+          登入後即可直接遊玩<strong>關卡 1–9</strong>；完成 10 題口試後，即可解鎖<strong>關卡 10 雙人對戰</strong>！
         </p>
       </div>
 
@@ -105,7 +105,7 @@
         <div>
           <h2 class="text-xl sm:text-2xl font-bold text-sky-900">關卡地圖 Learning Map</h2>
           <p id="hubStatusText" class="text-slate-600 mt-1">
-            考前可先點「考前聽讀練習」熟悉題型；完成 10 題口試後重新登入，即可解鎖 10 個複習關卡！
+            關卡 1–9 已直接開放練習！完成「AI 期末口試小考（10 題）」後即可解鎖關卡 10 跨平板雙人對戰。
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -118,39 +118,21 @@
         </div>
       </div>
 
-      <!-- 考前聽讀練習 + 正式口試（10 題） -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="rounded-3xl bg-amber-50/80 border-2 border-amber-300 p-6 shadow-sm flex flex-col justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-white border-2 border-amber-300 flex items-center justify-center text-3xl shrink-0">🎧</div>
-            <div>
-              <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-xs font-bold mb-1">考前免費練習 • 不計分</div>
-              <h3 class="text-xl font-bold text-amber-950">考前聽讀練習（10 題模擬）</h3>
-              <p class="text-slate-700 mt-1 text-sm">
-                先看圖、聽語音、看參考句型並練習麥克風覆讀，熟悉 1–5 題句型與 6–10 題發音。
-              </p>
-            </div>
+      <!-- 正式口試（10 題） -->
+      <div class="rounded-3xl bg-gradient-to-r from-sky-50 to-emerald-50 border-2 border-sky-300 p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="flex items-start gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-white border-2 border-sky-300 flex items-center justify-center text-3xl shrink-0">🎤</div>
+          <div>
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-1">解鎖關卡 10 必過 • 10 題滿分 100</div>
+            <h3 class="text-2xl font-bold text-sky-950">AI 期末口試小考（共 10 題）</h3>
+            <p class="text-slate-700 mt-1 text-sm sm:text-base">
+              1–2 題：these / those 複數問答｜3 題：Do you like...?｜4–5 題：some 問答｜6–10 題：聽音選字＋覆讀
+            </p>
           </div>
-          <button onclick="startOralExam(true)" class="btn-mint rounded-2xl px-6 py-3 text-base font-bold text-emerald-950 w-full sm:w-auto self-end">
-            開始聽讀練習
-          </button>
         </div>
-
-        <div class="rounded-3xl bg-gradient-to-r from-sky-50 to-emerald-50 border-2 border-sky-300 p-6 shadow-sm flex flex-col justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-white border-2 border-sky-300 flex items-center justify-center text-3xl shrink-0">🎤</div>
-            <div>
-              <div class="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-1">正式口試 • 10 題滿分 100</div>
-              <h3 class="text-xl font-bold text-sky-950">AI 期末口試小考（共 10 題）</h3>
-              <p class="text-slate-700 mt-1 text-sm">
-                1–2 題：these / those 複數問答｜3 題：Do you like...?｜4–5 題：some 問答｜6–10 題：聽音選字＋覆讀
-              </p>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-2 justify-end">
-            <button onclick="startOralExam(false)" class="btn-warm rounded-2xl px-6 py-3 text-base font-bold text-amber-950">開始／重測口試</button>
-            <button id="btnViewResult" onclick="showOralSummary()" class="hidden btn-sky rounded-2xl px-4 py-3 text-base font-bold text-sky-950">查看成績與匯入</button>
-          </div>
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <button onclick="startOralExam()" class="btn-warm rounded-2xl px-7 py-3.5 text-lg font-bold text-amber-950 whitespace-nowrap">開始／重測口試</button>
+          <button id="btnViewResult" onclick="showOralSummary()" class="hidden btn-sky rounded-2xl px-5 py-3.5 text-lg font-bold text-sky-950 whitespace-nowrap">查看成績與匯入</button>
         </div>
       </div>
 
@@ -166,14 +148,14 @@
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
           <h3 class="text-xl font-bold text-slate-800">聽・說・讀・寫 10 大可重複挑戰關卡</h3>
-          <span id="unlockBadge" class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-bold">🔒 尚未解鎖</span>
+          <span id="unlockBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">🔓 關卡 1–9 已開放 ｜ 🔒 關卡 10 待口試解鎖</span>
         </div>
 
         <div id="gameCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
       </div>
     </section>
 
-    <!-- 3. 口試 / 聽讀練習畫面（10 題） -->
+    <!-- 3. 口試畫面（10 題） -->
     <section id="oralView" class="hidden max-w-3xl mx-auto space-y-5">
       <div class="flex items-center justify-between">
         <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">← 回關卡地圖</button>
@@ -188,7 +170,7 @@
       <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-6 sm:p-8 space-y-5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="oralModeBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-sm font-bold">正式口試</span>
+            <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-sm font-bold">正式口試</span>
             <span id="oralPartBadge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-sm font-bold">第 1 題</span>
           </div>
           <button onclick="playCurrentOralAudio()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-bold text-sm">🔊 播放題目語音</button>
@@ -196,12 +178,6 @@
 
         <h2 id="oralPromptText" class="text-2xl sm:text-3xl font-bold text-slate-900 text-center"></h2>
         <div id="oralImageBox" class="w-full max-w-md mx-auto rounded-2xl bg-sky-50/70 border-2 border-sky-200 p-4 flex items-center justify-center min-h-[170px]"></div>
-
-        <!-- 聽讀練習專用參考句型卡 -->
-        <div id="practiceModelBox" class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-4 text-center space-y-1">
-          <div class="text-xs font-bold text-emerald-700">📖 聽讀練習參考句型</div>
-          <div id="practiceModelText" class="text-lg font-bold text-emerald-950"></div>
-        </div>
 
         <!-- 第 3 題只答 No, I don't. 時跳出的提示 -->
         <div id="oralSpecialHint" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 text-center text-amber-950 font-bold text-base">
@@ -276,13 +252,13 @@
             <span class="text-2xl">📤</span>
             <div>
               <h3 class="text-lg font-bold text-emerald-950">匯入至「加分系統」U 欄（期末考口試）</h3>
-              <p class="text-sm text-emerald-800">完成匯入後，學生<strong>重新登入班級座號</strong>即可解鎖 10 大複習關卡與跨平板對戰！</p>
+              <p class="text-sm text-emerald-800">完成匯入後，學生即可解鎖<strong>關卡 10 跨平板雙人對戰</strong>，與其他口試考完的同學 PK！</p>
             </div>
           </div>
 
           <div class="flex flex-wrap gap-3">
             <button onclick="importToBonusSystem()" class="btn-mint rounded-2xl px-6 py-3 text-lg font-bold text-emerald-950">
-              ✅ 匯入至「加分系統」U 欄並解鎖 10 關
+              ✅ 匯入至「加分系統」U 欄並解鎖關卡 10
             </button>
             <button onclick="copySingleCSV()" class="px-4 py-3 rounded-2xl bg-white border-2 border-emerald-300 text-emerald-900 font-bold hover:bg-emerald-100">📋 複製單筆 CSV</button>
             <button onclick="downloadAllCSV()" class="px-4 py-3 rounded-2xl bg-white border-2 border-sky-300 text-sky-900 font-bold hover:bg-sky-50">💾 下載 CSV 總表</button>
@@ -291,7 +267,7 @@
         </div>
 
         <div class="flex justify-between pt-2">
-          <button onclick="startOralExam(false)" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">重新口試</button>
+          <button onclick="startOralExam()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">重新口試</button>
           <button onclick="goHome()" class="btn-sky rounded-xl px-6 py-2.5 font-bold text-sky-950">返回關卡地圖</button>
         </div>
       </div>
@@ -361,7 +337,7 @@
           我方：0 分 ｜ 對手：0 分
         </div>
         <div class="flex items-center justify-between">
-          <span id="pvpRoundText" class="font-bold text-sky-900">第 1 / 8 題</span>
+          <span id="pvpRoundText" class="font-bold text-sky-900">第 1 / 6 題</span>
           <button onclick="playPvpAudio()" class="px-4 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm">🔊 朗讀題目</button>
         </div>
         <h3 id="pvpQuestionText" class="text-2xl font-bold text-slate-900 text-center"></h3>
@@ -453,14 +429,13 @@
     function getBridgeKey() { return (localStorage.getItem(STORAGE_KEY_NAME) || DEFAULT_BRIDGE_KEY).trim(); }
 
     let currentStudent = null;
-    let isPracticeMode = false;
     let oralQuestions = [];
     let oralIndex = 0;
     let oralResults = [];
     let phonicsSelectedWord = '';
     let isRecording = false;
     let recognition = null;
-    let isUnlocked = false;
+    let isPvpUnlocked = false;
     let gameScores = {};
 
     const ITEM_VISUALS = {
@@ -492,10 +467,10 @@
       { id: 4, icon: '📖', skill: '讀（選擇）', title: '關卡 4：閱讀理解選擇題', desc: '多篇短文輪替選擇題' },
       { id: 5, icon: '✍️', skill: '寫', title: '關卡 5：看圖寫單字拼字', desc: '隨機抽圖拼字，可重複玩' },
       { id: 6, icon: '🗣️', skill: '說', title: '關卡 6：AI 角色扮演口說', desc: '情境互動完整回答' },
-      { id: 7, icon: '🌦️', skill: '聽・讀', title: '關卡 7：U1–U2 天氣情緒快答', desc: '聽音辨句，每次不同' },
+      { id: 7, icon: '🌦️', skill: '聽・讀', title: '關卡 7：發音聽辨進階', desc: '聽音辨字，每次不同' },
       { id: 8, icon: '🍔', skill: '讀・寫', title: '關卡 8：U3–U4 單複數與點餐', desc: 'these/those 與 some 實戰' },
       { id: 9, icon: '📝', skill: '聽・寫', title: '關卡 9：全冊綜合聽寫挑戰', desc: '隨機抽詞聽寫，可重複玩' },
-      { id: 10, icon: '⚔️', skill: '全能 PK', title: '關卡 10：跨平板雙人對戰', desc: '同題種子 PK 對戰' }
+      { id: 10, icon: '⚔️', skill: '全能 PK', title: '關卡 10：跨平板雙人對戰', desc: '口試過關限定 PK 對戰' }
     ];
 
     function studentKey(s = currentStudent) {
@@ -594,7 +569,7 @@
     function renderGameCards() {
       const grid = document.getElementById('gameCardsGrid');
       grid.innerHTML = GAMES_META.map(g => `
-        <div id="cardGame${g.id}" class="game-card rounded-3xl bg-white border-2 border-slate-200 p-4 flex flex-col justify-between shadow-sm">
+        <div id="cardGame${g.id}" class="game-card rounded-3xl bg-white border-2 border-sky-300 p-4 flex flex-col justify-between shadow-sm">
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-2xl">${g.icon}</span>
@@ -603,7 +578,7 @@
             <h4 class="text-base font-bold text-slate-900">${g.title}</h4>
             <p class="text-xs text-slate-600 mt-1">${g.desc}</p>
           </div>
-          <button onclick="openGame(${g.id})" class="game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold bg-slate-200 text-slate-500 cursor-not-allowed">🔒 待解鎖</button>
+          <button onclick="openGame(${g.id})" class="game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold btn-sky text-sky-950">進入關卡 →</button>
         </div>
       `).join('');
     }
@@ -688,7 +663,7 @@
       return await res.json();
     }
 
-    // 簡化登入：班級＋座號即可；若曾考完口試並重登，自動解鎖 10 關
+    // 簡化登入：班級＋座號即可；直接開放關卡 1–9，口試過關後解鎖關卡 10
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const cls = document.getElementById('inputClass').value.trim();
@@ -703,8 +678,7 @@
       document.getElementById('badgeText').textContent = `${cls}班 ${seat}號`;
       document.getElementById('studentBadge').classList.remove('hidden');
 
-      const examCompleted = !!(existing && (existing.completed || existing.imported));
-      isUnlocked = examCompleted;
+      isPvpUnlocked = !!(existing && (existing.completed || existing.imported));
       oralResults = (existing && existing.details) ? existing.details : [];
 
       await restoreGameProgressFromSheet(currentStudent);
@@ -712,7 +686,7 @@
       try {
         const lobby = await gasGet({ action: 'pvpLobby', cls, no: seat });
         if (lobby && lobby.ok && lobby.myExamDone) {
-          isUnlocked = true;
+          isPvpUnlocked = true;
           saveOralRecord(true, true);
         }
       } catch (err) {}
@@ -721,9 +695,9 @@
       updateHubUI();
       showView('hubView');
       showToast(
-        isUnlocked
-          ? `歡迎重登！${cls}班 ${seat}號 已解鎖 10 個複習關卡並恢復總分。`
-          : `歡迎 ${cls}班 ${seat}號！可先做聽讀練習，考完口試重登即可解鎖 10 關。`,
+        isPvpUnlocked
+          ? `歡迎 ${cls}班 ${seat}號！關卡 1–10 已全部解鎖。`
+          : `歡迎 ${cls}班 ${seat}號！關卡 1–9 已開放，口試過關後解鎖關卡 10。`,
         'success'
       );
     });
@@ -731,7 +705,7 @@
     function logoutStudent() {
       stopPvpPolling();
       currentStudent = null;
-      isUnlocked = false;
+      isPvpUnlocked = false;
       oralResults = [];
       gameScores = {};
       document.getElementById('studentBadge').classList.add('hidden');
@@ -747,49 +721,58 @@
       const pill = document.getElementById('oralScorePill');
       const btnResult = document.getElementById('btnViewResult');
       const unlockBadge = document.getElementById('unlockBadge');
-      const cards = document.querySelectorAll('.game-card');
+      const card10 = document.getElementById('cardGame10');
 
       if (rec) {
         pill.textContent = `口試：${rec.score} 分 ${rec.imported ? '(已匯入U欄)' : '(已完成)'}`;
         btnResult.classList.remove('hidden');
       } else {
-        pill.textContent = isUnlocked ? 'U 欄已登錄（已解鎖）' : '口試：尚未完成';
+        pill.textContent = isPvpUnlocked ? 'U 欄已登錄（已解鎖關卡 10）' : '口試：尚未完成';
         btnResult.classList.add('hidden');
       }
 
       renderGameStats();
 
-      if (isUnlocked) {
-        unlockBadge.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold';
-        unlockBadge.textContent = '🔓 已解鎖全部 10 關';
-        document.getElementById('hubStatusText').textContent = '太棒了！已完成口試並重新登入，10 大關卡已解鎖，可重複挑戰刷高分！';
-        cards.forEach(c => {
-          c.classList.remove('locked-card');
-          c.classList.add('border-sky-300');
-          const btn = c.querySelector('.game-launch-btn');
-          btn.className = 'game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold btn-sky text-sky-950';
-          btn.textContent = '進入關卡 →';
-        });
-      } else {
-        unlockBadge.className = 'px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-bold';
-        unlockBadge.textContent = '🔒 尚未解鎖';
-        document.getElementById('hubStatusText').textContent = '考前可先做「聽讀練習」；到老師筆電完成 10 題口試後重新登入，即可解鎖 10 關！';
-        cards.forEach(c => {
-          c.classList.add('locked-card');
-          c.classList.remove('border-sky-300');
-          const btn = c.querySelector('.game-launch-btn');
-          btn.className = 'game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold bg-slate-200 text-slate-500 cursor-not-allowed';
-          btn.textContent = '🔒 待解鎖';
-        });
+      // 關卡 1–9 永遠開放
+      for (let i = 1; i <= 9; i++) {
+        const c = document.getElementById(`cardGame${i}`);
+        if (!c) continue;
+        c.classList.remove('locked-card');
+        c.classList.add('border-sky-300');
+        const btn = c.querySelector('.game-launch-btn');
+        btn.className = 'game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold btn-sky text-sky-950';
+        btn.textContent = '進入關卡 →';
+      }
+
+      // 只有關卡 10 依口試過關狀態鎖定／解鎖
+      if (card10) {
+        const btn10 = card10.querySelector('.game-launch-btn');
+        if (isPvpUnlocked) {
+          card10.classList.remove('locked-card', 'border-slate-200');
+          card10.classList.add('border-emerald-400');
+          btn10.className = 'game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold btn-mint text-emerald-950';
+          btn10.textContent = '進入對戰 →';
+          unlockBadge.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold';
+          unlockBadge.textContent = '🔓 已解鎖全部 10 關（含雙人對戰）';
+          document.getElementById('hubStatusText').textContent = '太棒了！你已完成口試，關卡 1–10 全部開放，可與其他口試考完的同學 PK！';
+        } else {
+          card10.classList.add('locked-card', 'border-slate-200');
+          card10.classList.remove('border-emerald-400', 'border-sky-300');
+          btn10.className = 'game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold bg-slate-200 text-slate-500 cursor-not-allowed';
+          btn10.textContent = '🔒 待口試過關解鎖';
+          unlockBadge.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold';
+          unlockBadge.textContent = '🔓 關卡 1–9 已開放 ｜ 🔒 關卡 10 待口試解鎖';
+          document.getElementById('hubStatusText').textContent = '關卡 1–9 已直接開放練習！完成「AI 期末口試小考（10 題）」後即可解鎖關卡 10 跨平板雙人對戰。';
+        }
       }
     }
 
-    // ==================== 10 題口試 / 聽讀練習題庫 ====================
+    // ==================== 10 題口試題庫 ====================
     function generateOralQuestions() {
-      const item1 = pickRandom(U3_ITEMS); // 近處
-      const item2 = pickRandom(U3_ITEMS.filter(x => x !== item1)); // 遠處（與第1題不同）
-      const item3 = pickRandom(U3_ITEMS); // Do you like
-      const item4 = pickRandom(U4_ITEMS); // Do you want some
+      const item1 = pickRandom(U3_ITEMS);
+      const item2 = pickRandom(U3_ITEMS.filter(x => x !== item1));
+      const item3 = pickRandom(U3_ITEMS);
+      const item4 = pickRandom(U4_ITEMS);
       const phonics5 = shuffle(PHONICS_12).slice(0, 5);
 
       const list = [
@@ -797,36 +780,31 @@
           no: 1, type: 'these', maxScore: 10, target: item1,
           prompt: 'What are these?', audio: 'What are these?',
           svg: buildPromptSVG(item1, 'near'),
-          partLabel: '第 1 題 • 近處複數問答（10 分）',
-          model: `They're ${item1}.`
+          partLabel: '第 1 題 • 近處複數問答（10 分）'
         },
         {
           no: 2, type: 'those', maxScore: 10, target: item2,
           prompt: 'What are those?', audio: 'What are those?',
           svg: buildPromptSVG(item2, 'far'),
-          partLabel: '第 2 題 • 遠處複數問答（10 分）',
-          model: `They're ${item2}.`
+          partLabel: '第 2 題 • 遠處複數問答（10 分）'
         },
         {
           no: 3, type: 'like', maxScore: 10, target: item3,
           prompt: `Do you like ${item3}?`, audio: `Do you like ${item3}?`,
           svg: buildPromptSVG(item3),
-          partLabel: '第 3 題 • 喜好回答（10 分）',
-          model: `Yes, I do. / No, I don't. I like ${item3}.`
+          partLabel: '第 3 題 • 喜好回答（10 分）'
         },
         {
           no: 4, type: 'want', maxScore: 10, target: item4,
           prompt: `Do you want some ${item4}?`, audio: `Do you want some ${item4}?`,
           svg: buildPromptSVG(item4),
-          partLabel: '第 4 題 • 飲食需求（10 分）',
-          model: `Yes, I do. / No, I don't.`
+          partLabel: '第 4 題 • 飲食需求（10 分）'
         },
         {
           no: 5, type: 'pizza_cake', maxScore: 10, target: 'cake',
           prompt: 'Do you want some pizza?', audio: 'Do you want some pizza?',
           svg: buildPromptSVG('cake'),
-          partLabel: '第 5 題 • 替換表達（10 分）',
-          model: `No, we don't. We want some cake.`
+          partLabel: '第 5 題 • 替換表達（10 分）'
         }
       ];
 
@@ -838,16 +816,14 @@
           prompt: `Listen, choose, and repeat!（第 ${6 + idx} 題）`,
           audio: word,
           svg: `<div class="text-center py-4"><div class="text-5xl mb-2">🎧</div><p class="text-slate-600 font-bold">請聽音檔選出單字，並覆讀一遍</p></div>`,
-          partLabel: `第 ${6 + idx} 題 • 聽音選字＋覆讀（10 分）`,
-          model: `聽選 ${word}，並覆讀 "${word}"`
+          partLabel: `第 ${6 + idx} 題 • 聽音選字＋覆讀（10 分）`
         });
       });
 
       return list;
     }
 
-    function startOralExam(practice = false) {
-      isPracticeMode = !!practice;
+    function startOralExam() {
       oralQuestions = generateOralQuestions();
       oralIndex = 0;
       oralResults = [];
@@ -861,24 +837,12 @@
 
       document.getElementById('oralProgressText').textContent = `第 ${q.no} / 10 題`;
       document.getElementById('oralProgressBar').style.width = `${(q.no / 10) * 100}%`;
-      document.getElementById('oralModeBadge').textContent = isPracticeMode ? '考前聽讀練習（不計分）' : '正式口試';
-      document.getElementById('oralModeBadge').className = isPracticeMode
-        ? 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold'
-        : 'px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-sm font-bold';
       document.getElementById('oralPartBadge').textContent = q.partLabel;
       document.getElementById('oralPromptText').textContent = q.prompt;
       document.getElementById('oralImageBox').innerHTML = q.svg;
       document.getElementById('oralTextInput').value = '';
       document.getElementById('oralSpecialHint').classList.add('hidden');
       document.getElementById('oralFeedbackBox').classList.add('hidden');
-
-      const practiceBox = document.getElementById('practiceModelBox');
-      if (isPracticeMode) {
-        practiceBox.classList.remove('hidden');
-        document.getElementById('practiceModelText').textContent = q.model;
-      } else {
-        practiceBox.classList.add('hidden');
-      }
 
       const phonicsArea = document.getElementById('phonicsChoiceArea');
       const speakingLabel = document.getElementById('speakingStepLabel');
@@ -948,7 +912,6 @@
         return;
       }
 
-      // 第 3 題：若只回答 No, I don't.，跳出 I like _______. 提示並請再答一次
       if (q.type === 'like' && /^(no\s*,?\s*i\s*don'?t|no)$/i.test(raw)) {
         document.getElementById('hintLikeExample').textContent = `I like ${q.target}.`;
         document.getElementById('oralSpecialHint').classList.remove('hidden');
@@ -1003,8 +966,8 @@
 
       const box = document.getElementById('oralFeedbackBox');
       box.className = `rounded-2xl p-4 border-2 space-y-2 ${isPass ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'}`;
-      document.getElementById('feedbackTitle').textContent = isPracticeMode ? '🎧 聽讀練習回饋' : (isPass ? '🌟 表現優異！' : '💪 繼續加油！');
-      document.getElementById('feedbackScore').textContent = isPracticeMode ? '練習不計分' : `${score} / ${q.maxScore} 分`;
+      document.getElementById('feedbackTitle').textContent = isPass ? '🌟 表現優異！' : '💪 繼續加油！';
+      document.getElementById('feedbackScore').textContent = `${score} / ${q.maxScore} 分`;
       document.getElementById('feedbackMessage').textContent = feedback;
       box.classList.remove('hidden');
     }
@@ -1014,14 +977,9 @@
         oralIndex++;
         renderOralQuestion();
       } else {
-        if (isPracticeMode) {
-          showToast('考前聽讀練習完成！正式考試時請點「開始／重測口試」。', 'success');
-          goHome();
-        } else {
-          saveOralRecord(false, true);
-          isUnlocked = true;
-          showOralSummary();
-        }
+        saveOralRecord(false, true);
+        isPvpUnlocked = true;
+        showOralSummary();
       }
     }
 
@@ -1084,7 +1042,7 @@
       if (n > maxScore) n = maxScore;
       oralResults[index].score = n;
       document.getElementById('summaryTotalScore').textContent = getCurrentOralTotal();
-      saveOralRecord(isUnlocked, true);
+      saveOralRecord(isPvpUnlocked, true);
     }
 
     async function importToBonusSystem() {
@@ -1104,13 +1062,13 @@
         gasOk = !!(res && res.ok);
       } catch (err) { gasOk = false; }
 
-      isUnlocked = true;
+      isPvpUnlocked = true;
       saveOralRecord(true, true);
       updateHubUI();
       msgEl.textContent = gasOk
-        ? `✅ 已成功寫入加分系統 U 欄（${total} 分），重新登入即可進入 10 大關卡與跨平板對戰！`
-        : `⚠️ 本機已記錄並解鎖（${total} 分），重新登入即可進入 10 大關卡（若需雲端 U 欄請確認 GAS 設定）。`;
-      showToast(gasOk ? '🎉 匯入 U 欄成功！' : '已解鎖本機 10 關', gasOk ? 'success' : 'warn');
+        ? `✅ 已成功寫入加分系統 U 欄（${total} 分），關卡 10 跨平板對戰已解鎖！`
+        : `⚠️ 本機已記錄並解鎖關卡 10（${total} 分），若需雲端 U 欄請確認 GAS 設定。`;
+      showToast(gasOk ? '🎉 匯入 U 欄成功！' : '已解鎖關卡 10', gasOk ? 'success' : 'warn');
     }
 
     function copySingleCSV() {
@@ -1206,18 +1164,24 @@
     function clearAllRecords() {
       localStorage.removeItem(STORAGE_RECORDS_KEY);
       localStorage.removeItem(STORAGE_GAMES_KEY);
-      isUnlocked = false;
+      isPvpUnlocked = false;
       gameScores = {};
       openTeacherModal();
       updateHubUI();
     }
 
-    // ==================== 10 大關卡引擎 ====================
+    // ==================== 10 大關卡引擎（關卡 1–9 直接開放，關卡 10 需口試過關） ====================
     let stageMode = 1, stageIdx = 0, stageScore = 0, stageItems = [], puzzleSelected = [];
 
     function openGame(num) {
-      if (!isUnlocked) { showToast('請先完成 10 題口試並重新登入後才能解鎖喔！', 'warn'); return; }
-      if (num === 10) { startGame4Lobby(); return; }
+      if (num === 10) {
+        if (!isPvpUnlocked) {
+          showToast('關卡 10 雙人對戰需完成 10 題口試並過關後才能解鎖喔！', 'warn');
+          return;
+        }
+        startGame4Lobby();
+        return;
+      }
       stageMode = num;
       stageIdx = 0;
       stageScore = 0;
@@ -1411,7 +1375,7 @@
       rec.start();
     }
 
-    // ==================== 關卡 10：跨平板雙人對戰 ====================
+    // ==================== 關卡 10：跨平板同題種子對戰 ====================
     const PVP_BANK = [
       { q: 'What are these? (apples)', audio: 'What are these?', ans: "They're apples.", opts: ["They're apples.", "It's apples.", "It's apple."] },
       { q: 'Do you like bananas?', audio: 'Do you like bananas?', ans: 'Yes, I do.', opts: ['Yes, I do.', 'Yes, I am.', 'No, I am not.'] },
@@ -1438,6 +1402,11 @@
       try {
         const d = await gasGet({ action: 'pvpLobby', cls: currentStudent.cls, no: currentStudent.seat, roomId: pvpState.roomId || '' });
         if (!d || !d.ok) return;
+        if (!d.myExamDone) {
+          document.getElementById('pvpLobbyStatus').textContent = '尚未偵測到 U 欄口試成績';
+          document.getElementById('pvpOnlineList').innerHTML = '<div class="text-rose-600 font-bold">請先完成口試並匯入 U 欄「期末考口試」後再進入對戰！</div>';
+          return;
+        }
         document.getElementById('pvpLobbyStatus').textContent = '已連線大廳（每 3 秒同步）';
         const others = (d.online || []).filter(p => Number(p.no) !== Number(currentStudent.seat));
         document.getElementById('pvpOnlineList').innerHTML = others.length
@@ -1446,7 +1415,7 @@
                 <span class="font-bold text-slate-800">${p.no} 號 ${p.name}</span>
                 <button onclick="sendPvpInvite(${p.no})" class="btn-warm px-4 py-2 rounded-xl font-bold text-amber-950">邀請對戰</button>
               </div>`).join('')
-          : '<div class="text-slate-500 text-sm">目前沒有其他同學在線喔！</div>';
+          : '<div class="text-slate-500 text-sm">目前沒有其他已考完口試的同學在線喔！</div>';
 
         if (!pvpState.roomId && Array.isArray(d.invites) && d.invites.length) {
           const inv = d.invites[d.invites.length - 1];
