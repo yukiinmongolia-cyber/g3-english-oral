@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三年級115上學期期末複習&amp;口試（U1–U4 全冊）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: Arial, "DFKai-SB", "BiauKai", "標楷體", serif;
+      background-color: #f4f9ff;
+      color: #1e293b;
+    }
+    .btn-warm {
+      background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+      border: 2px solid #eab308;
+      box-shadow: 0 4px 0 #ca8a04;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-warm:active { transform: translateY(3px); box-shadow: 0 1px 0 #ca8a04; }
+    .btn-mint {
+      background: linear-gradient(180deg, #6ee7b7 0%, #34d399 100%);
+      border: 2px solid #10b981;
+      box-shadow: 0 4px 0 #059669;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-mint:active { transform: translateY(3px); box-shadow: 0 1px 0 #059669; }
+    .btn-sky {
+      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%);
+      border: 2px solid #0ea5e9;
+      box-shadow: 0 4px 0 #0284c7;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-sky:active { transform: translateY(3px); box-shadow: 0 1px 0 #0284c7; }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .recording-pulse { animation: pulse-ring 1.2s infinite; }
+    .locked-card { filter: grayscale(0.65); opacity: 0.78; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-white/95 backdrop-blur border-b-2 border-sky-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-sky-100 border-2 border-sky-300 flex items-center justify-center text-xl">📘</div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-sky-900 leading-tight">三年級115上學期期末複習&amp;口試</h1>
+          <p class="text-xs text-slate-500">Here we go 3 (U3–U4 → U1–U2) • 20-Q Oral &amp; 10 Replayable Levels</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="studentBadge" class="hidden px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold flex items-center gap-2">
+          <span id="badgeText"></span>
+          <button onclick="logoutStudent()" class="text-xs underline text-emerald-700 hover:text-emerald-900 ml-1">切換</button>
+        </div>
+        <button onclick="openTeacherModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-sm font-bold flex items-center gap-1.5 transition">
+          <span>⚙️</span> 教師專區
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[90%] rounded-2xl px-4 py-3 shadow-lg border-2 text-center font-bold text-base"></div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- 1. 登入畫面 -->
+    <section id="loginView" class="max-w-lg mx-auto bg-white rounded-3xl shadow-md border-2 border-sky-200 p-6 sm:p-8 mt-4">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-sky-100 border-2 border-sky-300 text-3xl mb-3">👋</div>
+        <h2 class="text-2xl font-bold text-sky-900">歡迎來到全冊期末複習闖關！</h2>
+        <p class="text-slate-600 mt-1 text-sm sm:text-base">完成 20 題整冊口試並匯入 U 欄後，即可解鎖 10 大可重複挑戰關卡；登入會自動同步並恢復關卡總分。</p>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">班級 Class</label>
+            <input id="inputClass" type="text" placeholder="例：304" required
+              class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-lg" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">座號 Number</label>
+            <input id="inputSeat" type="number" min="1" max="60" placeholder="例：12" required
+              class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-lg" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">姓名 Name</label>
+          <input id="inputName" type="text" placeholder="請輸入中文或英文姓名" required
+            class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-lg" />
+        </div>
+        <button type="submit" class="w-full btn-warm rounded-2xl py-3.5 text-xl font-bold text-amber-950 mt-2">
+          開始挑戰 Start!
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. 大廳／關卡選擇 -->
+    <section id="hubView" class="hidden space-y-6">
+      <div id="hubBanner" class="rounded-3xl bg-white border-2 border-sky-200 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-sky-900">關卡地圖 Learning Map（U3–U4 優先 → U1–U2）</h2>
+          <p id="hubStatusText" class="text-slate-600 mt-1">
+            請先完成「AI 整冊口試小考（20 題）」並將成績匯入至「加分系統」U 欄後，即可解鎖全部 10 關！
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <div id="oralScorePill" class="px-4 py-2 rounded-2xl bg-sky-50 border-2 border-sky-200 text-sky-800 font-bold text-sm sm:text-base whitespace-nowrap">
+            口試：尚未完成
+          </div>
+          <div id="gameTotalPill" class="px-4 py-2 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 font-bold text-sm sm:text-base whitespace-nowrap">
+            10 關累計總分：0
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-gradient-to-r from-sky-50 to-emerald-50 border-2 border-sky-300 p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="flex items-start gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-white border-2 border-sky-300 flex items-center justify-center text-3xl shrink-0">🎤</div>
+          <div>
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-1">必過關卡 • 滿分 100 分</div>
+            <h3 class="text-2xl font-bold text-sky-950">AI 整冊口試小考（共 20 題）</h3>
+            <p class="text-slate-700 mt-1 text-sm sm:text-base">
+              1–8 題：U3–U4 優先（每題 5 分，共 40 分）｜9–12 題：U1–U2 接續（每題 8 分，共 32 分）<br class="hidden sm:inline" />
+              13–20 題：全冊自然發音聽辨＋覆讀（每題 3.5 分，共 28 分；已排除 Are you OK? / watch out!）
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <button onclick="startOralExam()" class="btn-warm rounded-2xl px-7 py-3.5 text-lg font-bold text-amber-950 whitespace-nowrap">開始／重測口試</button>
+          <button id="btnViewResult" onclick="showOralSummary()" class="hidden btn-sky rounded-2xl px-5 py-3.5 text-lg font-bold text-sky-950 whitespace-nowrap">查看成績與匯入</button>
+        </div>
+      </div>
+
+      <!-- 10 關得分統計明細 -->
+      <div class="rounded-3xl bg-white border-2 border-amber-200 p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-amber-950">🏆 10 關得分統計（自動同步 Google Sheet 分頁）</h3>
+          <span id="syncStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">本機／雲端待同步</span>
+        </div>
+        <div id="gameStatsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-sm"></div>
+      </div>
+
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+          <h3 class="text-xl font-bold text-slate-800">聽・說・讀・寫 10 大可重複挑戰關卡</h3>
+          <span id="unlockBadge" class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-bold">🔒 尚未解鎖</span>
+        </div>
+
+        <div id="gameCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 3. AI 口試小考（20 題） -->
+    <section id="oralView" class="hidden max-w-3xl mx-auto space-y-5">
+      <div class="flex items-center justify-between">
+        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">← 回關卡地圖</button>
+        <div class="text-right">
+          <span id="oralProgressText" class="font-bold text-sky-900 text-lg">第 1 / 20 題</span>
+          <div class="w-44 h-2.5 bg-sky-100 rounded-full overflow-hidden mt-1 border border-sky-200">
+            <div id="oralProgressBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 5%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span id="oralPartBadge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-sm font-bold">Part 1 • U3–U4 優先</span>
+          <button onclick="playCurrentOralAudio()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-bold text-sm">🔊 播放題目語音</button>
+        </div>
+        <h2 id="oralPromptText" class="text-2xl sm:text-3xl font-bold text-slate-900 text-center"></h2>
+        <div id="oralImageBox" class="w-full max-w-md mx-auto rounded-2xl bg-sky-50/70 border-2 border-sky-200 p-4 flex items-center justify-center min-h-[170px]"></div>
+
+        <div id="oralSpecialHint" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 text-center text-amber-950 font-bold text-base">
+          💡 提示：請用完整句型回答（例如：<code>Yes, I do.</code>、<code>No, I don't. I like bananas.</code> 或 <code>It's sunny and hot.</code>）。
+        </div>
+
+        <div id="phonicsChoiceArea" class="hidden space-y-3">
+          <p class="text-center font-bold text-slate-700">步驟 1：聽音檔，點選你聽到的正確單字</p>
+          <div id="phonicsOptions" class="grid grid-cols-2 gap-3 max-w-sm mx-auto"></div>
+        </div>
+
+        <div id="speakingInputArea" class="space-y-4 pt-2 border-t border-slate-100">
+          <p id="speakingStepLabel" class="text-center font-bold text-slate-700">請按下麥克風語音轉文字，或在下方文字框輸入你的答案：</p>
+          <div class="flex items-center justify-center">
+            <button id="btnMic" type="button" onclick="toggleSpeechRecognition()" class="btn-sky rounded-2xl px-6 py-3 text-lg font-bold text-sky-950 flex items-center gap-2">
+              <span id="micIcon">🎤</span> <span id="micLabel">按一下開始說話</span>
+            </button>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 max-w-xl mx-auto">
+            <input id="oralTextInput" type="text" placeholder="語音轉文字結果／備用輸入框（例：They're apples.）"
+              class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-lg" />
+            <button onclick="evaluateOralAnswer()" class="btn-mint rounded-xl px-6 py-3 font-bold text-emerald-950 whitespace-nowrap">送出評分</button>
+          </div>
+        </div>
+
+        <div id="oralFeedbackBox" class="hidden rounded-2xl p-4 border-2 space-y-2">
+          <div class="flex items-center justify-between">
+            <span id="feedbackTitle" class="font-bold text-lg"></span>
+            <span id="feedbackScore" class="px-3 py-1 rounded-full bg-white font-bold text-base border"></span>
+          </div>
+          <p id="feedbackMessage" class="text-slate-700"></p>
+          <div class="text-right pt-2">
+            <button onclick="nextOralQuestion()" class="btn-warm rounded-xl px-6 py-2.5 font-bold text-amber-950">下一題 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 口試成績總表與匯入 U 欄 -->
+    <section id="oralSummaryView" class="hidden max-w-4xl mx-auto space-y-5">
+      <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-slate-100 pb-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-sky-900">🎉 口試成績總表（20 題）</h2>
+            <p id="summaryStudentInfo" class="text-slate-600 mt-1 text-base"></p>
+          </div>
+          <div class="text-center px-6 py-3 rounded-2xl bg-sky-50 border-2 border-sky-300">
+            <div class="text-xs font-bold text-sky-700">期末考口試總分</div>
+            <div id="summaryTotalScore" class="text-4xl font-bold text-sky-950">0</div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sky-50 text-sky-900 border-b-2 border-sky-200">
+                <th class="p-3 rounded-tl-xl">題號</th>
+                <th class="p-3">單元／類型</th>
+                <th class="p-3">學生作答</th>
+                <th class="p-3">AI 回饋</th>
+                <th class="p-3 text-center rounded-tr-xl">分數（可微調）</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody" class="divide-y divide-slate-100 text-sm sm:text-base"></tbody>
+          </table>
+        </div>
+
+        <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-5 space-y-4">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">📤</span>
+            <div>
+              <h3 class="text-lg font-bold text-emerald-950">匯入至「加分系統」U 欄（期末考口試）</h3>
+              <p class="text-sm text-emerald-800">完成匯入後，系統會寫入 Google Sheet U 欄並<strong>立即解鎖 10 大複習關卡與跨平板對戰</strong>！</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button onclick="importToBonusSystem()" class="btn-mint rounded-2xl px-6 py-3 text-lg font-bold text-emerald-950">
+              ✅ 匯入至「加分系統」U 欄並解鎖 10 關
+            </button>
+            <button onclick="copySingleCSV()" class="px-4 py-3 rounded-2xl bg-white border-2 border-emerald-300 text-emerald-900 font-bold hover:bg-emerald-100">📋 複製單筆 CSV</button>
+            <button onclick="downloadAllCSV()" class="px-4 py-3 rounded-2xl bg-white border-2 border-sky-300 text-sky-900 font-bold hover:bg-sky-50">💾 下載 CSV 總表</button>
+          </div>
+          <p id="importStatusMsg" class="text-sm font-bold text-emerald-800 hidden"></p>
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <button onclick="startOralExam()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">重新口試</button>
+          <button onclick="goHome()" class="btn-sky rounded-xl px-6 py-2.5 font-bold text-sky-950">返回關卡地圖</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 通用關卡容器（關卡 1–9，每次進入隨機抽題可重複玩） -->
+    <section id="gameStageView" class="hidden max-w-3xl mx-auto space-y-5">
+      <div class="flex items-center justify-between">
+        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 font-bold text-slate-700">← 回地圖</button>
+        <div class="flex items-center gap-2">
+          <span id="stageSkillBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-sm">技能</span>
+          <div class="px-4 py-1.5 rounded-full bg-sky-100 text-sky-900 font-bold" id="stageScore">分數：0</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border-2 border-sky-200 p-6 sm:p-8 shadow-md space-y-5 text-center">
+        <h2 id="stageTitle" class="text-2xl font-bold text-sky-900"></h2>
+        <p id="stageProgress" class="text-slate-600 font-bold"></p>
+
+        <div id="stagePassageBox" class="hidden text-left rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 text-slate-800 leading-relaxed text-base sm:text-lg"></div>
+        <div id="stageVisualBox" class="max-w-xs mx-auto"></div>
+
+        <div id="stageAudioWrap" class="hidden">
+          <button onclick="playStageAudio()" class="btn-warm rounded-2xl px-7 py-3 text-lg font-bold text-amber-950">🔊 播放語音</button>
+        </div>
+
+        <h3 id="stageQuestion" class="text-2xl font-bold text-slate-900"></h3>
+        <div id="stageOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto"></div>
+
+        <div id="stagePuzzleArea" class="hidden space-y-3">
+          <div id="puzzleAnswerBox" class="min-h-[58px] p-3 rounded-2xl border-2 border-dashed border-sky-300 bg-slate-50 flex flex-wrap gap-2 justify-center items-center"></div>
+          <div id="puzzlePoolBox" class="flex flex-wrap gap-2 justify-center"></div>
+          <div class="flex justify-center gap-3 pt-1">
+            <button onclick="clearPuzzle()" class="px-5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 font-bold text-slate-700">重排</button>
+            <button onclick="submitPuzzle()" class="btn-mint rounded-xl px-6 py-2 font-bold text-emerald-950">送出檢查</button>
+          </div>
+        </div>
+
+        <div id="stageInputArea" class="hidden max-w-lg mx-auto space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="stageTextInput" type="text" placeholder="請輸入英文單字或句子..."
+              class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-lg" />
+            <button onclick="submitStageText()" class="btn-mint rounded-xl px-6 py-3 font-bold text-emerald-950">送出</button>
+          </div>
+          <button id="stageMicBtn" type="button" onclick="toggleStageMic()" class="hidden btn-sky rounded-xl px-5 py-2 font-bold text-sky-950">🎤 語音輸入</button>
+        </div>
+
+        <div id="stageFeedback" class="font-bold text-lg min-h-[30px]"></div>
+      </div>
+    </section>
+
+    <!-- 6. 關卡 10：跨平板雙人對戰 -->
+    <section id="game4View" class="hidden max-w-3xl mx-auto space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <button onclick="leavePvpToHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 font-bold text-slate-700">← 回地圖</button>
+        <div id="pvpLobbyStatus" class="text-sm font-bold text-sky-800 bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-full">連線中...</div>
+      </div>
+
+      <div id="pvpLobbyPanel" class="bg-white rounded-3xl border-2 border-sky-200 p-6 shadow-md space-y-4">
+        <h2 class="text-2xl font-bold text-sky-900">⚔️ 關卡 10：跨平板雙人對戰大廳</h2>
+        <p class="text-slate-600 text-sm">只顯示「已考完口試並匯入 U 欄」且目前在線的同班同學。點選「邀請對戰」即可在各自平板開戰！</p>
+        <div id="pvpOnlineList" class="space-y-2">讀取在線名單中...</div>
+      </div>
+
+      <div id="pvpBattlePanel" class="hidden bg-white rounded-3xl border-2 border-emerald-300 p-6 shadow-md space-y-5">
+        <div id="pvpScoreBar" class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 px-4 py-3 text-center font-bold text-lg text-emerald-950">
+          我方：0 分 ｜ 對手：0 分
+        </div>
+        <div class="flex items-center justify-between">
+          <span id="pvpRoundText" class="font-bold text-sky-900">第 1 / 8 題</span>
+          <button onclick="playPvpAudio()" class="px-4 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm">🔊 朗讀題目</button>
+        </div>
+        <h3 id="pvpQuestionText" class="text-2xl font-bold text-slate-900 text-center"></h3>
+        <div id="pvpOptions" class="grid grid-cols-1 gap-3 max-w-lg mx-auto"></div>
+        <div id="pvpFeedback" class="text-center font-bold text-lg min-h-[28px]"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 教師專區 Modal -->
+  <div id="teacherModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border-2 border-sky-200 space-y-6">
+      <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+        <h2 class="text-2xl font-bold text-sky-900">⚙️ 教師專區／學生答題明細與 U 欄串接</h2>
+        <button onclick="closeTeacherModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-lg">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 space-y-3">
+        <label class="block font-bold text-sky-950">Google Apps Script Web App URL</label>
+        <input id="gasUrlInput" type="url" class="w-full px-4 py-2 rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm" />
+        <label class="block font-bold text-sky-950">BRIDGE_KEY 密碼</label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="bridgeKeyInput" type="text" class="flex-1 px-4 py-2 rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm" />
+          <button onclick="saveGasConfig()" class="btn-sky rounded-xl px-5 py-2 font-bold text-sky-950 whitespace-nowrap">儲存設定</button>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-800">已完成口試學生名單（點按學生可查看逐題答題狀況）</h3>
+          <div class="flex gap-2">
+            <button onclick="downloadAllCSV()" class="btn-mint rounded-xl px-4 py-2 text-sm font-bold text-emerald-950">💾 一鍵匯出 CSV</button>
+            <button onclick="clearAllRecords()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-sm font-bold">清除紀錄</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-3">班級</th>
+                <th class="p-3">座號</th>
+                <th class="p-3">姓名</th>
+                <th class="p-3 text-center">口試分數</th>
+                <th class="p-3 text-center">10 關總分</th>
+                <th class="p-3 text-center">U 欄狀態</th>
+                <th class="p-3">完成時間</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <div id="teacherDetailPanel" class="hidden rounded-2xl bg-amber-50/70 border-2 border-amber-300 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h4 id="teacherDetailTitle" class="font-bold text-amber-950 text-base"></h4>
+            <button onclick="document.getElementById('teacherDetailPanel').classList.add('hidden')" class="text-xs font-bold px-3 py-1 rounded-lg bg-white border border-amber-300 text-amber-900">關閉明細</button>
+          </div>
+          <div id="teacherDetailGameSummary" class="text-xs sm:text-sm text-slate-700 font-bold"></div>
+          <div class="overflow-x-auto bg-white rounded-xl border border-amber-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-amber-100 text-amber-950">
+                  <th class="p-2.5">題號</th>
+                  <th class="p-2.5">單元／類型</th>
+                  <th class="p-2.5">學生作答</th>
+                  <th class="p-2.5">AI 回饋</th>
+                  <th class="p-2.5 text-center">得分</th>
+                </tr>
+              </thead>
+              <tbody id="teacherDetailBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_RECORDS_KEY = 'g3_english_oral_records_v3';
+    const STORAGE_GAMES_KEY = 'g3_english_games_progress_v1';
+    const STORAGE_GAS_KEY = 'g3_english_gas_url_v1';
+    const STORAGE_KEY_NAME = 'g3_english_bridge_key_v1';
+
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyY8mbYd5pLq6LFYiWuzPOrRTdLU6PhjESQj-AcZ_doa5_z_iKu5mBSc98UrIbGFkDaVA/exec';
+    const DEFAULT_BRIDGE_KEY = 'yuki1997';
+
+    function getGasUrl() { return (localStorage.getItem(STORAGE_GAS_KEY) || DEFAULT_GAS_URL).trim(); }
+    function getBridgeKey() { return (localStorage.getItem(STORAGE_KEY_NAME) || DEFAULT_BRIDGE_KEY).trim(); }
+
+    let currentStudent = null;
+    let oralQuestions = [];
+    let oralIndex = 0;
+    let oralResults = [];
+    let phonicsSelectedWord = '';
+    let isRecording = false;
+    let recognition = null;
+    let stageRecognition = null;
+    let isStageRecording = false;
+    let isUnlocked = false;
+    let gameScores = {};
+
+    const WEATHER_ITEMS = [
+      { key: 'sunny', emoji: '☀️', label: "It's sunny." },
+      { key: 'rainy', emoji: '🌧️', label: "It's rainy." },
+      { key: 'cloudy', emoji: '☁️', label: "It's cloudy." },
+      { key: 'windy', emoji: '💨', label: "It's windy." },
+      { key: 'hot', emoji: '🥵☀️', label: "It's sunny and hot." },
+      { key: 'warm', emoji: '🌤️', label: "It's warm." },
+      { key: 'cool', emoji: '🍃', label: "It's cool." },
+      { key: 'cold', emoji: '🥶❄️', label: "It's cold." }
+    ];
+
+    const MOOD_ITEMS = [
+      { key: 'angry', emoji: '😠', label: 'angry' },
+      { key: 'happy', emoji: '😄', label: 'happy' },
+      { key: 'tired', emoji: '😮‍💨', label: 'tired' },
+      { key: 'full', emoji: '🫃', label: 'full' },
+      { key: 'hungry', emoji: '😋', label: 'hungry' },
+      { key: 'thirsty', emoji: '🥵💧', label: 'thirsty' },
+      { key: 'sad', emoji: '😢', label: 'sad' }
+    ];
+
+    const ITEM_VISUALS = {
+      apples: { emoji: '🍎🍎🍎', label: 'apples', color: '#fee2e2' },
+      bananas: { emoji: '🍌🍌🍌', label: 'bananas', color: '#fef9c3' },
+      oranges: { emoji: '🍊🍊🍊', label: 'oranges', color: '#ffedd5' },
+      watermelons: { emoji: '🍉🍉', label: 'watermelons', color: '#dcfce7' },
+      hamburgers: { emoji: '🍔🍔', label: 'hamburgers', color: '#fef3c7' },
+      'hot dogs': { emoji: '🌭🌭', label: 'hot dogs', color: '#ffedd5' },
+      sandwiches: { emoji: '🥪🥪', label: 'sandwiches', color: '#f1f5f9' },
+      juice: { emoji: '🧃', label: 'juice', color: '#ffedd5' },
+      milk: { emoji: '🥛', label: 'milk', color: '#e0f2fe' },
+      tea: { emoji: '🍵', label: 'tea', color: '#dcfce7' },
+      water: { emoji: '💧', label: 'water', color: '#e0f2fe' },
+      cake: { emoji: '🍰', label: 'cake', color: '#fce7f3' },
+      'ice cream': { emoji: '🍦', label: 'ice cream', color: '#fef9c3' },
+      pizza: { emoji: '🍕', label: 'pizza', color: '#fee2e2' },
+      rice: { emoji: '🍚', label: 'rice', color: '#f8fafc' }
+    };
+
+    const U3_ITEMS = ['apples', 'bananas', 'oranges', 'watermelons', 'hamburgers', 'hot dogs', 'sandwiches'];
+    const U4_ITEMS = ['juice', 'milk', 'tea', 'water', 'cake', 'ice cream', 'pizza', 'rice'];
+    const PHONICS_POOL = [
+      'dot', 'tot', 'duck', 'tuck', 'dig', 'ten',
+      'gap', 'cap', 'gut', 'cut', 'gum', 'cop',
+      'van', 'fan', 'vat', 'fat', 'zip', 'sip', 'Zack', 'sack'
+    ];
+
+    const GAMES_META = [
+      { id: 1, icon: '🎧', skill: '聽', title: '關卡 1：發音聽辨快手', desc: '每次隨機抽音，可重複玩' },
+      { id: 2, icon: '🧩', skill: '讀', title: '關卡 2：句型配對大師', desc: 'U3–U4 優先＋U1–U2 輪替' },
+      { id: 3, icon: '🔤', skill: '讀・寫', title: '關卡 3：句子重組拼圖', desc: '隨機抽句重組，可重複玩' },
+      { id: 4, icon: '📖', skill: '讀（選擇）', title: '關卡 4：閱讀理解選擇題', desc: '多篇短文輪替選擇題' },
+      { id: 5, icon: '✍️', skill: '寫', title: '關卡 5：看圖寫單字拼字', desc: '隨機抽圖拼字，可重複玩' },
+      { id: 6, icon: '🗣️', skill: '說', title: '關卡 6：AI 角色扮演口說', desc: '情境互動完整回答' },
+      { id: 7, icon: '🌦️', skill: '聽・讀', title: '關卡 7：U1–U2 天氣情緒快答', desc: '聽音辨句，每次不同' },
+      { id: 8, icon: '🍔', skill: '讀・寫', title: '關卡 8：U3–U4 單複數與點餐', desc: 'these/those 與 some 實戰' },
+      { id: 9, icon: '📝', skill: '聽・寫', title: '關卡 9：全冊綜合聽寫挑戰', desc: '隨機抽詞聽寫，可重複玩' },
+      { id: 10, icon: '⚔️', skill: '全能 PK', title: '關卡 10：跨平板雙人對戰', desc: '同題種子 PK 對戰' }
+    ];
+
+    function stopAllSpeechInputs() {
+      if (recognition) {
+        try { recognition.abort(); } catch (_) {}
+        recognition = null;
+      }
+      if (stageRecognition) {
+        try { stageRecognition.abort(); } catch (_) {}
+        stageRecognition = null;
+      }
+      isRecording = false;
+      isStageRecording = false;
+
+      const btn = document.getElementById('btnMic');
+      const label = document.getElementById('micLabel');
+      if (btn) btn.classList.remove('recording-pulse', '!bg-rose-500', '!text-white', '!border-rose-600');
+      if (label) label.textContent = '按一下開始說話';
+
+      const sBtn = document.getElementById('stageMicBtn');
+      if (sBtn) {
+        sBtn.classList.remove('recording-pulse', '!bg-rose-500', '!text-white', '!border-rose-600');
+        sBtn.textContent = '🎤 語音輸入';
+      }
+    }
+
+    function studentKey(s = currentStudent) {
+      return s ? `${s.cls}_${s.seat}_${s.name}` : '';
+    }
+    function getAllGameProgress() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_GAMES_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveAllGameProgress(obj) { localStorage.setItem(STORAGE_GAMES_KEY, JSON.stringify(obj)); }
+    function loadLocalGameScores(student) {
+      const all = getAllGameProgress();
+      const rec = all[studentKey(student)];
+      const base = {};
+      for (let i = 1; i <= 10; i++) base[i] = Number(rec?.scores?.[i] || 0);
+      return base;
+    }
+    function getGameTotal(scores = gameScores) {
+      return Object.values(scores).reduce((a, b) => a + (Number(b) || 0), 0);
+    }
+
+    async function syncGameProgressToSheet(gameId, score) {
+      if (!currentStudent) return;
+      const all = getAllGameProgress();
+      const k = studentKey(currentStudent);
+      const prevScores = loadLocalGameScores(currentStudent);
+      const bestScore = Math.max(Number(prevScores[gameId] || 0), Number(score || 0));
+      prevScores[gameId] = bestScore;
+      gameScores = { ...prevScores };
+      const total = getGameTotal(gameScores);
+      all[k] = { cls: currentStudent.cls, seat: currentStudent.seat, name: currentStudent.name, scores: gameScores, total, updatedAt: new Date().toLocaleString('zh-TW') };
+      saveAllGameProgress(all);
+      renderGameStats();
+
+      try {
+        const res = await gasPost({
+          action: 'saveGameProgress',
+          sheetName: 'GameProgress',
+          no: Number(currentStudent.seat),
+          name: currentStudent.name,
+          gameId: Number(gameId),
+          score: bestScore,
+          total,
+          scores: gameScores
+        });
+        const badge = document.getElementById('syncStatusBadge');
+        if (res && res.ok) {
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+          badge.textContent = '☁️ 已同步至 Google Sheet 分頁';
+        } else {
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900';
+          badge.textContent = '💾 已存本機（待後端分頁）';
+        }
+      } catch (e) {
+        const badge = document.getElementById('syncStatusBadge');
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900';
+        badge.textContent = '💾 已存本機（離線）';
+      }
+    }
+
+    async function restoreGameProgressFromSheet(student) {
+      gameScores = loadLocalGameScores(student);
+      try {
+        const res = await gasGet({ action: 'getGameProgress', cls: student.cls, no: student.seat });
+        if (res && res.ok && res.scores) {
+          for (let i = 1; i <= 10; i++) {
+            const remoteVal = Number(res.scores[i] ?? res.scores[String(i)] ?? 0);
+            gameScores[i] = Math.max(Number(gameScores[i] || 0), remoteVal);
+          }
+          const all = getAllGameProgress();
+          all[studentKey(student)] = {
+            cls: student.cls, seat: student.seat, name: student.name,
+            scores: { ...gameScores }, total: getGameTotal(gameScores),
+            updatedAt: new Date().toLocaleString('zh-TW')
+          };
+          saveAllGameProgress(all);
+          const badge = document.getElementById('syncStatusBadge');
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+          badge.textContent = '☁️ 已從 Google Sheet 恢復';
+        }
+      } catch (e) {}
+      renderGameStats();
+    }
+
+    function renderGameStats() {
+      const grid = document.getElementById('gameStatsGrid');
+      if (!grid) return;
+      grid.innerHTML = GAMES_META.map(g => {
+        const sc = Number(gameScores[g.id] || 0);
+        return `<div class="rounded-2xl border border-amber-200 bg-amber-50/60 px-3 py-2 flex items-center justify-between">
+          <span class="font-bold text-slate-700 truncate">關${g.id}</span>
+          <span class="font-bold text-amber-950">${sc} 分</span>
+        </div>`;
+      }).join('');
+      const pill = document.getElementById('gameTotalPill');
+      if (pill) pill.textContent = `10 關累計總分：${getGameTotal(gameScores)}`;
+    }
+
+    function renderGameCards() {
+      const grid = document.getElementById('gameCardsGrid');
+      grid.innerHTML = GAMES_META.map(g => `
+        <div id="cardGame${g.id}" class="game-card rounded-3xl bg-white border-2 border-slate-200 p-4 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-2xl">${g.icon}</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">${g.skill}</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900">${g.title}</h4>
+            <p class="text-xs text-slate-600 mt-1">${g.desc}</p>
+          </div>
+          <button onclick="openGame(${g.id})" class="game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold bg-slate-200 text-slate-500 cursor-not-allowed">🔒 待解鎖</button>
+        </div>
+      `).join('');
+    }
+
+    function buildPromptSVG(itemKey, mode = 'single') {
+      const w = WEATHER_ITEMS.find(x => x.key === itemKey);
+      if (w) {
+        return `<svg viewBox="0 0 320 140" class="w-full h-32"><rect x="8" y="8" width="304" height="124" rx="20" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/><text x="160" y="76" text-anchor="middle" font-size="48">${w.emoji}</text><text x="160" y="114" text-anchor="middle" font-size="14" font-family="Arial" fill="#0f172a" font-weight="bold">${w.label}</text></svg>`;
+      }
+      const m = MOOD_ITEMS.find(x => x.key === itemKey);
+      if (m) {
+        return `<svg viewBox="0 0 320 140" class="w-full h-32"><rect x="8" y="8" width="304" height="124" rx="20" fill="#fef9c3" stroke="#facc15" stroke-width="2"/><text x="160" y="76" text-anchor="middle" font-size="50">${m.emoji}</text><text x="160" y="114" text-anchor="middle" font-size="14" font-family="Arial" fill="#0f172a" font-weight="bold">${m.label}</text></svg>`;
+      }
+      const info = ITEM_VISUALS[itemKey] || { emoji: '🍽️', label: itemKey, color: '#f1f5f9' };
+      if (mode === 'near') {
+        return `<svg viewBox="0 0 320 140" class="w-full h-32"><rect x="8" y="8" width="304" height="124" rx="20" fill="${info.color}" stroke="#94a3b8" stroke-width="2"/><text x="58" y="84" font-size="44">👉</text><text x="195" y="84" text-anchor="middle" font-size="42">${info.emoji}</text><text x="160" y="118" text-anchor="middle" font-size="13" font-family="Arial" fill="#475569" font-weight="bold">Near（近處）</text></svg>`;
+      }
+      if (mode === 'far') {
+        return `<svg viewBox="0 0 320 140" class="w-full h-32"><rect x="8" y="8" width="304" height="124" rx="20" fill="${info.color}" stroke="#94a3b8" stroke-width="2"/><text x="45" y="94" font-size="42">👉</text><line x1="98" y1="80" x2="182" y2="54" stroke="#64748b" stroke-width="3" stroke-dasharray="6,6"/><text x="242" y="62" text-anchor="middle" font-size="32">${info.emoji}</text><text x="160" y="118" text-anchor="middle" font-size="13" font-family="Arial" fill="#475569" font-weight="bold">Far（遠處）</text></svg>`;
+      }
+      return `<svg viewBox="0 0 320 140" class="w-full h-32"><rect x="8" y="8" width="304" height="124" rx="20" fill="${info.color}" stroke="#94a3b8" stroke-width="2"/><text x="160" y="80" text-anchor="middle" font-size="50">${info.emoji}</text><text x="160" y="116" text-anchor="middle" font-size="14" font-family="Arial" fill="#475569" font-weight="bold">${info.label}</text></svg>`;
+    }
+
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+    function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastBox');
+      const styles = {
+        info: 'bg-sky-50 border-sky-300 text-sky-900',
+        success: 'bg-emerald-50 border-emerald-400 text-emerald-900',
+        warn: 'bg-amber-50 border-amber-400 text-amber-950',
+        error: 'bg-rose-50 border-rose-400 text-rose-900'
+      };
+      box.className = `fixed top-20 left-1/2 -translate-x-1/2 z-50 max-w-md w-[90%] rounded-2xl px-4 py-3 shadow-lg border-2 text-center font-bold text-base ${styles[type] || styles.info}`;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function speakText(text, rate = 0.88) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function showView(id) {
+      stopAllSpeechInputs();
+      ['loginView', 'hubView', 'oralView', 'oralSummaryView', 'gameStageView', 'game4View']
+        .forEach(v => document.getElementById(v).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      stopPvpPolling();
+      if (!currentStudent) { showView('loginView'); return; }
+      updateHubUI();
+      showView('hubView');
+    }
+
+    function leavePvpToHome() {
+      stopPvpPolling();
+      pvpState.roomId = '';
+      pvpState.room = null;
+      goHome();
+    }
+
+    async function gasGet(params) {
+      const url = getGasUrl();
+      if (!url) return null;
+      const qs = new URLSearchParams({ key: getBridgeKey(), ...params }).toString();
+      const res = await fetch(`${url}?${qs}`);
+      return await res.json();
+    }
+
+    async function gasPost(payload) {
+      const url = getGasUrl();
+      if (!url) return null;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ key: getBridgeKey(), cls: currentStudent ? currentStudent.cls : '', ...payload })
+      });
+      return await res.json();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cls = document.getElementById('inputClass').value.trim();
+      const seat = Number(document.getElementById('inputSeat').value);
+      const name = document.getElementById('inputName').value.trim();
+      if (!cls || !seat || !name) return;
+
+      currentStudent = { cls, seat, name };
+      document.getElementById('badgeText').textContent = `${cls}班 ${seat}號 ${name}`;
+      document.getElementById('studentBadge').classList.remove('hidden');
+
+      const existing = getAllRecords().find(r => r.cls === cls && Number(r.seat) === seat && r.name === name);
+      isUnlocked = !!(existing && existing.imported);
+      oralResults = (existing && existing.details) ? existing.details : [];
+
+      await restoreGameProgressFromSheet(currentStudent);
+
+      try {
+        const lobby = await gasGet({ action: 'pvpLobby', cls, no: seat });
+        if (lobby && lobby.ok && lobby.myExamDone) {
+          isUnlocked = true;
+          saveOralRecord(true);
+        }
+      } catch (err) {}
+
+      renderGameCards();
+      updateHubUI();
+      showView('hubView');
+      showToast(`歡迎 ${name} 同學！已恢復關卡總分。`, 'success');
+    });
+
+    function logoutStudent() {
+      stopPvpPolling();
+      currentStudent = null;
+      isUnlocked = false;
+      oralResults = [];
+      gameScores = {};
+      document.getElementById('studentBadge').classList.add('hidden');
+      showView('loginView');
+    }
+
+    function updateHubUI() {
+      const records = getAllRecords();
+      const rec = currentStudent
+        ? records.find(r => r.cls === currentStudent.cls && Number(r.seat) === Number(currentStudent.seat) && r.name === currentStudent.name)
+        : null;
+
+      const pill = document.getElementById('oralScorePill');
+      const btnResult = document.getElementById('btnViewResult');
+      const unlockBadge = document.getElementById('unlockBadge');
+      const cards = document.querySelectorAll('.game-card');
+
+      if (rec) {
+        pill.textContent = `口試：${rec.score} 分 ${rec.imported ? '(已匯入U欄)' : '(待匯入)'}`;
+        btnResult.classList.remove('hidden');
+      } else {
+        pill.textContent = isUnlocked ? 'U 欄已登錄（已解鎖）' : '口試：尚未完成';
+        btnResult.classList.add('hidden');
+      }
+
+      renderGameStats();
+
+      if (isUnlocked) {
+        unlockBadge.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold';
+        unlockBadge.textContent = '🔓 已解鎖全部 10 關';
+        document.getElementById('hubStatusText').textContent = '太棒了！你的口試成績已匯入 U 欄，每次進入關卡都會隨機抽題，可重複挑戰刷高分！';
+        cards.forEach(c => {
+          c.classList.remove('locked-card');
+          c.classList.add('border-sky-300');
+          const btn = c.querySelector('.game-launch-btn');
+          btn.className = 'game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold btn-sky text-sky-950';
+          btn.textContent = '進入關卡 →';
+        });
+      } else {
+        unlockBadge.className = 'px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-bold';
+        unlockBadge.textContent = '🔒 尚未解鎖';
+        document.getElementById('hubStatusText').textContent = '請先完成「AI 整冊口試小考（20 題）」並將成績匯入至「加分系統」U 欄後，即可解鎖全部 10 關！';
+        cards.forEach(c => {
+          c.classList.add('locked-card');
+          c.classList.remove('border-sky-300');
+          const btn = c.querySelector('.game-launch-btn');
+          btn.className = 'game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold bg-slate-200 text-slate-500 cursor-not-allowed';
+          btn.textContent = '🔒 待解鎖';
+        });
+      }
+    }
+
+    function generateOralQuestions() {
+      const u3a = pickRandom(U3_ITEMS);
+      const u3b = pickRandom(U3_ITEMS.filter(x => x !== u3a));
+      const u3c = pickRandom(U3_ITEMS);
+      const u3d = pickRandom(U3_ITEMS.filter(x => x !== u3c));
+      const u4a = pickRandom(U4_ITEMS);
+      const u4b = pickRandom(U4_ITEMS.filter(x => x !== u4a));
+      const u4c = pickRandom(U4_ITEMS);
+
+      const w1 = pickRandom(['sunny', 'rainy', 'cloudy', 'windy', 'hot', 'warm', 'cool', 'cold']);
+      const w2 = pickRandom(['sunny', 'rainy', 'cloudy', 'windy']);
+      const m1 = pickRandom(['hungry', 'thirsty', 'tired', 'happy', 'angry', 'sad']);
+      const m2 = pickRandom(['tired', 'hungry', 'sad', 'happy']);
+      const phonicsPicked = shuffle(PHONICS_POOL).slice(0, 8);
+
+      const list = [
+        { no: 1, type: 'these', unit: 'U3', maxScore: 5, target: u3a, prompt: 'What are these?', audio: 'What are these?', svg: buildPromptSVG(u3a, 'near'), partLabel: 'Part 1 • U3 複數近指（5 分）' },
+        { no: 2, type: 'those', unit: 'U3', maxScore: 5, target: u3b, prompt: 'What are those?', audio: 'What are those?', svg: buildPromptSVG(u3b, 'far'), partLabel: 'Part 1 • U3 複數遠指（5 分）' },
+        { no: 3, type: 'like', unit: 'U3', maxScore: 5, target: u3c, prompt: `Do you like ${u3c}?`, audio: `Do you like ${u3c}?`, svg: buildPromptSVG(u3c), partLabel: 'Part 1 • U3 喜好回答（5 分）' },
+        { no: 4, type: 'like', unit: 'U3', maxScore: 5, target: u3d, prompt: `Do you like ${u3d}?`, audio: `Do you like ${u3d}?`, svg: buildPromptSVG(u3d), partLabel: 'Part 1 • U3 喜好回答（5 分）' },
+        { no: 5, type: 'want', unit: 'U4', maxScore: 5, target: u4a, prompt: `Do you want some ${u4a}?`, audio: `Do you want some ${u4a}?`, svg: buildPromptSVG(u4a), partLabel: 'Part 1 • U4 飲食需求（5 分）' },
+        { no: 6, type: 'want', unit: 'U4', maxScore: 5, target: u4b, prompt: `Do you want some ${u4b}?`, audio: `Do you want some ${u4b}?`, svg: buildPromptSVG(u4b), partLabel: 'Part 1 • U4 飲食需求（5 分）' },
+        { no: 7, type: 'pizza_cake', unit: 'U4', maxScore: 5, target: 'cake', prompt: 'Do you want some pizza?', audio: 'Do you want some pizza?', svg: buildPromptSVG('cake'), partLabel: 'Part 1 • U4 替換表達（5 分）' },
+        { no: 8, type: 'want', unit: 'U4', maxScore: 5, target: u4c, prompt: `Do you want some ${u4c}?`, audio: `Do you want some ${u4c}?`, svg: buildPromptSVG(u4c), partLabel: 'Part 1 • U4 飲食需求（5 分）' },
+        { no: 9, type: 'weather_q', unit: 'U1', maxScore: 8, prompt: "How's the weather?", audio: "How's the weather?", svg: buildPromptSVG(w1), partLabel: 'Part 2 • U1 天氣口說（8 分）' },
+        { no: 10, type: 'weather_yn', unit: 'U1', maxScore: 8, target: w2, prompt: `Is it ${w2}?`, audio: `Is it ${w2}?`, svg: buildPromptSVG(w2), partLabel: 'Part 2 • U1 天氣問答（8 分）' },
+        { no: 11, type: 'mood_you', unit: 'U2', maxScore: 8, target: m1, prompt: `Are you ${m1}?`, audio: `Are you ${m1}?`, svg: buildPromptSVG(m1), partLabel: 'Part 2 • U2 情緒問答（8 分）' },
+        { no: 12, type: 'mood_he', unit: 'U2', maxScore: 8, target: m2, prompt: `Is he ${m2}?`, audio: `Is he ${m2}?`, svg: buildPromptSVG(m2), partLabel: 'Part 2 • U2 他人狀態（8 分）' }
+      ];
+
+      phonicsPicked.forEach((word, idx) => {
+        const options = shuffle([word, ...shuffle(PHONICS_POOL.filter(w => w.toLowerCase() !== word.toLowerCase())).slice(0, 3)]);
+        list.push({
+          no: 13 + idx, type: 'phonics', unit: 'Phonics', maxScore: 3.5, target: word, options,
+          prompt: `Listen, choose, and repeat!（第 ${13 + idx} 題）`,
+          audio: word,
+          svg: `<div class="text-center py-4"><div class="text-5xl mb-2">🎧</div><p class="text-slate-600 font-bold">請點擊右上角「播放題目語音」</p></div>`,
+          partLabel: 'Part 3 • 自然發音聽辨＋覆讀（3.5 分）'
+        });
+      });
+      return list;
+    }
+
+    function startOralExam() {
+      oralQuestions = generateOralQuestions();
+      oralIndex = 0;
+      oralResults = [];
+      renderOralQuestion();
+      showView('oralView');
+    }
+
+    function renderOralQuestion() {
+      stopAllSpeechInputs();
+      const q = oralQuestions[oralIndex];
+      phonicsSelectedWord = '';
+      document.getElementById('oralProgressText').textContent = `第 ${q.no} / 20 題`;
+      document.getElementById('oralProgressBar').style.width = `${(q.no / 20) * 100}%`;
+      document.getElementById('oralPartBadge').textContent = q.partLabel;
+      document.getElementById('oralPromptText').textContent = q.prompt;
+      document.getElementById('oralImageBox').innerHTML = q.svg;
+      document.getElementById('oralTextInput').value = '';
+      document.getElementById('oralSpecialHint').classList.add('hidden');
+      document.getElementById('oralFeedbackBox').classList.add('hidden');
+
+      const phonicsArea = document.getElementById('phonicsChoiceArea');
+      const speakingLabel = document.getElementById('speakingStepLabel');
+      if (q.type === 'phonics') {
+        phonicsArea.classList.remove('hidden');
+        speakingLabel.textContent = '步驟 2：用麥克風語音轉文字覆讀（或在下方輸入單字）：';
+        const optBox = document.getElementById('phonicsOptions');
+        optBox.innerHTML = '';
+        q.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'py-3 px-4 rounded-2xl border-2 border-sky-200 bg-white hover:bg-sky-50 text-xl font-bold text-slate-800 transition';
+          btn.textContent = opt;
+          btn.onclick = () => {
+            phonicsSelectedWord = opt;
+            [...optBox.children].forEach(c => c.className = 'py-3 px-4 rounded-2xl border-2 border-sky-200 bg-white hover:bg-sky-50 text-xl font-bold text-slate-800 transition');
+            btn.className = 'py-3 px-4 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-emerald-950 transition';
+          };
+          optBox.appendChild(btn);
+        });
+      } else {
+        phonicsArea.classList.add('hidden');
+        speakingLabel.textContent = '請按下麥克風語音轉文字，或在下方文字框輸入你的答案：';
+      }
+      setTimeout(() => speakText(q.audio), 300);
+    }
+
+    function playCurrentOralAudio() {
+      if (oralQuestions[oralIndex]) speakText(oralQuestions[oralIndex].audio);
+    }
+
+    function toggleSpeechRecognition() {
+      const btn = document.getElementById('btnMic');
+      const label = document.getElementById('micLabel');
+
+      if (isRecording && recognition) {
+        stopAllSpeechInputs();
+        return;
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('此瀏覽器不支援即時語音轉文字，請直接在下方文字框輸入或改用支援的裝置。', 'warn');
+        return;
+      }
+
+      stopAllSpeechInputs();
+      recognition = new SpeechRec();
+      recognition.lang = 'en-US';
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isRecording = true;
+        btn.classList.add('recording-pulse', '!bg-rose-500', '!text-white', '!border-rose-600');
+        label.textContent = '辨識中... 再按一下停止';
+      };
+
+      recognition.onresult = (e) => {
+        let transcript = '';
+        for (let i = 0; i < e.results.length; i++) {
+          transcript += e.results[i][0].transcript;
+        }
+        document.getElementById('oralTextInput').value = transcript.trim();
+      };
+
+      recognition.onerror = (e) => {
+        stopAllSpeechInputs();
+        showToast(`語音辨識未完成（${e.error || '權限或網路問題'}），請直接輸入作答。`, 'warn');
+      };
+
+      recognition.onend = () => {
+        const val = document.getElementById('oralTextInput').value.trim();
+        stopAllSpeechInputs();
+        if (val) evaluateOralAnswer();
+      };
+
+      try {
+        recognition.start();
+      } catch (_) {
+        stopAllSpeechInputs();
+        showToast('無法啟動語音辨識，請直接在下方文字框輸入。', 'warn');
+      }
+    }
+
+    function evaluateOralAnswer() {
+      stopAllSpeechInputs();
+      const q = oralQuestions[oralIndex];
+      const raw = document.getElementById('oralTextInput').value.trim();
+      const norm = raw.toLowerCase().replace(/[^a-z\s']/g, '').replace(/\s+/g, ' ').trim();
+
+      if (q.type !== 'phonics' && !raw) {
+        showToast('請先說出英文或輸入回答。', 'warn');
+        return;
+      }
+
+      let score = 0, feedback = '', isPass = false;
+      if (q.type === 'these' || q.type === 'those') {
+        const hasThey = norm.includes("they're") || norm.includes('they are') || norm.includes('there');
+        const hasItem = norm.includes(q.target.toLowerCase()) || norm.includes(q.target.toLowerCase().replace(/s$/, ''));
+        if (hasThey && hasItem) { score = q.maxScore; feedback = `太棒了！They're ${q.target}.`; isPass = true; }
+        else if (hasItem) { score = 3.5; feedback = `單字對了！下次加上 They're ...`; }
+        else { score = 2.5; feedback = `參考答案：They're ${q.target}.`; }
+      } else if (q.type === 'like') {
+        if (/^(no i dont|no i don't|no)$/i.test(norm)) {
+          document.getElementById('oralSpecialHint').classList.remove('hidden');
+          showToast('請加上 I like ... 再回答一次！', 'warn');
+          return;
+        }
+        if (norm.includes('yes') || norm.includes('i like')) { score = q.maxScore; feedback = '回答完整！'; isPass = true; }
+        else { score = 3; feedback = "參考回答：Yes, I do. / No, I don't. I like ..."; }
+      } else if (q.type === 'want') {
+        if (norm.includes('yes') || norm.includes('no') || norm.includes('want')) { score = q.maxScore; feedback = '正確！'; isPass = true; }
+        else { score = 3; feedback = "參考回答：Yes, I do. / No, I don't."; }
+      } else if (q.type === 'pizza_cake') {
+        if (norm.includes('cake') || norm.includes('no')) { score = q.maxScore; feedback = '很棒！'; isPass = true; }
+        else { score = 2.5; feedback = "參考回答：No, we don't. We want some cake."; }
+      } else if (q.type === 'weather_q') {
+        if (norm.includes("it's") || norm.includes('it is') || norm.includes('sunny') || norm.includes('rainy') || norm.includes('cloudy') || norm.includes('windy')) {
+          score = q.maxScore; feedback = '很棒！能用天氣句型完整回答。'; isPass = true;
+        } else { score = 4; feedback = "參考回答：It's sunny and hot."; }
+      } else if (q.type === 'weather_yn' || q.type === 'mood_you') {
+        if (norm.includes('yes') || norm.includes('no')) { score = q.maxScore; feedback = '回答正確！'; isPass = true; }
+        else { score = 4; feedback = "參考回答：Yes, I am. / No, I'm not."; }
+      } else if (q.type === 'mood_he') {
+        if (norm.includes('he is') || norm.includes("he's") || norm.includes('yes') || norm.includes('no')) { score = q.maxScore; feedback = '很棒！注意第三人稱單數 he。'; isPass = true; }
+        else { score = 4; feedback = "參考回答：Yes, he is. / No, he isn't."; }
+      } else if (q.type === 'phonics') {
+        const listenOk = phonicsSelectedWord && phonicsSelectedWord.toLowerCase() === q.target.toLowerCase();
+        const repeatOk = norm.includes(q.target.toLowerCase()) || (raw.length > 0 && raw.length <= 18);
+        score = (listenOk ? 2.5 : 0) + (repeatOk ? 1 : 0);
+        feedback = `聽選：${listenOk ? '對' : '錯'}（正確：${q.target}）｜覆讀：${repeatOk ? '完成' : '未偵測'}`;
+        isPass = score === 3.5;
+      }
+
+      oralResults[oralIndex] = {
+        no: q.no,
+        part: `${q.unit} • ${q.type === 'phonics' ? '聽辨＋覆讀' : '口說'}`,
+        answer: q.type === 'phonics' ? `選:${phonicsSelectedWord || '未選'} / 讀:${raw || '未讀'}` : raw,
+        feedback, score, maxScore: q.maxScore
+      };
+
+      const box = document.getElementById('oralFeedbackBox');
+      box.className = `rounded-2xl p-4 border-2 space-y-2 ${isPass ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'}`;
+      document.getElementById('feedbackTitle').textContent = isPass ? '🌟 表現優異！' : '💪 繼續加油！';
+      document.getElementById('feedbackScore').textContent = `${score} / ${q.maxScore} 分`;
+      document.getElementById('feedbackMessage').textContent = feedback;
+      box.classList.remove('hidden');
+    }
+
+    function nextOralQuestion() {
+      if (oralIndex < oralQuestions.length - 1) { oralIndex++; renderOralQuestion(); }
+      else { saveOralRecord(false); showOralSummary(); }
+    }
+
+    function getAllRecords() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_RECORDS_KEY) || '[]'); } catch { return []; }
+    }
+    function saveAllRecords(arr) { localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(arr)); }
+    function getCurrentOralTotal() {
+      const raw = oralResults.reduce((sum, r) => sum + (Number(r?.score) || 0), 0);
+      return Math.min(100, Math.round(raw * 10) / 10);
+    }
+
+    function saveOralRecord(importedFlag) {
+      if (!currentStudent) return;
+      const records = getAllRecords();
+      const total = getCurrentOralTotal();
+      const idx = records.findIndex(r => r.cls === currentStudent.cls && Number(r.seat) === Number(currentStudent.seat) && r.name === currentStudent.name);
+      const entry = {
+        cls: currentStudent.cls, seat: currentStudent.seat, name: currentStudent.name,
+        score: total, imported: importedFlag || (idx >= 0 ? records[idx].imported : false),
+        time: new Date().toLocaleString('zh-TW'), details: oralResults
+      };
+      if (idx >= 0) records[idx] = entry; else records.push(entry);
+      saveAllRecords(records);
+    }
+
+    function showOralSummary() {
+      if (!currentStudent) return;
+      document.getElementById('summaryStudentInfo').textContent = `學生：${currentStudent.cls} 班 ${currentStudent.seat} 號 ${currentStudent.name}`;
+      const tbody = document.getElementById('summaryTableBody');
+      tbody.innerHTML = '';
+      oralResults.forEach((r, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="p-3 font-bold">${r.no}</td>
+          <td class="p-3">${r.part}</td>
+          <td class="p-3 text-slate-700">${r.answer || '—'}</td>
+          <td class="p-3 text-slate-600 text-xs sm:text-sm">${r.feedback}</td>
+          <td class="p-3 text-center">
+            <input type="number" step="0.5" min="0" max="${r.maxScore}" value="${r.score}"
+              onchange="adjustOralScore(${i}, this.value, ${r.maxScore})"
+              class="w-16 text-center px-2 py-1 rounded-lg border-2 border-slate-200 font-bold" />
+            <span class="text-xs text-slate-500">/ ${r.maxScore}</span>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('summaryTotalScore').textContent = getCurrentOralTotal();
+      showView('oralSummaryView');
+    }
+
+    function adjustOralScore(index, val, maxScore) {
+      let n = Number(val);
+      if (isNaN(n) || n < 0) n = 0;
+      if (n > maxScore) n = maxScore;
+      oralResults[index].score = n;
+      document.getElementById('summaryTotalScore').textContent = getCurrentOralTotal();
+      saveOralRecord(isUnlocked);
+    }
+
+    async function importToBonusSystem() {
+      if (!currentStudent) return;
+      const total = Math.round(getCurrentOralTotal());
+      const msgEl = document.getElementById('importStatusMsg');
+      msgEl.classList.remove('hidden');
+      msgEl.textContent = '正在匯入加分系統 U 欄「期末考口試」...';
+
+      let gasOk = false;
+      try {
+        const res = await gasPost({
+          action: 'setScores',
+          col: '期末考口試',
+          items: [{ no: Number(currentStudent.seat), value: total }]
+        });
+        gasOk = !!(res && res.ok);
+      } catch (err) { gasOk = false; }
+
+      isUnlocked = true;
+      saveOralRecord(true);
+      updateHubUI();
+      msgEl.textContent = gasOk
+        ? `✅ 已成功寫入加分系統 U 欄（${total} 分），10 大關卡與跨平板對戰已解鎖！`
+        : `⚠️ 本機已記錄並解鎖（${total} 分），但後端未回傳 ok，請確認 GAS「期末考口試」欄名與部署版本。`;
+      showToast(gasOk ? '🎉 匯入 U 欄成功！' : '已解鎖本機 10 關', gasOk ? 'success' : 'warn');
+    }
+
+    function copySingleCSV() {
+      if (!currentStudent) return;
+      const csv = `班級,座號,姓名,期末考口試(U欄),10關總分\n${currentStudent.cls},${currentStudent.seat},${currentStudent.name},${getCurrentOralTotal()},${getGameTotal(gameScores)}`;
+      navigator.clipboard?.writeText(csv);
+      showToast('已複製單筆 CSV！', 'success');
+    }
+
+    function downloadAllCSV() {
+      const records = getAllRecords();
+      const allGames = getAllGameProgress();
+      if (!records.length) { showToast('尚無口試成績紀錄', 'warn'); return; }
+      let csv = '\uFEFF班級,座號,姓名,期末考口試(U欄),10關總分,U欄匯入狀態,完成時間\n';
+      records.forEach(r => {
+        const gRec = allGames[`${r.cls}_${r.seat}_${r.name}`];
+        const gTot = gRec ? gRec.total : 0;
+        csv += `${r.cls},${r.seat},${r.name},${r.score},${gTot},${r.imported ? '已匯入' : '待匯入'},"${r.time}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = '三年級英語_全冊期末考口試_U欄與10關成績表.csv'; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openTeacherModal() {
+      document.getElementById('gasUrlInput').value = getGasUrl();
+      document.getElementById('bridgeKeyInput').value = getBridgeKey();
+      document.getElementById('teacherDetailPanel').classList.add('hidden');
+
+      const tbody = document.getElementById('teacherTableBody');
+      const records = getAllRecords();
+      const allGames = getAllGameProgress();
+
+      tbody.innerHTML = records.length
+        ? records.map((r, idx) => {
+            const gRec = allGames[`${r.cls}_${r.seat}_${r.name}`];
+            const gTot = gRec ? gRec.total : 0;
+            return `<tr onclick="inspectStudentDetail(${idx})" class="cursor-pointer hover:bg-sky-50 transition">
+              <td class="p-3">${r.cls}</td>
+              <td class="p-3">${r.seat}</td>
+              <td class="p-3 font-bold text-sky-900 underline">${r.name}</td>
+              <td class="p-3 text-center font-bold">${r.score}</td>
+              <td class="p-3 text-center font-bold text-amber-900">${gTot}</td>
+              <td class="p-3 text-center">${r.imported ? '已匯入 U 欄' : '待匯入'}</td>
+              <td class="p-3 text-xs text-slate-500">${r.time}</td>
+            </tr>`;
+          }).join('')
+        : '<tr><td colspan="7" class="p-4 text-center text-slate-400">尚無紀錄</td></tr>';
+
+      const m = document.getElementById('teacherModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function inspectStudentDetail(idx) {
+      const records = getAllRecords();
+      const allGames = getAllGameProgress();
+      const r = records[idx];
+      if (!r) return;
+      const gRec = allGames[`${r.cls}_${r.seat}_${r.name}`];
+      const scoresObj = gRec?.scores || {};
+
+      document.getElementById('teacherDetailTitle').textContent = `📋 ${r.cls} 班 ${r.seat} 號 ${r.name} — 口試逐題答題狀況（總分 ${r.score}）`;
+      document.getElementById('teacherDetailGameSummary').textContent =
+        `10 關得分：${Array.from({ length: 10 }, (_, i) => `關${i + 1}:${scoresObj[i + 1] || 0}`).join(' / ')}（累計 ${gRec?.total || 0} 分）`;
+
+      const body = document.getElementById('teacherDetailBody');
+      const details = Array.isArray(r.details) ? r.details : [];
+      body.innerHTML = details.length
+        ? details.map(d => `<tr>
+            <td class="p-2.5 font-bold">${d.no}</td>
+            <td class="p-2.5">${d.part}</td>
+            <td class="p-2.5 text-slate-800">${d.answer || '—'}</td>
+            <td class="p-2.5 text-slate-600">${d.feedback || '—'}</td>
+            <td class="p-2.5 text-center font-bold">${d.score} / ${d.maxScore}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="5" class="p-3 text-center text-slate-400">此筆尚無逐題明細</td></tr>';
+
+      document.getElementById('teacherDetailPanel').classList.remove('hidden');
+    }
+
+    function closeTeacherModal() {
+      const m = document.getElementById('teacherModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function saveGasConfig() {
+      localStorage.setItem(STORAGE_GAS_KEY, document.getElementById('gasUrlInput').value.trim());
+      localStorage.setItem(STORAGE_KEY_NAME, document.getElementById('bridgeKeyInput').value.trim());
+      showToast('已儲存 GAS 設定！', 'success');
+    }
+    function clearAllRecords() {
+      localStorage.removeItem(STORAGE_RECORDS_KEY);
+      localStorage.removeItem(STORAGE_GAMES_KEY);
+      isUnlocked = false;
+      gameScores = {};
+      openTeacherModal();
+      updateHubUI();
+    }
+
+    let stageMode = 1, stageIdx = 0, stageScore = 0, stageItems = [], puzzleSelected = [];
+
+    function openGame(num) {
+      if (!isUnlocked) { showToast('請先完成 AI 口試小考並匯入 U 欄後才能解鎖喔！', 'warn'); return; }
+      if (num === 10) { startGame4Lobby(); return; }
+      stageMode = num;
+      stageIdx = 0;
+      stageScore = 0;
+      stageItems = buildStageItems(num);
+      showView('gameStageView');
+      renderStageItem();
+    }
+
+    function buildStageItems(num) {
+      if (num === 1) {
+        return shuffle(PHONICS_POOL).slice(0, 6).map(w => ({
+          type: 'choice', audio: w, q: '請聽音檔，選出正確單字：',
+          opts: shuffle([w, ...shuffle(PHONICS_POOL.filter(x => x !== w)).slice(0, 3)]), ans: w
+        }));
+      }
+      if (num === 2) {
+        const pool = [
+          { type: 'choice', visual: 'apples', mode: 'near', q: 'What are these?', opts: ["They're apples.", "It's hot.", "It's sunny."], ans: "They're apples." },
+          { type: 'choice', visual: 'sandwiches', mode: 'far', q: 'What are those?', opts: ["They're sandwiches.", 'Yes, I am.', "It's rainy."], ans: "They're sandwiches." },
+          { type: 'choice', visual: 'juice', q: 'Do you want some juice?', opts: ['Yes, I do.', "They're grapes.", "It's windy."], ans: 'Yes, I do.' },
+          { type: 'choice', visual: 'cake', q: 'Do you want some pizza?', opts: ['No, we want cake.', "It's cloudy.", 'Yes, he is.'], ans: 'No, we want cake.' },
+          { type: 'choice', visual: 'sunny', q: "How's the weather?", opts: ["It's sunny.", "I'm hungry.", "They're apples."], ans: "It's sunny." },
+          { type: 'choice', visual: 'hungry', q: 'Are you hungry?', opts: ['Yes, I am.', "It's rainy.", 'No, we want cake.'], ans: 'Yes, I am.' }
+        ];
+        return shuffle(pool).slice(0, 5);
+      }
+      if (num === 3) {
+        const pool = [
+          { type: 'puzzle', hint: 'Do you like hot dogs?', words: ['Do', 'you', 'like', 'hot dogs', '?'] },
+          { type: 'puzzle', hint: 'We want some juice.', words: ['We', 'want', 'some', 'juice', '.'] },
+          { type: 'puzzle', hint: 'What are those?', words: ['What', 'are', 'those', '?'] },
+          { type: 'puzzle', hint: "It's sunny and hot.", words: ["It's", 'sunny', 'and', 'hot', '.'] },
+          { type: 'puzzle', hint: 'Is he tired?', words: ['Is', 'he', 'tired', '?'] }
+        ];
+        return shuffle(pool).slice(0, 4);
+      }
+      if (num === 4) {
+        const passages = [
+          [
+            { type: 'choice', passage: 'Today is sunny and hot. Tom and Amy are at the park. Tom is thirsty and wants some water. Amy is hungry and likes bananas.', q: '1. How is the weather today?', opts: ['Sunny and hot', 'Rainy and cold', 'Cloudy and windy', 'Snowy and cool'], ans: 'Sunny and hot' },
+            { type: 'choice', passage: 'Today is sunny and hot. Tom and Amy are at the park. Tom is thirsty and wants some water. Amy is hungry and likes bananas.', q: '2. What does Tom want?', opts: ['Some water', 'Some cake', 'Hot dogs', 'Pizza'], ans: 'Some water' },
+            { type: 'choice', passage: 'Leo sees some apples near him and some sandwiches far away. He says, "No pizza, we want cake!"', q: '3. What do they want instead of pizza?', opts: ['Cake', 'Rice', 'Tea', 'Milk'], ans: 'Cake' }
+          ],
+          [
+            { type: 'choice', passage: 'It is rainy and cool. Ben is tired and wants some tea. Lily is happy and likes oranges.', q: '1. How is the weather?', opts: ['Rainy and cool', 'Sunny and hot', 'Windy and warm', 'Hot and dry'], ans: 'Rainy and cool' },
+            { type: 'choice', passage: 'It is rainy and cool. Ben is tired and wants some tea. Lily is happy and likes oranges.', q: '2. Who likes oranges?', opts: ['Lily', 'Ben', 'Tom', 'Leo'], ans: 'Lily' },
+            { type: 'choice', passage: 'It is rainy and cool. Ben is tired and wants some tea. Lily is happy and likes oranges.', q: '3. What does Ben want?', opts: ['Some tea', 'Some milk', 'Hamburgers', 'Ice cream'], ans: 'Some tea' }
+          ]
+        ];
+        return pickRandom(passages);
+      }
+      if (num === 5) {
+        const pool = [
+          { type: 'text', visual: 'rainy', q: '看圖拼出天氣單字（提示：r____）：', ans: 'rainy' },
+          { type: 'text', visual: 'tired', q: '看圖拼出情緒單字（提示：t____）：', ans: 'tired' },
+          { type: 'text', visual: 'milk', q: '看圖拼出飲品單字（提示：m___）：', ans: 'milk' },
+          { type: 'text', visual: 'apples', q: '看圖拼出複數單字（提示：a_____）：', ans: 'apples' },
+          { type: 'text', visual: 'hungry', q: '看圖拼出情緒單字（提示：h_____）：', ans: 'hungry' },
+          { type: 'text', visual: 'juice', q: '看圖拼出飲品單字（提示：j____）：', ans: 'juice' }
+        ];
+        return shuffle(pool).slice(0, 4);
+      }
+      if (num === 6) {
+        const pool = [
+          { type: 'text', mic: true, audio: 'What are these?', visual: 'bananas', mode: 'near', q: '請說出複數名詞（例：They\'re bananas.）：', ans: 'bananas' },
+          { type: 'text', mic: true, audio: 'Do you want some juice?', visual: 'juice', q: '請用完整句型回答：', ans: 'yes' },
+          { type: 'text', mic: true, audio: "How's the weather?", visual: 'windy', q: '請說出天氣句子（例：It\'s windy.）：', ans: 'windy' },
+          { type: 'text', mic: true, audio: 'Is he tired?', visual: 'happy', q: '請用情緒字回答：', ans: 'happy' }
+        ];
+        return shuffle(pool).slice(0, 3);
+      }
+      if (num === 7) {
+        const pool = [
+          { type: 'choice', audio: "It's cloudy and cool.", q: '聽音選句：', opts: ["It's cloudy and cool.", "It's rainy and hot.", 'Are you hungry?'], ans: "It's cloudy and cool." },
+          { type: 'choice', audio: 'Is he thirsty?', q: '聽音選句：', opts: ['Is he thirsty?', 'Is she angry?', 'What are those?'], ans: 'Is he thirsty?' },
+          { type: 'choice', audio: "It's windy and warm.", q: '聽音選句：', opts: ["It's windy and warm.", "It's cold.", 'Do you like tea?'], ans: "It's windy and warm." },
+          { type: 'choice', audio: 'Is she sad?', q: '聽音選句：', opts: ['Is she sad?', 'Are you full?', 'What are these?'], ans: 'Is she sad?' }
+        ];
+        return shuffle(pool).slice(0, 3);
+      }
+      if (num === 8) {
+        const pool = [
+          { type: 'choice', q: 'What are ______? (far)', opts: ['those', 'this', 'it'], ans: 'those' },
+          { type: 'choice', q: 'Do you want ______ juice?', opts: ['some', 'a', 'many'], ans: 'some' },
+          { type: 'text', q: "填空：They're _______ (hamburgers).", ans: 'hamburgers' },
+          { type: 'text', q: '填空：I want some _______ (cake).', ans: 'cake' }
+        ];
+        return shuffle(pool).slice(0, 3);
+      }
+      return shuffle([...MOOD_ITEMS.map(m => m.key), ...PHONICS_POOL]).slice(0, 4).map(w => ({
+        type: 'text', audio: w, q: '聽音拼寫單字：', ans: w.toLowerCase()
+      }));
+    }
+
+    async function renderStageItem() {
+      stopAllSpeechInputs();
+      const meta = GAMES_META.find(g => g.id === stageMode);
+      if (stageIdx >= stageItems.length) {
+        await syncGameProgressToSheet(stageMode, stageScore);
+        showToast(`完成 ${meta.title}！本次得分：${stageScore} 分，已同步總分。`, 'success');
+        goHome();
+        return;
+      }
+      const item = stageItems[stageIdx];
+      document.getElementById('stageSkillBadge').textContent = meta.skill;
+      document.getElementById('stageTitle').textContent = meta.title;
+      document.getElementById('stageProgress').textContent = `第 ${stageIdx + 1} / ${stageItems.length} 題`;
+      document.getElementById('stageScore').textContent = `分數：${stageScore}`;
+      document.getElementById('stageFeedback').textContent = '';
+
+      const passageBox = document.getElementById('stagePassageBox');
+      if (item.passage) { passageBox.textContent = item.passage; passageBox.classList.remove('hidden'); }
+      else passageBox.classList.add('hidden');
+
+      const visBox = document.getElementById('stageVisualBox');
+      if (item.visual) { visBox.innerHTML = buildPromptSVG(item.visual, item.mode || 'single'); visBox.classList.remove('hidden'); }
+      else { visBox.innerHTML = ''; visBox.classList.add('hidden'); }
+
+      const audioWrap = document.getElementById('stageAudioWrap');
+      if (item.audio) { audioWrap.classList.remove('hidden'); speakText(item.audio); }
+      else audioWrap.classList.add('hidden');
+
+      document.getElementById('stageQuestion').textContent = item.q;
+
+      const optBox = document.getElementById('stageOptions');
+      const puzzleArea = document.getElementById('stagePuzzleArea');
+      const inputArea = document.getElementById('stageInputArea');
+      optBox.innerHTML = '';
+      puzzleArea.classList.add('hidden');
+      inputArea.classList.add('hidden');
+
+      if (item.type === 'choice') {
+        item.opts.forEach(o => {
+          const btn = document.createElement('button');
+          btn.className = 'py-3.5 px-4 rounded-2xl border-2 border-sky-200 bg-sky-50 hover:bg-sky-100 font-bold text-lg text-slate-900';
+          btn.textContent = o;
+          btn.onclick = () => {
+            if (o === item.ans) { stageScore += 20; document.getElementById('stageFeedback').textContent = '✅ 答對了！+20 分'; }
+            else document.getElementById('stageFeedback').textContent = `❌ 正確答案：${item.ans}`;
+            setTimeout(() => { stageIdx++; renderStageItem(); }, 900);
+          };
+          optBox.appendChild(btn);
+        });
+      } else if (item.type === 'puzzle') {
+        puzzleArea.classList.remove('hidden');
+        puzzleSelected = [];
+        document.getElementById('puzzleAnswerBox').innerHTML = '';
+        const pool = document.getElementById('puzzlePoolBox');
+        pool.innerHTML = '';
+        shuffle(item.words).forEach(w => {
+          const btn = document.createElement('button');
+          btn.className = 'px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 font-bold text-lg text-amber-950';
+          btn.textContent = w;
+          btn.onclick = () => { btn.classList.add('hidden'); puzzleSelected.push({ w, btn }); renderPuzzleBox(); };
+          pool.appendChild(btn);
+        });
+      } else if (item.type === 'text') {
+        inputArea.classList.remove('hidden');
+        document.getElementById('stageTextInput').value = '';
+        document.getElementById('stageMicBtn').classList.toggle('hidden', !item.mic);
+      }
+    }
+
+    function playStageAudio() {
+      const item = stageItems[stageIdx];
+      if (item && item.audio) speakText(item.audio);
+    }
+
+    function renderPuzzleBox() {
+      const box = document.getElementById('puzzleAnswerBox');
+      box.innerHTML = '';
+      puzzleSelected.forEach((s, i) => {
+        const chip = document.createElement('button');
+        chip.className = 'px-3.5 py-1.5 rounded-xl bg-sky-100 border-2 border-sky-300 font-bold text-lg text-sky-950';
+        chip.textContent = s.w;
+        chip.onclick = () => { s.btn.classList.remove('hidden'); puzzleSelected.splice(i, 1); renderPuzzleBox(); };
+        box.appendChild(chip);
+      });
+    }
+    function clearPuzzle() { puzzleSelected.forEach(s => s.btn.classList.remove('hidden')); puzzleSelected = []; renderPuzzleBox(); }
+    function submitPuzzle() {
+      const item = stageItems[stageIdx];
+      if (puzzleSelected.map(s => s.w).join(' ') === item.words.join(' ')) {
+        stageScore += 25;
+        document.getElementById('stageFeedback').textContent = '✅ 重組正確！+25 分';
+        setTimeout(() => { stageIdx++; renderStageItem(); }, 900);
+      } else {
+        document.getElementById('stageFeedback').textContent = '❌ 順序還不太對，再試一次！';
+      }
+    }
+
+    function submitStageText() {
+      stopAllSpeechInputs();
+      const item = stageItems[stageIdx];
+      const val = document.getElementById('stageTextInput').value.trim().toLowerCase();
+      if (!val) { showToast('請先輸入內容！', 'warn'); return; }
+      if (val.includes(item.ans.toLowerCase())) {
+        stageScore += 25;
+        document.getElementById('stageFeedback').textContent = '✅ 太棒了！+25 分';
+      } else {
+        document.getElementById('stageFeedback').textContent = `❌ 參考答案包含：${item.ans}`;
+      }
+      setTimeout(() => { stageIdx++; renderStageItem(); }, 1000);
+    }
+
+    function toggleStageMic() {
+      const btn = document.getElementById('stageMicBtn');
+      if (isStageRecording && stageRecognition) {
+        stopAllSpeechInputs();
+        return;
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('此瀏覽器不支援即時語音轉文字，請直接在文字框輸入。', 'warn');
+        return;
+      }
+
+      stopAllSpeechInputs();
+      stageRecognition = new SpeechRec();
+      stageRecognition.lang = 'en-US';
+      stageRecognition.interimResults = true;
+      stageRecognition.maxAlternatives = 1;
+
+      stageRecognition.onstart = () => {
+        isStageRecording = true;
+        btn.classList.add('recording-pulse', '!bg-rose-500', '!text-white', '!border-rose-600');
+        btn.textContent = '⏹ 辨識中... 再按停止';
+      };
+
+      stageRecognition.onresult = (e) => {
+        let transcript = '';
+        for (let i = 0; i < e.results.length; i++) {
+          transcript += e.results[i][0].transcript;
+        }
+        document.getElementById('stageTextInput').value = transcript.trim();
+      };
+
+      stageRecognition.onerror = (e) => {
+        stopAllSpeechInputs();
+        showToast(`語音辨識未完成（${e.error || '權限或網路問題'}），請直接輸入。`, 'warn');
+      };
+
+      stageRecognition.onend = () => {
+        stopAllSpeechInputs();
+      };
+
+      try {
+        stageRecognition.start();
+      } catch (_) {
+        stopAllSpeechInputs();
+        showToast('無法啟動語音辨識，請直接在文字框輸入。', 'warn');
+      }
+    }
+
+    const PVP_BANK = [
+      { q: 'What are these? (apples)', audio: 'What are these?', ans: "They're apples.", opts: ["They're apples.", "It's apples.", "It's apple."] },
+      { q: 'Do you like bananas?', audio: 'Do you like bananas?', ans: 'Yes, I do.', opts: ['Yes, I do.', 'Yes, I am.', 'No, I am not.'] },
+      { q: 'Do you want some tea?', audio: 'Do you want some tea?', ans: "No, we don't.", opts: ["No, we don't.", "No, we aren't.", "They're tea."] },
+      { q: "How's the weather? (sunny)", audio: "How's the weather?", ans: "It's sunny.", opts: ["It's sunny.", "I'm hungry.", "They're apples."] },
+      { q: 'Are you hungry?', audio: 'Are you hungry?', ans: 'Yes, I am.', opts: ['Yes, I am.', "It's rainy.", 'No, we want cake.'] },
+      { q: 'Is he tired?', audio: 'Is he tired?', ans: 'Yes, he is.', opts: ['Yes, he is.', 'Yes, I do.', "They're grapes."] },
+      { q: 'Listen: "zip"', audio: 'zip', ans: 'zip', opts: ['zip', 'sip', 'sock'] },
+      { q: 'Listen: "duck"', audio: 'duck', ans: 'duck', opts: ['duck', 'tuck', 'gut'] }
+    ];
+
+    const pvpState = { roomId: '', room: null, pollTimer: null, handledInvites: new Set(), qs: [], idx: 0, score: 0 };
+
+    function startGame4Lobby() {
+      showView('game4View');
+      document.getElementById('pvpLobbyPanel').classList.remove('hidden');
+      document.getElementById('pvpBattlePanel').classList.add('hidden');
+      stopPvpPolling();
+      syncPvpLobby();
+      pvpState.pollTimer = setInterval(syncPvpLobby, 3000);
+    }
+    function stopPvpPolling() { if (pvpState.pollTimer) { clearInterval(pvpState.pollTimer); pvpState.pollTimer = null; } }
+
+    async function syncPvpLobby() {
+      if (!currentStudent) return;
+      try {
+        const d = await gasGet({ action: 'pvpLobby', cls: currentStudent.cls, no: currentStudent.seat, roomId: pvpState.roomId || '' });
+        if (!d || !d.ok) return;
+        if (!d.myExamDone) {
+          document.getElementById('pvpLobbyStatus').textContent = '尚未偵測到 U 欄口試成績';
+          document.getElementById('pvpOnlineList').innerHTML = '<div class="text-rose-600 font-bold">請先完成口試並匯入 U 欄「期末考口試」後再進入對戰！</div>';
+          return;
+        }
+        document.getElementById('pvpLobbyStatus').textContent = '已連線大廳（每 3 秒同步）';
+        const others = (d.online || []).filter(p => Number(p.no) !== Number(currentStudent.seat));
+        document.getElementById('pvpOnlineList').innerHTML = others.length
+          ? others.map(p => `
+              <div class="flex items-center justify-between p-3 rounded-2xl border-2 border-sky-100 bg-sky-50/50">
+                <span class="font-bold text-slate-800">${p.no} 號 ${p.name}</span>
+                <button onclick="sendPvpInvite(${p.no})" class="btn-warm px-4 py-2 rounded-xl font-bold text-amber-950">邀請對戰</button>
+              </div>`).join('')
+          : '<div class="text-slate-500 text-sm">目前沒有其他已考完口試的同學在線喔！</div>';
+
+        if (!pvpState.roomId && Array.isArray(d.invites) && d.invites.length) {
+          const inv = d.invites[d.invites.length - 1];
+          if (!pvpState.handledInvites.has(inv.roomId)) {
+            pvpState.handledInvites.add(inv.roomId);
+            const accept = confirm(`${inv.fromNo} 號 ${inv.fromName} 邀請你進行跨平板 PK 對戰，要接受嗎？`);
+            const res = await gasPost({ action: 'pvpRespond', roomId: inv.roomId, accept });
+            if (accept && res && res.ok) { pvpState.roomId = inv.roomId; pvpState.room = res.room; beginPvpBattle(res.room.seed); }
+          }
+        }
+        if (d.room) {
+          const prevStatus = pvpState.room ? pvpState.room.status : '';
+          pvpState.room = d.room;
+          updatePvpScoreBar(d.room);
+          if (prevStatus !== 'active' && d.room.status === 'active') beginPvpBattle(d.room.seed);
+          else if (d.room.status === 'declined') { showToast('對方婉拒了邀請。', 'warn'); pvpState.roomId = ''; pvpState.room = null; }
+          else if (d.room.status === 'finished') {
+            stopPvpPolling();
+            const me = Number(d.room.p1.no) === Number(currentStudent.seat) ? d.room.p1 : d.room.p2;
+            const op = Number(d.room.p1.no) === Number(currentStudent.seat) ? d.room.p2 : d.room.p1;
+            const finalScore = me.score + (me.score > op.score ? 20 : 10);
+            await syncGameProgressToSheet(10, finalScore);
+            const outcome = me.score > op.score ? '你贏了！' : me.score < op.score ? '再接再厲！' : '平手！';
+            alert(`對戰結束！${outcome}\n我方：${me.score} 分 vs 對手：${op.score} 分`);
+            pvpState.roomId = ''; pvpState.room = null; startGame4Lobby();
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function sendPvpInvite(toNo) {
+      const res = await gasPost({ action: 'pvpInvite', fromNo: Number(currentStudent.seat), fromName: currentStudent.name, toNo: Number(toNo) });
+      if (res && res.ok && res.roomId) { pvpState.roomId = res.roomId; showToast('已送出邀請，等待對方接受中...', 'info'); }
+    }
+
+    function seededRandom(seed) {
+      let a = seed >>> 0;
+      return () => {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function shuffleBySeed(arr, seed) {
+      const a = [...arr]; const rnd = seededRandom(seed);
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+
+    function beginPvpBattle(seed) {
+      pvpState.qs = shuffleBySeed(PVP_BANK, seed);
+      pvpState.idx = 0; pvpState.score = 0;
+      document.getElementById('pvpLobbyPanel').classList.add('hidden');
+      document.getElementById('pvpBattlePanel').classList.remove('hidden');
+      document.getElementById('pvpFeedback').textContent = '';
+      renderPvpQuestion();
+    }
+
+    function renderPvpQuestion() {
+      const q = pvpState.qs[pvpState.idx];
+      document.getElementById('pvpRoundText').textContent = `第 ${pvpState.idx + 1} / ${pvpState.qs.length} 題`;
+      document.getElementById('pvpQuestionText').textContent = q.q;
+      const box = document.getElementById('pvpOptions'); box.innerHTML = '';
+      q.opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'py-3 px-4 rounded-2xl border-2 border-sky-200 bg-sky-50 hover:bg-sky-100 font-bold text-lg text-slate-900';
+        btn.textContent = opt;
+        btn.onclick = () => answerPvp(opt);
+        box.appendChild(btn);
+      });
+      speakText(q.audio);
+    }
+
+    function playPvpAudio() { if (pvpState.qs[pvpState.idx]) speakText(pvpState.qs[pvpState.idx].audio); }
+
+    async function answerPvp(choice) {
+      const q = pvpState.qs[pvpState.idx];
+      if (choice === q.ans) { pvpState.score += 10; document.getElementById('pvpFeedback').textContent = '✅ 答對了！+10 分'; }
+      else { document.getElementById('pvpFeedback').textContent = `❌ 正確答案：${q.ans}`; }
+      pvpState.idx++;
+      const isDone = pvpState.idx >= pvpState.qs.length;
+      const res = await gasPost({ action: 'pvpProgress', roomId: pvpState.roomId, no: Number(currentStudent.seat), score: pvpState.score, done: isDone });
+      if (res && res.room) updatePvpScoreBar(res.room);
+      if (!isDone) setTimeout(renderPvpQuestion, 700);
+      else {
+        await syncGameProgressToSheet(10, pvpState.score);
+        document.getElementById('pvpOptions').innerHTML = '';
+        document.getElementById('pvpQuestionText').textContent = '你已完成作答，等待對手完成結算...';
+      }
+    }
+
+    function updatePvpScoreBar(room) {
+      const me = Number(room.p1.no) === Number(currentStudent.seat) ? room.p1 : room.p2;
+      const op = Number(room.p1.no) === Number(currentStudent.seat) ? room.p2 : room.p1;
+      document.getElementById('pvpScoreBar').innerHTML = `我方：<b>${me.score}</b> 分 ｜ 對手：<b>${op.score}</b> 分 ${op.done ? '(已完成)' : '(作答中...)'}`;
+    }
+
+    renderGameCards();
+  </script>
+</body>
+</html>
