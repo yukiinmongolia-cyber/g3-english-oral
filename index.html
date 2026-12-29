@@ -3,57 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>三年級115上學期期末複習&amp;口試｜小小商店</title>
+  <title>三年級115上學期期末複習&amp;口試｜英語快樂小舖</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
-      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
-      background-color: #f6efe4;
-      background-image:
-        linear-gradient(rgba(246, 239, 228, 0.88), rgba(246, 239, 228, 0.94)),
-        repeating-linear-gradient(90deg, rgba(139,111,92,0.06) 0px, rgba(139,111,92,0.06) 2px, transparent 2px, transparent 84px);
-      color: #2c241b;
+      font-family: Arial, "DFKai-SB", "BiauKai", "標楷體", serif;
+      background: radial-gradient(circle at top, #fff7ed 0%, #fef3c7 48%, #e0f2fe 100%);
+      color: #1e293b;
     }
-    .padlet-awning {
-      height: 14px;
+    .shop-awning {
       background: repeating-linear-gradient(
         90deg,
-        #c8372d 0px,
-        #c8372d 30px,
-        #fdfaf2 30px,
-        #fdfaf2 60px
+        #f97316 0px,
+        #f97316 28px,
+        #fff7ed 28px,
+        #fff7ed 56px
       );
-      border-bottom: 2px solid #8b6f5c;
+      height: 12px;
+      border-bottom: 2px solid #ea580c;
     }
-    .padlet-card {
-      background: #fdfaf2;
-      border: 2px solid #8b6f5c;
-      border-radius: 18px;
-      box-shadow: 0 3px 0 rgba(120, 90, 70, 0.22);
-    }
-    .btn-crimson {
-      background: #c8372d;
-      color: #ffffff;
-      border: 2px solid #8f221b;
-    }
-    .btn-crimson:hover { background: #b12e25; }
     .btn-warm {
-      background: #f3d27a;
-      color: #2c241b;
-      border: 2px solid #9a7426;
+      background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+      border: 2px solid #eab308;
+      box-shadow: 0 4px 0 #ca8a04;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
+    .btn-warm:active { transform: translateY(3px); box-shadow: 0 1px 0 #ca8a04; }
+    .btn-orange {
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 100%);
+      border: 2px solid #ea580c;
+      box-shadow: 0 4px 0 #c2410c;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-orange:active { transform: translateY(3px); box-shadow: 0 1px 0 #c2410c; }
     .btn-mint {
-      background: #86efac;
-      color: #14532d;
-      border: 2px solid #166534;
+      background: linear-gradient(180deg, #6ee7b7 0%, #34d399 100%);
+      border: 2px solid #10b981;
+      box-shadow: 0 4px 0 #059669;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
+    .btn-mint:active { transform: translateY(3px); box-shadow: 0 1px 0 #059669; }
     .btn-sky {
-      background: #bae6fd;
-      color: #0c4a6e;
-      border: 2px solid #0369a1;
+      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%);
+      border: 2px solid #0ea5e9;
+      box-shadow: 0 4px 0 #0284c7;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
+    .btn-sky:active { transform: translateY(3px); box-shadow: 0 1px 0 #0284c7; }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .recording-pulse { animation: pulse-ring 1.2s infinite; }
+    .locked-card { filter: grayscale(0.65); opacity: 0.78; }
     #ninjaCanvas {
-      background: linear-gradient(180deg, #2b211b 0%, #17120f 100%);
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
       touch-action: none;
       cursor: crosshair;
     }
@@ -61,343 +66,468 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 紅白商店遮雨棚 -->
-  <div class="padlet-awning sticky top-0 z-40"></div>
+  <!-- 商店遮雨棚裝飾 -->
+  <div class="shop-awning sticky top-0 z-40"></div>
 
-  <!-- 頂部導覽列（Padlet 簡潔膠囊列） -->
-  <header class="bg-[#fdfaf2]/95 backdrop-blur border-b-2 border-[#d6c5b3] sticky top-[14px] z-30">
-    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2 flex-wrap">
-        <button onclick="goHome()" class="px-3 py-1.5 rounded-full bg-[#f6efe4] border border-[#cbb8a4] text-sm font-bold text-[#2c241b] hover:bg-[#efe4d3]">
-          看板首頁
-        </button>
-        <button id="coinBadge" onclick="openShopView()" class="hidden px-3.5 py-1.5 rounded-full bg-[#f3d27a]/60 border border-[#b68d38] text-sm font-bold text-[#2c241b] flex items-center gap-1.5">
-          <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#eab308] border border-[#854d0e]"></span>
-          <span id="coinText">0</span>
-        </button>
-        <div id="oralScorePill" class="px-3.5 py-1.5 rounded-full bg-white border border-[#cbb8a4] text-sm font-bold text-[#4a3c31]">
-          口試：尚未完成
-        </div>
-        <div id="gameTotalPill" class="px-3.5 py-1.5 rounded-full bg-white border border-[#cbb8a4] text-sm font-bold text-[#4a3c31]">
-          總分 0
-        </div>
-        <div id="studentBadge" class="hidden px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-bold flex items-center gap-2">
-          <span id="badgeText"></span>
-          <button onclick="logoutStudent()" class="text-xs underline text-emerald-700">切換</button>
+  <!-- 頂部導覽列 -->
+  <header class="bg-white/95 backdrop-blur border-b-2 border-orange-200 sticky top-[12px] z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-11 h-11 rounded-2xl bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-2xl shadow-sm">🏪</div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-orange-950 leading-tight">三年級115上學期期末複習&amp;口試・英語快樂小舖</h1>
+          <p class="text-xs text-slate-500">Shop Quest • Earn Coins &amp; Foods • Unlock Fruit Ninja &amp; Level 10 PK</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="btnViewResult" onclick="showOralSummary()" class="hidden px-3.5 py-1.5 rounded-lg bg-white border border-[#8b6f5c] text-sm font-bold text-[#2c241b]">
-          成績總表
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <button id="coinBadge" onclick="openShopView()" class="hidden px-3.5 py-1.5 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-950 text-sm font-bold flex items-center gap-1.5 hover:bg-amber-200 transition">
+          <span>🪙</span><span id="coinText">0</span>
         </button>
-        <button onclick="openShopView()" class="btn-crimson px-4 py-1.5 rounded-lg text-sm font-bold">
-          商店
-        </button>
-        <button onclick="openTeacherModal()" class="btn-crimson px-4 py-1.5 rounded-lg text-sm font-bold">
-          老師
+        <div id="studentBadge" class="hidden px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold flex items-center gap-2">
+          <span id="badgeText"></span>
+          <button onclick="logoutStudent()" class="text-xs underline text-emerald-700 hover:text-emerald-900 ml-1">重登／切換</button>
+        </div>
+        <button onclick="openTeacherModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-sm font-bold flex items-center gap-1.5 transition">
+          <span>⚙️</span> 教師專區
         </button>
       </div>
     </div>
   </header>
 
-  <div id="toastBox" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[90%] rounded-xl px-4 py-3 shadow-lg border-2 text-center font-bold text-sm bg-[#fdfaf2] border-[#8b6f5c] text-[#2c241b]"></div>
+  <div id="toastBox" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[90%] rounded-2xl px-4 py-3 shadow-lg border-2 text-center font-bold text-base"></div>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
 
     <!-- 1. 登入畫面 -->
-    <section id="loginView" class="max-w-md mx-auto padlet-card p-7 mt-6">
+    <section id="loginView" class="max-w-lg mx-auto bg-white rounded-3xl shadow-md border-2 border-orange-300 p-6 sm:p-8 mt-4">
       <div class="text-center mb-6">
-        <div class="text-xs font-bold tracking-widest text-[#8b6f5c] uppercase mb-1">Padlet Shop Quest</div>
-        <h2 class="text-2xl font-bold text-[#2c241b]">英語快樂小舖看板</h2>
-        <p class="text-sm text-[#6b5b4e] mt-1">輸入班級與座號進入看板，完成口試解鎖第 10 關，集滿 5 份食物解鎖忍者水果。</p>
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-orange-100 border-2 border-orange-300 text-4xl mb-3 shadow-sm">🛍️</div>
+        <h2 class="text-2xl font-bold text-orange-950">歡迎光臨英語快樂小舖！</h2>
+        <p class="text-slate-600 mt-1 text-sm sm:text-base">
+          輸入班級與座號開始闖關賺金幣！完成 <strong>10 題口試</strong>可解鎖 <strong>關卡 10 雙人對戰</strong>，集滿 <strong>5 份食物</strong>還能玩隱藏版 <strong>忍者水果</strong>！
+        </p>
       </div>
+
       <form id="loginForm" class="space-y-4">
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-[#5c493c] mb-1">班級</label>
-            <input id="inputClass" type="text" placeholder="304" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#cbb8a4] bg-white text-base" />
+            <label class="block text-sm font-bold text-slate-700 mb-1">班級 Class</label>
+            <input id="inputClass" type="text" placeholder="例：304" required
+              class="w-full px-4 py-2.5 rounded-xl border-2 border-orange-200 focus:border-orange-400 focus:outline-none text-lg" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#5c493c] mb-1">座號</label>
-            <input id="inputSeat" type="number" min="1" max="60" placeholder="12" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#cbb8a4] bg-white text-base" />
+            <label class="block text-sm font-bold text-slate-700 mb-1">座號 Number</label>
+            <input id="inputSeat" type="number" min="1" max="60" placeholder="例：12" required
+              class="w-full px-4 py-2.5 rounded-xl border-2 border-orange-200 focus:border-orange-400 focus:outline-none text-lg" />
           </div>
         </div>
-        <button type="submit" class="w-full btn-crimson rounded-xl py-3 font-bold text-base">進入看板</button>
+        <button type="submit" class="w-full btn-warm rounded-2xl py-3.5 text-xl font-bold text-amber-950 mt-2">
+          進入商店 Start!
+        </button>
       </form>
     </section>
 
-    <!-- 2. Padlet 6x2 關卡牆 -->
-    <section id="hubView" class="hidden space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+    <!-- 2. 大廳／商店與關卡地圖 -->
+    <section id="hubView" class="hidden space-y-6">
+      <div id="hubBanner" class="rounded-3xl bg-white border-2 border-orange-300 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div>
-          <h2 class="text-xl font-bold text-[#2c241b]">期末複習與口試看板</h2>
-          <p id="hubStatusText" class="text-xs text-[#6b5b4e]">點擊卡片進入關卡；10 關累計與同步狀態顯示於下方。</p>
+          <h2 class="text-xl sm:text-2xl font-bold text-orange-950">🏪 英語快樂小舖・闖關地圖</h2>
+          <p id="hubStatusText" class="text-slate-600 mt-1 text-sm sm:text-base">
+            玩關卡賺金幣 → 去商店買食物 → 集滿 5 份解鎖「忍者水果」！
+          </p>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="syncStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-white border border-[#cbb8a4] text-[#5c493c]">本機／雲端待同步</span>
-          <span id="unlockBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#f3d27a]/60 border border-[#b68d38] text-[#2c241b]">關卡 1–9 已開放</span>
-        </div>
-      </div>
-
-      <!-- 6x2 卡片牆 -->
-      <div id="gameCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"></div>
-
-      <!-- 精簡得分統計列 -->
-      <div class="padlet-card p-4">
-        <div id="gameStatsGrid" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2 text-xs"></div>
-      </div>
-    </section>
-
-    <!-- 2.5 食物商店 -->
-    <section id="shopView" class="hidden max-w-4xl mx-auto space-y-4">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-[#8b6f5c] font-bold text-sm">返回看板</button>
-        <div class="flex items-center gap-2 text-sm font-bold">
-          <span class="px-3.5 py-1.5 rounded-full bg-[#f3d27a]/60 border border-[#b68d38]">金幣 <span id="shopCoinText">0</span></span>
-          <span class="px-3.5 py-1.5 rounded-full bg-white border border-[#8b6f5c]">食物籃 <span id="shopBagCount">0</span> / 5</span>
-        </div>
-      </div>
-      <div class="padlet-card p-6 space-y-5">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <div>
-            <h2 class="text-xl font-bold">食物商店</h2>
-            <p class="text-xs text-[#6b5b4e]">集滿 5 份食物即可解鎖額外關卡「忍者水果」入場券。</p>
+        <div class="flex flex-wrap gap-2">
+          <div id="oralScorePill" class="px-4 py-2 rounded-2xl bg-sky-50 border-2 border-sky-200 text-sky-900 font-bold text-sm sm:text-base whitespace-nowrap">
+            口試：尚未完成
           </div>
-          <button id="shopNinjaBtn" onclick="openNinjaGame()" class="hidden btn-mint px-4 py-2 rounded-xl text-sm font-bold">前往忍者水果</button>
+          <div id="gameTotalPill" class="px-4 py-2 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 font-bold text-sm sm:text-base whitespace-nowrap">
+            10 關累計總分：0
+          </div>
         </div>
-        <div id="shopItemsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-        <div class="rounded-xl bg-[#f6efe4] border border-[#cbb8a4] p-3">
-          <div class="text-xs font-bold text-[#6b5b4e] mb-1.5">已收集食物</div>
-          <div id="shopBasketBox" class="flex flex-wrap gap-2 text-sm text-[#6b5b4e]">尚未購買食物</div>
+      </div>
+
+      <!-- 商店與忍者水果快捷區 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-3xl bg-gradient-to-br from-amber-50 to-orange-100 border-2 border-orange-300 p-5 shadow-sm flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-white border-2 border-orange-300 flex items-center justify-center text-3xl shrink-0">🛒</div>
+            <div>
+              <h3 class="text-xl font-bold text-orange-950">食物商店 Food Shop</h3>
+              <p class="text-xs sm:text-sm text-orange-800">目前擁有：<strong id="foodCountText">0</strong> / 5 份食物</p>
+              <div class="w-36 h-2.5 bg-white rounded-full overflow-hidden mt-1 border border-orange-300">
+                <div id="foodProgressBar" class="h-full bg-orange-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          <button onclick="openShopView()" class="btn-orange rounded-2xl px-5 py-3 font-bold text-orange-950 whitespace-nowrap">逛商店 →</button>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-br from-rose-50 to-amber-50 border-2 border-rose-300 p-5 shadow-sm flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-white border-2 border-rose-300 flex items-center justify-center text-3xl shrink-0">🥷</div>
+            <div>
+              <h3 class="text-xl font-bold text-rose-950">隱藏關：忍者水果</h3>
+              <p id="ninjaTicketText" class="text-xs sm:text-sm text-rose-800 font-bold">集滿 5 份食物獲得入場券！</p>
+              <p class="text-xs text-slate-600 mt-0.5">最高紀錄：<span id="ninjaBestText">0</span> 分</p>
+            </div>
+          </div>
+          <button id="btnOpenNinja" onclick="openNinjaGame()" class="rounded-2xl px-5 py-3 font-bold whitespace-nowrap bg-slate-200 text-slate-500 border-2 border-slate-300 cursor-not-allowed">
+            🔒 未解鎖
+          </button>
+        </div>
+      </div>
+
+      <!-- 正式口試（10 題） -->
+      <div class="rounded-3xl bg-gradient-to-r from-sky-50 to-emerald-50 border-2 border-sky-300 p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="flex items-start gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-white border-2 border-sky-300 flex items-center justify-center text-3xl shrink-0">🎤</div>
+          <div>
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-1">解鎖關卡 10 必過 • 10 題滿分 100 • 過關送 50 金幣</div>
+            <h3 class="text-2xl font-bold text-sky-950">AI 期末口試小考（共 10 題）</h3>
+            <p class="text-slate-700 mt-1 text-sm sm:text-base">
+              1–2 題：these / those 複數問答｜3 題：Do you like...?｜4–5 題：some 問答｜6–10 題：聽音選字＋覆讀
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <button onclick="startOralExam()" class="btn-warm rounded-2xl px-7 py-3.5 text-lg font-bold text-amber-950 whitespace-nowrap">開始／重測口試</button>
+          <button id="btnViewResult" onclick="showOralSummary()" class="hidden btn-sky rounded-2xl px-5 py-3.5 text-lg font-bold text-sky-950 whitespace-nowrap">查看成績與匯入</button>
+        </div>
+      </div>
+
+      <!-- 10 關得分統計明細 -->
+      <div class="rounded-3xl bg-white border-2 border-amber-200 p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-amber-950">🏆 10 關得分統計（自動同步 Google Sheet 分頁）</h3>
+          <span id="syncStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">本機／雲端待同步</span>
+        </div>
+        <div id="gameStatsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-sm"></div>
+      </div>
+
+      <!-- 10 大關卡卡片 -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+          <h3 class="text-xl font-bold text-orange-950">聽・說・讀・寫 10 大闖關挑戰（過關領金幣🪙）</h3>
+          <span id="unlockBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">🔓 關卡 1–9 已開放 ｜ 🔒 關卡 10 待口試解鎖</span>
+        </div>
+        <div id="gameCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 2.5 食物商店頁面 -->
+    <section id="shopView" class="hidden max-w-4xl mx-auto space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border-2 border-orange-200 font-bold text-orange-900">← 回商店地圖</button>
+        <div class="flex items-center gap-2">
+          <div class="px-4 py-1.5 rounded-full bg-amber-100 border-2 border-amber-400 font-bold text-amber-950">🪙 我的金幣：<span id="shopCoinText">0</span></div>
+          <div class="px-4 py-1.5 rounded-full bg-orange-100 border-2 border-orange-300 font-bold text-orange-950">🎒 已收集：<span id="shopBagCount">0</span> / 5 份</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border-2 border-orange-300 p-6 shadow-md space-y-5">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-3xl font-bold text-orange-950">🛒 英語快樂小舖・食物架</h2>
+          <p class="text-slate-600 mt-1">玩關卡賺金幣，購買你喜歡的食物！<strong>集滿 5 份食物</strong>就能免費解鎖「<strong>🥷 忍者水果</strong>」入場券！</p>
+        </div>
+
+        <div id="shopItemsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+
+        <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-4 space-y-2">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="font-bold text-amber-950">🎒 我的食物籃 My Basket</h3>
+            <button id="shopNinjaBtn" onclick="openNinjaGame()" class="hidden btn-mint px-4 py-1.5 rounded-xl text-sm font-bold text-emerald-950">🥷 前往忍者水果！</button>
+          </div>
+          <div id="shopBasketBox" class="flex flex-wrap gap-2 text-2xl min-h-[38px] items-center text-slate-400">尚未購買食物，快去闖關賺金幣吧！</div>
         </div>
       </div>
     </section>
 
-    <!-- 2.8 忍者水果 -->
+    <!-- 2.8 隱藏關：忍者水果 -->
     <section id="ninjaView" class="hidden max-w-3xl mx-auto space-y-4">
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <button onclick="exitNinjaGame()" class="px-4 py-2 rounded-xl bg-white border border-[#8b6f5c] font-bold text-sm">返回看板</button>
-        <div class="flex items-center gap-2 text-sm font-bold">
-          <span class="px-3 py-1 rounded-full bg-white border border-[#8b6f5c]">剩餘 <span id="ninjaTimer">30</span>s</span>
-          <span class="px-3 py-1 rounded-full bg-[#f3d27a]/60 border border-[#b68d38]">得分 <span id="ninjaScore">0</span></span>
-          <span class="px-3 py-1 rounded-full bg-white border border-[#cbb8a4]">最高 <span id="ninjaBestText">0</span></span>
+        <button onclick="exitNinjaGame()" class="px-4 py-2 rounded-xl bg-white border-2 border-rose-200 font-bold text-rose-900">← 結束並回地圖</button>
+        <div class="flex items-center gap-2 font-bold">
+          <span class="px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-900">⏱ <span id="ninjaTimer">30</span> 秒</span>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900">得分：<span id="ninjaScore">0</span></span>
         </div>
       </div>
-      <div class="padlet-card p-5 space-y-3 text-center">
-        <div class="flex items-center justify-center gap-3 flex-wrap">
-          <span class="text-sm font-bold text-[#6b5b4e]">目標單字</span>
-          <span id="ninjaTargetBadge" class="px-4 py-1 rounded-full bg-[#c8372d] text-white font-bold text-lg">apples</span>
-          <button onclick="speakNinjaTarget()" class="px-3 py-1 rounded-lg bg-[#f6efe4] border border-[#8b6f5c] text-xs font-bold">朗讀</button>
+
+      <div class="bg-white rounded-3xl border-2 border-rose-300 p-4 sm:p-5 shadow-md space-y-3 text-center">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <span class="text-base sm:text-lg font-bold text-slate-700">🎯 任務目標：快砍</span>
+          <span id="ninjaTargetBadge" class="px-4 py-1.5 rounded-2xl bg-rose-500 text-white text-xl font-bold shadow">apples</span>
+          <button onclick="speakNinjaTarget()" class="px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-sm font-bold">🔊 聽發音</button>
         </div>
-        <div class="relative rounded-2xl overflow-hidden border-2 border-[#8b6f5c]">
+        <p class="text-xs sm:text-sm text-slate-600">用手指或滑鼠<strong>滑過（砍中）</strong>指定食物 +10 分；砍錯扣 5 分！每砍中 3 次會換下一個指定食物喔！</p>
+
+        <div class="relative rounded-2xl overflow-hidden border-4 border-orange-300 shadow-inner">
           <canvas id="ninjaCanvas" width="720" height="420" class="w-full h-auto block"></canvas>
-          <div id="ninjaOverlay" class="absolute inset-0 bg-[#17120f]/75 flex flex-col items-center justify-center gap-3 text-white p-4">
-            <h3 id="ninjaOverlayTitle" class="text-2xl font-bold">忍者水果挑戰</h3>
-            <p id="ninjaOverlayDesc" class="text-sm text-[#f6efe4] max-w-sm">30 秒內滑過指定的英文食物，每砍中 3 次切換目標。</p>
-            <button onclick="startNinjaRound()" class="btn-warm rounded-xl px-7 py-2.5 font-bold text-base">開始切水果</button>
+          <div id="ninjaOverlay" class="absolute inset-0 bg-slate-900/60 flex flex-col items-center justify-center gap-4 text-white p-4">
+            <div class="text-5xl">🥷🍉</div>
+            <h3 id="ninjaOverlayTitle" class="text-2xl sm:text-3xl font-bold">忍者水果挑戰賽</h3>
+            <p id="ninjaOverlayDesc" class="text-sm sm:text-base text-amber-100 max-w-sm">在 30 秒內，用滑鼠或手指快速滑過畫面中指定的英文食物！</p>
+            <button onclick="startNinjaRound()" class="btn-warm rounded-2xl px-8 py-3 text-xl font-bold text-amber-950">開始切水果！</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 口試畫面 -->
-    <section id="oralView" class="hidden max-w-3xl mx-auto space-y-4">
+    <!-- 3. 口試畫面（10 題） -->
+    <section id="oralView" class="hidden max-w-3xl mx-auto space-y-5">
       <div class="flex items-center justify-between">
-        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-[#8b6f5c] font-bold text-sm">返回看板</button>
+        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">← 回關卡地圖</button>
         <div class="text-right">
-          <span id="oralProgressText" class="font-bold text-sm">第 1 / 10 題</span>
-          <div class="w-40 h-2 bg-[#e7dacb] rounded-full overflow-hidden mt-1">
-            <div id="oralProgressBar" class="h-full bg-[#c8372d]" style="width: 10%"></div>
+          <span id="oralProgressText" class="font-bold text-sky-900 text-lg">第 1 / 10 題</span>
+          <div class="w-44 h-2.5 bg-sky-100 rounded-full overflow-hidden mt-1 border border-sky-200">
+            <div id="oralProgressBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 10%"></div>
           </div>
         </div>
       </div>
-      <div class="padlet-card p-6 sm:p-8 space-y-5">
+
+      <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-6 sm:p-8 space-y-5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <span id="oralPartBadge" class="px-3 py-1 rounded-full bg-[#f6efe4] border border-[#cbb8a4] text-xs font-bold">第 1 題</span>
-          <button onclick="playCurrentOralAudio()" class="px-4 py-1.5 rounded-xl bg-[#f3d27a]/60 border border-[#b68d38] text-xs font-bold">播放語音</button>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-sm font-bold">正式口試</span>
+            <span id="oralPartBadge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-sm font-bold">第 1 題</span>
+          </div>
+          <button onclick="playCurrentOralAudio()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-bold text-sm">🔊 播放題目語音</button>
         </div>
-        <h2 id="oralPromptText" class="text-2xl font-bold text-center"></h2>
-        <div id="oralImageBox" class="w-full max-w-md mx-auto rounded-2xl bg-[#f6efe4] border border-[#cbb8a4] p-4 flex items-center justify-center min-h-[160px]"></div>
-        <div id="oralSpecialHint" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-3 text-center text-sm font-bold">
-          提示：請加上 <code id="hintLikeExample">I like apples.</code> 再回答一次。
+
+        <h2 id="oralPromptText" class="text-2xl sm:text-3xl font-bold text-slate-900 text-center"></h2>
+        <div id="oralImageBox" class="w-full max-w-md mx-auto rounded-2xl bg-sky-50/70 border-2 border-sky-200 p-4 flex items-center justify-center min-h-[170px]"></div>
+
+        <div id="oralSpecialHint" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 text-center text-amber-950 font-bold text-base">
+          💡 提示：你只回答了 <code>No, I don't.</code>，請加上 <code id="hintLikeExample">I like apples.</code> 再回答一次！
         </div>
-        <div id="phonicsChoiceArea" class="hidden space-y-2">
-          <div id="phonicsOptions" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-w-lg mx-auto"></div>
+
+        <div id="phonicsChoiceArea" class="hidden space-y-3">
+          <p class="text-center font-bold text-slate-700">步驟 1：聽音檔，點選你聽到的正確單字</p>
+          <div id="phonicsOptions" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-w-lg mx-auto"></div>
         </div>
-        <div id="speakingInputArea" class="space-y-3 pt-2 border-t border-[#e7dacb]">
-          <p id="speakingStepLabel" class="text-center text-sm font-bold text-[#5c493c]">請按麥克風或輸入答案</p>
-          <div class="flex justify-center">
-            <button id="btnMic" onclick="toggleSpeechRecognition()" class="btn-sky rounded-xl px-5 py-2.5 font-bold text-sm">
-              <span id="micIcon">●</span> <span id="micLabel">開始說話</span>
+
+        <div id="speakingInputArea" class="space-y-4 pt-2 border-t border-slate-100">
+          <p id="speakingStepLabel" class="text-center font-bold text-slate-700">請按下麥克風回答，或在下方文字框輸入你的答案：</p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="btnMic" onclick="toggleSpeechRecognition()" class="btn-sky rounded-2xl px-6 py-3 text-lg font-bold text-sky-950 flex items-center gap-2">
+              <span id="micIcon">🎤</span> <span id="micLabel">按一下開始說話</span>
             </button>
           </div>
           <div class="flex flex-col sm:flex-row gap-2 max-w-xl mx-auto">
-            <input id="oralTextInput" type="text" placeholder="輸入英文作答" class="flex-1 px-4 py-2.5 rounded-xl border border-[#cbb8a4] bg-white" />
-            <button onclick="evaluateOralAnswer()" class="btn-mint rounded-xl px-5 py-2.5 font-bold text-sm">送出評分</button>
+            <input id="oralTextInput" type="text" placeholder="語音轉文字結果（亦可手動輸入）"
+              class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-lg" />
+            <button onclick="evaluateOralAnswer()" class="btn-mint rounded-xl px-6 py-3 font-bold text-emerald-950 whitespace-nowrap">送出評分</button>
           </div>
         </div>
-        <div id="oralFeedbackBox" class="hidden rounded-xl p-4 border border-[#8b6f5c] bg-[#f6efe4] space-y-2">
+
+        <div id="oralFeedbackBox" class="hidden rounded-2xl p-4 border-2 space-y-2">
           <div class="flex items-center justify-between">
-            <span id="feedbackTitle" class="font-bold"></span>
-            <span id="feedbackScore" class="px-3 py-0.5 rounded-full bg-white border border-[#cbb8a4] text-xs font-bold"></span>
+            <span id="feedbackTitle" class="font-bold text-lg"></span>
+            <span id="feedbackScore" class="px-3 py-1 rounded-full bg-white font-bold text-base border"></span>
           </div>
-          <p id="feedbackMessage" class="text-sm"></p>
-          <div class="text-right">
-            <button onclick="nextOralQuestion()" class="btn-crimson rounded-xl px-5 py-2 text-sm font-bold">下一題</button>
+          <p id="feedbackMessage" class="text-slate-700"></p>
+          <div class="text-right pt-2">
+            <button onclick="nextOralQuestion()" class="btn-warm rounded-xl px-6 py-2.5 font-bold text-amber-950">下一題 →</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. 口試成績總表 -->
-    <section id="oralSummaryView" class="hidden max-w-4xl mx-auto space-y-4">
-      <div class="padlet-card p-6 sm:p-8 space-y-5">
-        <div class="flex items-center justify-between flex-wrap gap-4 border-b border-[#e7dacb] pb-4">
+    <!-- 4. 口試成績總表與匯入 U 欄 -->
+    <section id="oralSummaryView" class="hidden max-w-4xl mx-auto space-y-5">
+      <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-slate-100 pb-4">
           <div>
-            <h2 class="text-2xl font-bold">口試成績總表</h2>
-            <p id="summaryStudentInfo" class="text-sm text-[#6b5b4e]"></p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-sky-900">🎉 口試成績總表（10 題）</h2>
+            <p id="summaryStudentInfo" class="text-slate-600 mt-1 text-base"></p>
           </div>
-          <div class="text-right">
-            <div class="text-xs text-[#6b5b4e]">總分</div>
-            <div id="summaryTotalScore" class="text-3xl font-bold">0</div>
+          <div class="text-center px-6 py-3 rounded-2xl bg-sky-50 border-2 border-sky-300">
+            <div class="text-xs font-bold text-sky-700">期末考口試總分</div>
+            <div id="summaryTotalScore" class="text-4xl font-bold text-sky-950">0</div>
           </div>
         </div>
+
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
+          <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-[#f6efe4] border-b border-[#cbb8a4]">
-                <th class="p-2.5">題號</th>
-                <th class="p-2.5">類型</th>
-                <th class="p-2.5">作答</th>
-                <th class="p-2.5">回饋</th>
-                <th class="p-2.5 text-center">分數</th>
+              <tr class="bg-sky-50 text-sky-900 border-b-2 border-sky-200">
+                <th class="p-3 rounded-tl-xl">題號</th>
+                <th class="p-3">單元／類型</th>
+                <th class="p-3">學生作答</th>
+                <th class="p-3">AI 回饋</th>
+                <th class="p-3 text-center rounded-tr-xl">分數（可微調）</th>
               </tr>
             </thead>
-            <tbody id="summaryTableBody" class="divide-y divide-[#e7dacb]"></tbody>
+            <tbody id="summaryTableBody" class="divide-y divide-slate-100 text-sm sm:text-base"></tbody>
           </table>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="importToBonusSystem()" class="btn-mint rounded-xl px-5 py-2.5 text-sm font-bold">匯入加分系統 U 欄</button>
-          <button onclick="copySingleCSV()" class="px-4 py-2.5 rounded-xl bg-white border border-[#8b6f5c] text-sm font-bold">複製 CSV</button>
-          <button onclick="downloadAllCSV()" class="px-4 py-2.5 rounded-xl bg-white border border-[#8b6f5c] text-sm font-bold">下載 CSV</button>
+
+        <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-5 space-y-4">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">📤</span>
+            <div>
+              <h3 class="text-lg font-bold text-emerald-950">匯入至「加分系統」U 欄（期末考口試）</h3>
+              <p class="text-sm text-emerald-800">完成匯入後，學生即可解鎖<strong>關卡 10 跨平板雙人對戰</strong>！</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button onclick="importToBonusSystem()" class="btn-mint rounded-2xl px-6 py-3 text-lg font-bold text-emerald-950">
+              ✅ 匯入至「加分系統」U 欄並解鎖關卡 10
+            </button>
+            <button onclick="copySingleCSV()" class="px-4 py-3 rounded-2xl bg-white border-2 border-emerald-300 text-emerald-900 font-bold hover:bg-emerald-100">📋 複製單筆 CSV</button>
+            <button onclick="downloadAllCSV()" class="px-4 py-3 rounded-2xl bg-white border-2 border-sky-300 text-sky-900 font-bold hover:bg-sky-50">💾 下載 CSV 總表</button>
+          </div>
+          <p id="importStatusMsg" class="text-sm font-bold text-emerald-800 hidden"></p>
         </div>
-        <p id="importStatusMsg" class="text-sm font-bold text-emerald-800 hidden"></p>
-        <div class="flex justify-between">
-          <button onclick="startOralExam()" class="px-4 py-2 rounded-xl bg-white border border-[#cbb8a4] text-sm font-bold">重新口試</button>
-          <button onclick="goHome()" class="btn-crimson rounded-xl px-5 py-2 text-sm font-bold">返回看板</button>
+
+        <div class="flex justify-between pt-2">
+          <button onclick="startOralExam()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">重新口試</button>
+          <button onclick="goHome()" class="btn-sky rounded-xl px-6 py-2.5 font-bold text-sky-950">返回商店地圖</button>
         </div>
       </div>
     </section>
 
-    <!-- 5. 關卡 1–9 容器 -->
-    <section id="gameStageView" class="hidden max-w-3xl mx-auto space-y-4">
+    <!-- 5. 通用關卡容器（關卡 1–9） -->
+    <section id="gameStageView" class="hidden max-w-3xl mx-auto space-y-5">
       <div class="flex items-center justify-between">
-        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-[#8b6f5c] font-bold text-sm">返回看板</button>
-        <div class="flex items-center gap-2 text-sm font-bold">
-          <span id="stageSkillBadge" class="px-3 py-1 rounded-full bg-white border border-[#cbb8a4]">技能</span>
-          <span id="stageScore" class="px-3 py-1 rounded-full bg-[#f3d27a]/60 border border-[#b68d38]">分數：0</span>
+        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border-2 border-orange-200 font-bold text-orange-900">← 回地圖</button>
+        <div class="flex items-center gap-2">
+          <span id="stageSkillBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-sm">技能</span>
+          <div class="px-4 py-1.5 rounded-full bg-sky-100 text-sky-900 font-bold" id="stageScore">分數：0</div>
         </div>
       </div>
-      <div class="padlet-card p-6 sm:p-8 space-y-5 text-center">
-        <h2 id="stageTitle" class="text-xl font-bold"></h2>
-        <p id="stageProgress" class="text-xs font-bold text-[#6b5b4e]"></p>
-        <div id="stagePassageBox" class="hidden text-left rounded-xl bg-[#f6efe4] border border-[#cbb8a4] p-4"></div>
+
+      <div class="bg-white rounded-3xl border-2 border-orange-200 p-6 sm:p-8 shadow-md space-y-5 text-center">
+        <h2 id="stageTitle" class="text-2xl font-bold text-orange-950"></h2>
+        <p id="stageProgress" class="text-slate-600 font-bold"></p>
+
+        <!-- 圖文閱讀卡容器（供關卡 4 使用） -->
+        <div id="stagePassageBox" class="hidden text-left rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 sm:p-5 text-slate-800 leading-relaxed text-base sm:text-lg space-y-3"></div>
         <div id="stageVisualBox" class="max-w-xs mx-auto"></div>
+
         <div id="stageAudioWrap" class="hidden">
-          <button onclick="playStageAudio()" class="btn-warm rounded-xl px-6 py-2.5 text-sm font-bold">播放語音</button>
+          <button onclick="playStageAudio()" class="btn-warm rounded-2xl px-7 py-3 text-lg font-bold text-amber-950">🔊 播放語音</button>
         </div>
-        <h3 id="stageQuestion" class="text-xl font-bold"></h3>
+
+        <h3 id="stageQuestion" class="text-2xl font-bold text-slate-900"></h3>
         <div id="stageOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto"></div>
+
         <div id="stagePuzzleArea" class="hidden space-y-3">
-          <div id="puzzleAnswerBox" class="min-h-[54px] p-3 rounded-xl border border-dashed border-[#8b6f5c] bg-[#f6efe4] flex flex-wrap gap-2 justify-center"></div>
+          <div id="puzzleAnswerBox" class="min-h-[58px] p-3 rounded-2xl border-2 border-dashed border-sky-300 bg-slate-50 flex flex-wrap gap-2 justify-center items-center"></div>
           <div id="puzzlePoolBox" class="flex flex-wrap gap-2 justify-center"></div>
-          <div class="flex justify-center gap-2">
-            <button onclick="clearPuzzle()" class="px-4 py-2 rounded-xl bg-white border border-[#cbb8a4] text-sm font-bold">重排</button>
-            <button onclick="submitPuzzle()" class="btn-mint rounded-xl px-5 py-2 text-sm font-bold">送出</button>
+          <div class="flex justify-center gap-3 pt-1">
+            <button onclick="clearPuzzle()" class="px-5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 font-bold text-slate-700">重排</button>
+            <button onclick="submitPuzzle()" class="btn-mint rounded-xl px-6 py-2 font-bold text-emerald-950">送出檢查</button>
           </div>
         </div>
+
         <div id="stageInputArea" class="hidden max-w-lg mx-auto space-y-3">
-          <div class="flex gap-2">
-            <input id="stageTextInput" type="text" placeholder="輸入英文..." class="flex-1 px-4 py-2.5 rounded-xl border border-[#cbb8a4] bg-white" />
-            <button onclick="submitStageText()" class="btn-mint rounded-xl px-5 py-2.5 text-sm font-bold">送出</button>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="stageTextInput" type="text" placeholder="請輸入英文單字或句子..."
+              class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-lg" />
+            <button onclick="submitStageText()" class="btn-mint rounded-xl px-6 py-3 font-bold text-emerald-950">送出</button>
           </div>
-          <button id="stageMicBtn" onclick="toggleStageMic()" class="hidden btn-sky rounded-xl px-4 py-2 text-sm font-bold">語音輸入</button>
+          <button id="stageMicBtn" onclick="toggleStageMic()" class="hidden btn-sky rounded-xl px-5 py-2 font-bold text-sky-950">🎤 語音輸入</button>
         </div>
-        <div id="stageFeedback" class="font-bold min-h-[28px]"></div>
+
+        <div id="stageFeedback" class="font-bold text-lg min-h-[30px]"></div>
       </div>
     </section>
 
-    <!-- 6. 關卡 10 雙人對戰 -->
-    <section id="game4View" class="hidden max-w-3xl mx-auto space-y-4">
+    <!-- 6. 關卡 10：跨平板雙人對戰 -->
+    <section id="game4View" class="hidden max-w-3xl mx-auto space-y-5">
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <button onclick="leavePvpToHome()" class="px-4 py-2 rounded-xl bg-white border border-[#8b6f5c] font-bold text-sm">返回看板</button>
-        <div id="pvpLobbyStatus" class="text-xs font-bold px-3 py-1.5 rounded-full bg-white border border-[#cbb8a4]">連線中...</div>
+        <button onclick="leavePvpToHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 font-bold text-slate-700">← 回地圖</button>
+        <div id="pvpLobbyStatus" class="text-sm font-bold text-sky-800 bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-full">連線中...</div>
       </div>
-      <div id="pvpLobbyPanel" class="padlet-card p-6 space-y-4">
-        <h2 class="text-xl font-bold">關卡 10：雙人對戰大廳</h2>
-        <div id="pvpOnlineList" class="space-y-2">讀取中...</div>
+
+      <div id="pvpLobbyPanel" class="bg-white rounded-3xl border-2 border-sky-200 p-6 shadow-md space-y-4">
+        <h2 class="text-2xl font-bold text-sky-900">⚔️ 關卡 10：跨平板雙人對戰大廳</h2>
+        <p class="text-slate-600 text-sm">只顯示「已考完口試並匯入 U 欄」且目前在線的同班同學。點選「邀請對戰」即可在各自平板開戰！</p>
+        <div id="pvpOnlineList" class="space-y-2">讀取在線名單中...</div>
       </div>
-      <div id="pvpBattlePanel" class="hidden padlet-card p-6 space-y-4">
-        <div id="pvpScoreBar" class="rounded-xl bg-[#f6efe4] border border-[#cbb8a4] p-3 text-center font-bold">我方：0 ｜ 對手：0</div>
-        <div class="flex items-center justify-between">
-          <span id="pvpRoundText" class="font-bold text-sm">第 1 / 6 題</span>
-          <button onclick="playPvpAudio()" class="px-3 py-1 rounded-lg bg-[#f3d27a]/60 border border-[#b68d38] text-xs font-bold">朗讀</button>
+
+      <div id="pvpBattlePanel" class="hidden bg-white rounded-3xl border-2 border-emerald-300 p-6 shadow-md space-y-5">
+        <div id="pvpScoreBar" class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 px-4 py-3 text-center font-bold text-lg text-emerald-950">
+          我方：0 分 ｜ 對手：0 分
         </div>
-        <h3 id="pvpQuestionText" class="text-xl font-bold text-center"></h3>
-        <div id="pvpOptions" class="grid grid-cols-1 gap-2 max-w-lg mx-auto"></div>
-        <div id="pvpFeedback" class="text-center font-bold min-h-[24px]"></div>
+        <div class="flex items-center justify-between">
+          <span id="pvpRoundText" class="font-bold text-sky-900">第 1 / 6 題</span>
+          <button onclick="playPvpAudio()" class="px-4 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm">🔊 朗讀題目</button>
+        </div>
+        <h3 id="pvpQuestionText" class="text-2xl font-bold text-slate-900 text-center"></h3>
+        <div id="pvpOptions" class="grid grid-cols-1 gap-3 max-w-lg mx-auto"></div>
+        <div id="pvpFeedback" class="text-center font-bold text-lg min-h-[28px]"></div>
       </div>
     </section>
 
   </main>
 
   <!-- 教師專區 Modal -->
-  <div id="teacherModal" class="fixed inset-0 bg-black/45 z-50 hidden items-center justify-center p-4">
-    <div class="padlet-card max-w-5xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5">
-      <div class="flex items-center justify-between border-b border-[#e7dacb] pb-3">
-        <h2 class="text-xl font-bold">教師專區</h2>
-        <button onclick="closeTeacherModal()" class="w-9 h-9 rounded-full bg-[#f6efe4] border border-[#cbb8a4] font-bold">✕</button>
+  <div id="teacherModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border-2 border-sky-200 space-y-6">
+      <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+        <h2 class="text-2xl font-bold text-sky-900">⚙️ 教師專區／學生答題明細與 U 欄串接</h2>
+        <button onclick="closeTeacherModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-lg">✕</button>
       </div>
-      <div class="rounded-xl bg-[#f6efe4] border border-[#cbb8a4] p-4 space-y-2">
-        <input id="gasUrlInput" type="url" class="w-full px-3 py-2 rounded-lg border border-[#cbb8a4] bg-white text-sm" />
-        <div class="flex gap-2">
-          <input id="bridgeKeyInput" type="text" class="flex-1 px-3 py-2 rounded-lg border border-[#cbb8a4] bg-white text-sm" />
-          <button onclick="saveGasConfig()" class="btn-crimson rounded-lg px-4 py-2 text-sm font-bold">儲存</button>
+
+      <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 space-y-3">
+        <label class="block font-bold text-sky-950">Google Apps Script Web App URL</label>
+        <input id="gasUrlInput" type="url" class="w-full px-4 py-2 rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm" />
+        <label class="block font-bold text-sky-950">BRIDGE_KEY 密碼</label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="bridgeKeyInput" type="text" class="flex-1 px-4 py-2 rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm" />
+          <button onclick="saveGasConfig()" class="btn-sky rounded-xl px-5 py-2 font-bold text-sky-950 whitespace-nowrap">儲存設定</button>
         </div>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <button onclick="downloadAllCSV()" class="btn-mint rounded-lg px-4 py-2 text-sm font-bold">匯出 CSV</button>
-        <button onclick="clearAllRecords()" class="px-4 py-2 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 text-sm font-bold">清除全部</button>
-      </div>
-      <div class="overflow-x-auto border border-[#cbb8a4] rounded-xl bg-white">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="bg-[#f6efe4] border-b border-[#cbb8a4]">
-              <th class="p-2.5">班級</th>
-              <th class="p-2.5">座號</th>
-              <th class="p-2.5">姓名</th>
-              <th class="p-2.5 text-center">口試</th>
-              <th class="p-2.5 text-center">10 關</th>
-              <th class="p-2.5 text-center">U 欄</th>
-              <th class="p-2.5">時間</th>
-              <th class="p-2.5 text-center">操作</th>
-            </tr>
-          </thead>
-          <tbody id="teacherTableBody" class="divide-y divide-[#e7dacb]"></tbody>
-        </table>
-      </div>
-      <div id="teacherDetailPanel" class="hidden rounded-xl bg-[#f6efe4] border border-[#8b6f5c] p-4 space-y-2">
-        <div class="flex items-center justify-between">
-          <h4 id="teacherDetailTitle" class="font-bold text-sm"></h4>
-          <button onclick="document.getElementById('teacherDetailPanel').classList.add('hidden')" class="text-xs px-2.5 py-1 rounded bg-white border border-[#cbb8a4]">關閉</button>
+
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-800">已完成口試學生名單（點按學生可查看逐題答題狀況）</h3>
+          <div class="flex gap-2">
+            <button onclick="downloadAllCSV()" class="btn-mint rounded-xl px-4 py-2 text-sm font-bold text-emerald-950">💾 一鍵匯出 CSV</button>
+            <button onclick="clearAllRecords()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-sm font-bold">清除紀錄</button>
+          </div>
         </div>
-        <div id="teacherDetailGameSummary" class="text-xs font-bold"></div>
-        <div class="overflow-x-auto bg-white rounded-lg border border-[#cbb8a4]">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead><tr class="bg-[#f6efe4]"><th class="p-2">題號</th><th class="p-2">類型</th><th class="p-2">作答</th><th class="p-2">回饋</th><th class="p-2 text-center">得分</th></tr></thead>
-            <tbody id="teacherDetailBody" class="divide-y divide-[#e7dacb]"></tbody>
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-3">班級</th>
+                <th class="p-3">座號</th>
+                <th class="p-3">姓名</th>
+                <th class="p-3 text-center">口試分數</th>
+                <th class="p-3 text-center">10 關總分</th>
+                <th class="p-3 text-center">U 欄狀態</th>
+                <th class="p-3">完成時間</th>
+                <th class="p-3 text-center">操作</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody" class="divide-y divide-slate-100"></tbody>
           </table>
+        </div>
+
+        <div id="teacherDetailPanel" class="hidden rounded-2xl bg-amber-50/70 border-2 border-amber-300 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h4 id="teacherDetailTitle" class="font-bold text-amber-950 text-base"></h4>
+            <button onclick="document.getElementById('teacherDetailPanel').classList.add('hidden')" class="text-xs font-bold px-3 py-1 rounded-lg bg-white border border-amber-300 text-amber-900">關閉明細</button>
+          </div>
+          <div id="teacherDetailGameSummary" class="text-xs sm:text-sm text-slate-700 font-bold"></div>
+          <div class="overflow-x-auto bg-white rounded-xl border border-amber-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-amber-100 text-amber-950">
+                  <th class="p-2.5">題號</th>
+                  <th class="p-2.5">單元／類型</th>
+                  <th class="p-2.5">學生作答</th>
+                  <th class="p-2.5">AI 回饋</th>
+                  <th class="p-2.5 text-center">得分</th>
+                </tr>
+              </thead>
+              <tbody id="teacherDetailBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -622,11 +752,6 @@
 
     async function restoreGameProgressFromSheet(student) {
       gameScores = loadLocalGameScores(student);
-      const url = getGasUrl();
-      if (!url || location.protocol === 'file:') {
-        renderGameStats();
-        return;
-      }
       try {
         const res = await gasGet({ action: 'getGameProgress', cls: student.cls, no: student.seat });
         if (res && res.ok && res.scores) {
@@ -769,10 +894,9 @@
       const name = existing?.name || `${seat}號同學`;
 
       currentStudent = { cls, seat, name };
-      const badgeText = document.getElementById('badgeText');
-      if (badgeText) badgeText.textContent = `${cls}班 ${seat}號`;
-      document.getElementById('studentBadge')?.classList.remove('hidden');
-      document.getElementById('coinBadge')?.classList.remove('hidden');
+      document.getElementById('badgeText').textContent = `${cls}班 ${seat}號`;
+      document.getElementById('studentBadge').classList.remove('hidden');
+      document.getElementById('coinBadge').classList.remove('hidden');
 
       // 先清空前一位登入者的殘留狀態，避免切換帳號時延續
       isPvpUnlocked = false;
@@ -787,9 +911,7 @@
       await restoreGameProgressFromSheet(currentStudent);
 
       try {
-        const lobby = (location.protocol !== 'file:' && getGasUrl())
-          ? await gasGet({ action: 'pvpLobby', cls, no: seat })
-          : null;
+        const lobby = await gasGet({ action: 'pvpLobby', cls, no: seat });
         if (lobby && lobby.ok) {
           const scoreVal = Number(lobby.uScore ?? lobby.examScore ?? NaN);
           const passedByScore = Number.isFinite(scoreVal) ? scoreVal >= 60 : true;
@@ -805,12 +927,8 @@
         console.warn('pvpLobby check failed:', err);
       }
 
-      try {
-        renderPadletBoard();
-        updateHubUI();
-      } catch (err) {
-        console.warn('render hub warning:', err);
-      }
+      renderGameCards();
+      updateHubUI();
       showView('hubView');
       showToast(
         isPvpUnlocked
@@ -849,7 +967,6 @@
 
       renderGameStats();
       updateShopBadges();
-      renderPadletBoard();
 
       for (let i = 1; i <= 9; i++) {
         const c = document.getElementById(`cardGame${i}`);
@@ -875,10 +992,8 @@
           card10.classList.remove('border-emerald-400', 'border-orange-200');
           btn10.className = 'game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold bg-slate-200 text-slate-500 cursor-not-allowed';
           btn10.textContent = '🔒 待口試過關解鎖';
-          if (unlockBadge) {
-            unlockBadge.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold';
-            unlockBadge.textContent = '關卡 1–9 已開放';
-          }
+          unlockBadge.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold';
+          unlockBadge.textContent = '🔓 關卡 1–9 已開放 ｜ 🔒 關卡 10 待口試解鎖';
         }
       }
     }
@@ -1668,103 +1783,7 @@
       document.getElementById('pvpScoreBar').innerHTML = `我方：<b>${me.score}</b> 分 ｜ 對手：<b>${op.score}</b> 分 ${op.done ? '(已完成)' : '(作答中...)'}`;
     }
 
-    const PADLET_ART = {
-      oral: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><rect x="18" y="14" width="84" height="62" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><circle cx="60" cy="40" r="14" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/><rect x="56" y="54" width="8" height="10" rx="2" fill="#7f1d1d"/><path d="M40 70 Q60 60 80 70" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/></svg>`,
-      1: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><path d="M36 62 C32 42, 54 24, 88 20 C84 44, 72 68, 48 68 Z" fill="#facc15" stroke="#854d0e" stroke-width="3"/><path d="M44 58 C56 46, 70 34, 82 26" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/></svg>`,
-      2: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><ellipse cx="44" cy="48" rx="20" ry="16" fill="#4ade80" stroke="#166534" stroke-width="3"/><path d="M32 36 Q44 58 56 36" fill="none" stroke="#166534" stroke-width="2.5"/><ellipse cx="78" cy="48" rx="20" ry="16" fill="#22c55e" stroke="#166534" stroke-width="3"/><path d="M66 36 Q78 58 90 36" fill="none" stroke="#166534" stroke-width="2.5"/></svg>`,
-      3: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><circle cx="46" cy="52" r="17" fill="#fb923c" stroke="#9a3412" stroke-width="3"/><circle cx="76" cy="52" r="17" fill="#fb923c" stroke="#9a3412" stroke-width="3"/><circle cx="61" cy="34" r="15" fill="#fdba74" stroke="#9a3412" stroke-width="3"/></svg>`,
-      4: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><rect x="34" y="24" width="34" height="48" rx="6" fill="#ffedd5" stroke="#9a3412" stroke-width="3"/><path d="M34 36 L68 36" stroke="#f97316" stroke-width="4"/><rect x="72" y="42" width="18" height="30" rx="5" fill="#fed7aa" stroke="#9a3412" stroke-width="3"/></svg>`,
-      5: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><rect x="42" y="28" width="36" height="46" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="3"/><rect x="48" y="16" width="24" height="12" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="3"/><line x1="44" y1="46" x2="76" y2="46" stroke="#94a3b8" stroke-width="2.5"/></svg>`,
-      6: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><rect x="28" y="46" width="64" height="26" rx="8" fill="#ffe4e6" stroke="#9f1239" stroke-width="3"/><path d="M34 46 Q46 34 60 46 Q74 34 86 46" fill="#fda4af" stroke="#9f1239" stroke-width="2.5"/><circle cx="60" cy="24" r="5" fill="#f97316"/></svg>`,
-      7: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><rect x="26" y="48" width="68" height="14" rx="6" fill="#fde68a" stroke="#92400e" stroke-width="3"/><rect x="30" y="36" width="60" height="14" rx="6" fill="#86efac" stroke="#166534" stroke-width="3"/><rect x="34" y="26" width="52" height="12" rx="5" fill="#fca5a5" stroke="#991b1b" stroke-width="3"/></svg>`,
-      8: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><rect x="24" y="34" width="72" height="24" rx="12" fill="#fdba74" stroke="#9a3412" stroke-width="3"/><path d="M30 46 Q45 36 60 46 T90 46" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/></svg>`,
-      9: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><circle cx="60" cy="46" r="28" fill="#fed7aa" stroke="#9a3412" stroke-width="3"/><circle cx="60" cy="46" r="21" fill="#ef4444"/><circle cx="52" cy="40" r="4" fill="#fde047"/><circle cx="68" cy="42" r="4" fill="#fde047"/><circle cx="58" cy="54" r="4" fill="#fde047"/></svg>`,
-      10: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><circle cx="44" cy="48" r="18" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><circle cx="76" cy="48" r="18" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><path d="M54 34 L66 62 M66 34 L54 62" stroke="#b91c1c" stroke-width="3.5" stroke-linecap="round"/></svg>`,
-      ninja: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><circle cx="44" cy="48" r="20" fill="#22c55e" stroke="#14532d" stroke-width="3"/><circle cx="44" cy="48" r="13" fill="#fb7185"/><circle cx="76" cy="48" r="20" fill="#22c55e" stroke="#14532d" stroke-width="3"/><path d="M22 72 L98 18" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/></svg>`
-    };
-
-    const LOCK_SVG = `<svg viewBox="0 0 24 24" class="w-4 h-4 inline-block" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
-
-    function renderPadletBoard() {
-      const grid = document.getElementById('gameCardsGrid');
-      if (!grid) return;
-      const records = getAllRecords();
-      const rec = currentStudent
-        ? records.find(r => String(r.cls) === String(currentStudent.cls) && Number(r.seat) === Number(currentStudent.seat))
-        : null;
-      const oralScore = rec ? rec.score : 0;
-      const foodCount = shopState.basket.length;
-      const ninjaUnlocked = foodCount >= NINJA_TICKET_COST;
-
-      const cards = [
-        {
-          id: 'oral',
-          featured: true,
-          tag: '必考',
-          title: '期末口試',
-          sub: `成績 ${oralScore} 分`,
-          art: PADLET_ART.oral,
-          locked: false,
-          onClick: 'startOralExam()'
-        },
-        ...[
-          { id: 1, tag: '第1關 · 聽', title: '聽音選食物', sub: `最高 ${gameScores[1] || 0} 分` },
-          { id: 2, tag: '第2關 · 聽', title: '聽音圈單字', sub: `最高 ${gameScores[2] || 0} 分` },
-          { id: 3, tag: '第3關 · 讀', title: '這些？那些？', sub: `最高 ${gameScores[3] || 0} 分` },
-          { id: 4, tag: '第4關 · 讀', title: '看圖讀句', sub: `最高 ${gameScores[4] || 0} 分` },
-          { id: 5, tag: '第5關 · 寫', title: '拼字高手', sub: `最高 ${gameScores[5] || 0} 分` },
-          { id: 6, tag: '第6關 · 讀寫', title: '文法小達人', sub: `最高 ${gameScores[6] || 0} 分` },
-          { id: 7, tag: '第7關 · 寫', title: '排句子', sub: `最高 ${gameScores[7] || 0} 分` },
-          { id: 8, tag: '第8關 · 聽', title: '聽句選圖', sub: `最高 ${gameScores[8] || 0} 分` },
-          { id: 9, tag: '第9關 · 讀', title: '閱讀小偵探', sub: `最高 ${gameScores[9] || 0} 分` }
-        ].map(g => ({
-          ...g,
-          featured: false,
-          art: PADLET_ART[g.id],
-          locked: false,
-          onClick: `openGame(${g.id})`
-        })),
-        {
-          id: 10,
-          featured: false,
-          tag: '第10關 · 綜合',
-          title: '同學對戰',
-          sub: isPvpUnlocked ? `最高 ${gameScores[10] || 0} 分` : '口試 60 分解鎖',
-          art: PADLET_ART[10],
-          locked: !isPvpUnlocked,
-          onClick: 'openGame(10)'
-        },
-        {
-          id: 'ninja',
-          featured: false,
-          tag: '額外關卡',
-          title: '忍者水果',
-          sub: `入場券 ${foodCount}/${NINJA_TICKET_COST} 份`,
-          art: PADLET_ART.ninja,
-          locked: !ninjaUnlocked,
-          onClick: 'openNinjaGame()'
-        }
-      ];
-
-      grid.innerHTML = cards.map(c => {
-        const baseCls = c.featured
-          ? 'bg-[#c8372d] text-white border-[#8f221b]'
-          : 'bg-[#fdfaf2] text-[#2c241b] border-[#8b6f5c]';
-        const lockCls = c.locked ? 'opacity-65' : 'hover:-translate-y-1 hover:shadow-md';
-        return `
-          <button onclick="${c.onClick}" class="relative rounded-2xl border-2 ${baseCls} ${lockCls} p-4 flex flex-col items-center justify-between min-h-[248px] text-center transition shadow-[0_3px_0_rgba(120,90,70,0.22)]">
-            ${c.locked ? `<span class="absolute top-2.5 right-2.5 text-[#5c493c]">${LOCK_SVG}</span>` : ''}
-            <div class="w-full flex-1 flex items-center justify-center py-2">${c.art}</div>
-            <div class="space-y-1 w-full">
-              <div class="text-xs font-bold tracking-wide ${c.featured ? 'text-amber-100' : 'text-[#8b6f5c]'}">${c.tag}</div>
-              <div class="text-lg font-bold leading-snug">${c.title}</div>
-              <div class="text-xs ${c.featured ? 'text-rose-100' : 'text-[#6b5b4e]'}">${c.sub}</div>
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
-    renderPadletBoard();
-</script>
+    renderGameCards();
+  </script>
 </body>
 </html>
