@@ -3,35 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>三年級115上學期期末複習&amp;口試</title>
+  <title>三年級115上學期期末複習&amp;口試｜小熊英語小舖</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
       font-family: Arial, "DFKai-SB", "BiauKai", "標楷體", serif;
-      background-color: #f4f9ff;
+      background: radial-gradient(circle at top, #fffbeb 0%, #fef3c7 45%, #e0f2fe 100%);
       color: #1e293b;
+    }
+    .shop-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #d97706;
+      box-shadow: 0 8px 0 #b45309;
+    }
+    .shop-awning {
+      background: repeating-linear-gradient(
+        90deg,
+        #ef4444 0px, #ef4444 28px,
+        #fef3c7 28px, #fef3c7 56px
+      );
+      border-bottom: 4px solid #92400e;
     }
     .btn-warm {
       background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
-      border: 2px solid #eab308;
-      box-shadow: 0 4px 0 #ca8a04;
+      border: 2px solid #ca8a04;
+      box-shadow: 0 4px 0 #a16207;
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
-    .btn-warm:active { transform: translateY(3px); box-shadow: 0 1px 0 #ca8a04; }
+    .btn-warm:active { transform: translateY(3px); box-shadow: 0 1px 0 #a16207; }
     .btn-mint {
       background: linear-gradient(180deg, #6ee7b7 0%, #34d399 100%);
-      border: 2px solid #10b981;
-      box-shadow: 0 4px 0 #059669;
+      border: 2px solid #059669;
+      box-shadow: 0 4px 0 #047857;
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
-    .btn-mint:active { transform: translateY(3px); box-shadow: 0 1px 0 #059669; }
+    .btn-mint:active { transform: translateY(3px); box-shadow: 0 1px 0 #047857; }
     .btn-sky {
       background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%);
-      border: 2px solid #0ea5e9;
-      box-shadow: 0 4px 0 #0284c7;
+      border: 2px solid #0284c7;
+      box-shadow: 0 4px 0 #0369a1;
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
-    .btn-sky:active { transform: translateY(3px); box-shadow: 0 1px 0 #0284c7; }
+    .btn-sky:active { transform: translateY(3px); box-shadow: 0 1px 0 #0369a1; }
     @keyframes pulse-ring {
       0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
       70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
@@ -43,23 +56,26 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <!-- 商店遮雨棚裝飾 -->
+  <div class="shop-awning h-4 w-full"></div>
+
   <!-- 頂部導覽列 -->
-  <header class="bg-white/95 backdrop-blur border-b-2 border-sky-200 sticky top-0 z-30">
+  <header class="bg-white/95 backdrop-blur border-b-2 border-amber-300 sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
-        <div class="w-10 h-10 rounded-xl bg-sky-100 border-2 border-sky-300 flex items-center justify-center text-xl">📘</div>
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 border-2 border-amber-500 flex items-center justify-center text-2xl shadow-sm">🏪</div>
         <div>
-          <h1 class="text-lg sm:text-xl font-bold text-sky-900 leading-tight">三年級115上學期期末複習&amp;口試</h1>
-          <p class="text-xs text-slate-500">10-Q Oral Exam • Levels 1–9 Open • Level 10 PK Unlocked After Oral</p>
+          <h1 class="text-lg sm:text-xl font-bold text-amber-950 leading-tight">三年級115上學期期末複習&amp;口試｜英語小舖</h1>
+          <p class="text-xs text-amber-800">Earn Points • Decorate Your Shop &amp; Dress Up • Level 10 PK Unlocked After Oral</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <div id="studentBadge" class="hidden px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold flex items-center gap-2">
+        <div id="studentBadge" class="hidden px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-bold flex items-center gap-2">
           <span id="badgeText"></span>
-          <button onclick="logoutStudent()" class="text-xs underline text-emerald-700 hover:text-emerald-900 ml-1">重登／切換</button>
+          <button onclick="logoutStudent()" class="text-xs underline text-emerald-700 hover:text-emerald-950 ml-1">重登／切換</button>
         </div>
-        <button onclick="openTeacherModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-sm font-bold flex items-center gap-1.5 transition">
+        <button onclick="openTeacherModal()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-sm font-bold flex items-center gap-1.5 transition">
           <span>⚙️</span> 教師專區
         </button>
       </div>
@@ -70,13 +86,13 @@
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
 
-    <!-- 1. 簡化登入畫面（班級 + 座號） -->
-    <section id="loginView" class="max-w-lg mx-auto bg-white rounded-3xl shadow-md border-2 border-sky-200 p-6 sm:p-8 mt-4">
+    <!-- 1. 登入畫面 -->
+    <section id="loginView" class="max-w-lg mx-auto shop-card rounded-3xl p-6 sm:p-8 mt-4">
       <div class="text-center mb-6">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-sky-100 border-2 border-sky-300 text-3xl mb-3">👋</div>
-        <h2 class="text-2xl font-bold text-sky-900">輸入班級座號即可登入</h2>
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-100 border-2 border-amber-400 text-3xl mb-3">🛍️</div>
+        <h2 class="text-2xl font-bold text-amber-950">歡迎光臨！輸入班級座號開張</h2>
         <p class="text-slate-600 mt-1 text-sm sm:text-base">
-          登入後即可直接遊玩<strong>關卡 1–9</strong>；完成 10 題口試後，即可解鎖<strong>關卡 10 雙人對戰</strong>！
+          闖關賺金幣，幫你的小店整修與換裝！<strong>關卡 1–9</strong> 直接開放；完成口試或 U 欄登錄即可解鎖<strong>關卡 10 雙人對戰</strong>。
         </p>
       </div>
 
@@ -85,35 +101,70 @@
           <div>
             <label class="block text-sm font-bold text-slate-700 mb-1">班級 Class</label>
             <input id="inputClass" type="text" placeholder="例：304" required
-              class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-lg" />
+              class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none text-lg" />
           </div>
           <div>
             <label class="block text-sm font-bold text-slate-700 mb-1">座號 Number</label>
             <input id="inputSeat" type="number" min="1" max="60" placeholder="例：12" required
-              class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-lg" />
+              class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none text-lg" />
           </div>
         </div>
         <button type="submit" class="w-full btn-warm rounded-2xl py-3.5 text-xl font-bold text-amber-950 mt-2">
-          登入 Start!
+          開張登入 Start!
         </button>
       </form>
     </section>
 
-    <!-- 2. 大廳／關卡選擇 -->
+    <!-- 2. 商店大廳／關卡選擇 -->
     <section id="hubView" class="hidden space-y-6">
-      <div id="hubBanner" class="rounded-3xl bg-white border-2 border-sky-200 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-sky-900">關卡地圖 Learning Map</h2>
-          <p id="hubStatusText" class="text-slate-600 mt-1">
-            關卡 1–9 已直接開放練習！完成「AI 期末口試小考（10 題）」後即可解鎖關卡 10 跨平板雙人對戰。
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <div id="oralScorePill" class="px-4 py-2 rounded-2xl bg-sky-50 border-2 border-sky-200 text-sky-800 font-bold text-sm sm:text-base whitespace-nowrap">
-            口試：尚未完成
+      <!-- 商店櫥窗＆角色換裝區 -->
+      <div class="shop-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b-2 border-amber-100 pb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-amber-950">🏪 我的英語小舖 Shop Hub</h2>
+            <p id="hubStatusText" class="text-slate-600 mt-1">
+              關卡 1–9 已直接開放練習！完成「AI 期末口試小考（10 題）」或 U 欄登錄後即可解鎖關卡 10。
+            </p>
           </div>
-          <div id="gameTotalPill" class="px-4 py-2 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 font-bold text-sm sm:text-base whitespace-nowrap">
-            10 關累計總分：0
+          <div class="flex flex-wrap gap-2">
+            <div id="oralScorePill" class="px-4 py-2 rounded-2xl bg-sky-50 border-2 border-sky-200 text-sky-900 font-bold text-sm sm:text-base whitespace-nowrap">
+              口試：尚未完成
+            </div>
+            <div id="gameTotalPill" class="px-4 py-2 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 font-bold text-sm sm:text-base whitespace-nowrap">
+              10 關累計總分：0
+            </div>
+            <div id="shopCoinsPill" class="px-4 py-2 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-900 font-bold text-sm sm:text-base whitespace-nowrap">
+              🪙 可用金幣：0
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- 視覺化店面＋角色 -->
+          <div class="lg:col-span-5">
+            <div id="shopSceneBox" class="rounded-3xl border-4 border-amber-700 p-5 text-center relative overflow-hidden transition-all" style="background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);">
+              <div id="shopSignBanner" class="inline-block px-4 py-1 rounded-full bg-amber-900 text-amber-100 text-xs font-bold mb-2">
+                🧸 小熊點心鋪
+              </div>
+              <div id="shopDecorRow" class="text-2xl mb-1 min-h-[32px]"></div>
+              <div class="relative inline-flex flex-col items-center justify-center my-2">
+                <div id="avatarHatSlot" class="text-3xl -mb-2 min-h-[34px]"></div>
+                <div class="w-24 h-24 rounded-full bg-white border-4 border-amber-500 flex items-center justify-center text-5xl shadow-md">🐻</div>
+                <div id="avatarOutfitSlot" class="mt-1 px-3 py-0.5 rounded-full bg-amber-800 text-white text-xs font-bold">基本圍裙</div>
+              </div>
+              <div id="shopCounterRow" class="mt-3 py-2 px-3 rounded-2xl bg-amber-900/90 text-amber-100 text-sm font-bold">
+                🪵 木頭櫃檯｜歡迎光臨！
+              </div>
+            </div>
+          </div>
+
+          <!-- 整修＆換裝商店貨架 -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-lg font-bold text-amber-950">🎨 店面整修＆角色換裝櫃</h3>
+              <span class="text-xs text-slate-600">用「10 關累計總分」當金幣解鎖，已購買可自由穿戴／擺設</span>
+            </div>
+            <div id="shopItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
           </div>
         </div>
       </div>
@@ -158,7 +209,7 @@
     <!-- 3. 口試畫面（10 題） -->
     <section id="oralView" class="hidden max-w-3xl mx-auto space-y-5">
       <div class="flex items-center justify-between">
-        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">← 回關卡地圖</button>
+        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">← 回商店大廳</button>
         <div class="text-right">
           <span id="oralProgressText" class="font-bold text-sky-900 text-lg">第 1 / 10 題</span>
           <div class="w-44 h-2.5 bg-sky-100 rounded-full overflow-hidden mt-1 border border-sky-200">
@@ -179,18 +230,15 @@
         <h2 id="oralPromptText" class="text-2xl sm:text-3xl font-bold text-slate-900 text-center"></h2>
         <div id="oralImageBox" class="w-full max-w-md mx-auto rounded-2xl bg-sky-50/70 border-2 border-sky-200 p-4 flex items-center justify-center min-h-[170px]"></div>
 
-        <!-- 第 3 題只答 No, I don't. 時跳出的提示 -->
         <div id="oralSpecialHint" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 text-center text-amber-950 font-bold text-base">
           💡 提示：你只回答了 <code>No, I don't.</code>，請加上 <code id="hintLikeExample">I like apples.</code> 再回答一次！
         </div>
 
-        <!-- 第 6–10 題聽音選字 -->
         <div id="phonicsChoiceArea" class="hidden space-y-3">
           <p class="text-center font-bold text-slate-700">步驟 1：聽音檔，點選你聽到的正確單字</p>
           <div id="phonicsOptions" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-w-lg mx-auto"></div>
         </div>
 
-        <!-- 語音轉文字 / 文字輸入 -->
         <div id="speakingInputArea" class="space-y-4 pt-2 border-t border-slate-100">
           <p id="speakingStepLabel" class="text-center font-bold text-slate-700">請按下麥克風回答，或在下方文字框輸入你的答案：</p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -268,7 +316,7 @@
 
         <div class="flex justify-between pt-2">
           <button onclick="startOralExam()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">重新口試</button>
-          <button onclick="goHome()" class="btn-sky rounded-xl px-6 py-2.5 font-bold text-sky-950">返回關卡地圖</button>
+          <button onclick="goHome()" class="btn-sky rounded-xl px-6 py-2.5 font-bold text-sky-950">返回商店大廳</button>
         </div>
       </div>
     </section>
@@ -276,18 +324,23 @@
     <!-- 5. 通用關卡容器（關卡 1–9） -->
     <section id="gameStageView" class="hidden max-w-3xl mx-auto space-y-5">
       <div class="flex items-center justify-between">
-        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 font-bold text-slate-700">← 回地圖</button>
+        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 font-bold text-slate-700">← 回商店大廳</button>
         <div class="flex items-center gap-2">
           <span id="stageSkillBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-sm">技能</span>
           <div class="px-4 py-1.5 rounded-full bg-sky-100 text-sky-900 font-bold" id="stageScore">分數：0</div>
         </div>
       </div>
 
-      <div class="bg-white rounded-3xl border-2 border-sky-200 p-6 sm:p-8 shadow-md space-y-5 text-center">
-        <h2 id="stageTitle" class="text-2xl font-bold text-sky-900"></h2>
+      <div class="bg-white rounded-3xl border-2 border-amber-300 p-6 sm:p-8 shadow-md space-y-5 text-center">
+        <h2 id="stageTitle" class="text-2xl font-bold text-amber-950"></h2>
         <p id="stageProgress" class="text-slate-600 font-bold"></p>
 
-        <div id="stagePassageBox" class="hidden text-left rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 text-slate-800 leading-relaxed text-base sm:text-lg"></div>
+        <!-- 閱讀題：圖＋短文並排 -->
+        <div id="stageReadingLayout" class="hidden grid grid-cols-1 md:grid-cols-12 gap-4 items-center text-left rounded-2xl bg-amber-50/70 border-2 border-amber-200 p-4">
+          <div id="stageReadingArt" class="md:col-span-5"></div>
+          <div id="stagePassageBox" class="md:col-span-7 text-slate-800 leading-relaxed text-base sm:text-lg font-medium"></div>
+        </div>
+
         <div id="stageVisualBox" class="max-w-xs mx-auto"></div>
 
         <div id="stageAudioWrap" class="hidden">
@@ -322,7 +375,7 @@
     <!-- 6. 關卡 10：跨平板雙人對戰 -->
     <section id="game4View" class="hidden max-w-3xl mx-auto space-y-5">
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <button onclick="leavePvpToHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 font-bold text-slate-700">← 回地圖</button>
+        <button onclick="leavePvpToHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 font-bold text-slate-700">← 回商店大廳</button>
         <div id="pvpLobbyStatus" class="text-sm font-bold text-sky-800 bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-full">連線中...</div>
       </div>
 
@@ -419,6 +472,7 @@
   <script>
     const STORAGE_RECORDS_KEY = 'g3_english_oral_records_v4';
     const STORAGE_GAMES_KEY = 'g3_english_games_progress_v1';
+    const STORAGE_SHOP_KEY = 'g3_english_shop_v1';
     const STORAGE_GAS_KEY = 'g3_english_gas_url_v1';
     const STORAGE_KEY_NAME = 'g3_english_bridge_key_v1';
 
@@ -437,6 +491,15 @@
     let recognition = null;
     let isPvpUnlocked = false;
     let gameScores = {};
+
+    const SHOP_ITEMS = [
+      { id: 'hat_cap', slot: 'hat', label: '廚師帽', icon: '👨‍🍳', cost: 20, desc: '戴上小廚師帽' },
+      { id: 'hat_crown', slot: 'hat', label: '星星皇冠', icon: '👑', cost: 60, desc: '英語小店長皇冠' },
+      { id: 'outfit_apron', slot: 'outfit', label: '草莓圍裙', icon: '🍓', cost: 30, desc: '甜美草莓圍裙' },
+      { id: 'outfit_suit', slot: 'outfit', label: '紳士領結', icon: '🎀', cost: 50, desc: '專業店長領結' },
+      { id: 'decor_lights', slot: 'decor', label: '暖心燈串', icon: '✨', cost: 40, desc: '掛上小燈串' },
+      { id: 'decor_cake', slot: 'decor', label: '蛋糕櫃', icon: '🍰', cost: 80, desc: '擺放甜點櫥窗' }
+    ];
 
     const ITEM_VISUALS = {
       apples: { emoji: '🍎🍎🍎', label: 'apples', color: '#fee2e2' },
@@ -464,7 +527,7 @@
       { id: 1, icon: '🎧', skill: '聽', title: '關卡 1：發音聽辨快手', desc: '每次隨機抽音，可重複玩' },
       { id: 2, icon: '🧩', skill: '讀', title: '關卡 2：句型配對大師', desc: 'U3–U4 優先＋U1–U2 輪替' },
       { id: 3, icon: '🔤', skill: '讀・寫', title: '關卡 3：句子重組拼圖', desc: '隨機抽句重組，可重複玩' },
-      { id: 4, icon: '📖', skill: '讀（選擇）', title: '關卡 4：閱讀理解選擇題', desc: '多篇短文輪替選擇題' },
+      { id: 4, icon: '📖', skill: '讀（圖文）', title: '關卡 4：圖文閱讀理解', desc: '看圖＋短文選正確答案' },
       { id: 5, icon: '✍️', skill: '寫', title: '關卡 5：看圖寫單字拼字', desc: '隨機抽圖拼字，可重複玩' },
       { id: 6, icon: '🗣️', skill: '說', title: '關卡 6：AI 角色扮演口說', desc: '情境互動完整回答' },
       { id: 7, icon: '🌦️', skill: '聽・讀', title: '關卡 7：發音聽辨進階', desc: '聽音辨字，每次不同' },
@@ -475,6 +538,93 @@
 
     function studentKey(s = currentStudent) {
       return s ? `${s.cls}_${s.seat}` : '';
+    }
+
+    // ==================== 商店整修＆換裝系統 ====================
+    function getAllShopData() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_SHOP_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveAllShopData(obj) {
+      localStorage.setItem(STORAGE_SHOP_KEY, JSON.stringify(obj));
+    }
+    function getStudentShopState() {
+      const all = getAllShopData();
+      const k = studentKey();
+      return all[k] || { owned: [], equipped: { hat: '', outfit: '', decor: '' }, spent: 0 };
+    }
+    function saveStudentShopState(state) {
+      const all = getAllShopData();
+      all[studentKey()] = state;
+      saveAllShopData(all);
+    }
+    function getAvailableCoins() {
+      const state = getStudentShopState();
+      return Math.max(0, getGameTotal(gameScores) - (Number(state.spent) || 0));
+    }
+
+    function renderShopPanel() {
+      if (!currentStudent) return;
+      const state = getStudentShopState();
+      const coins = getAvailableCoins();
+      const coinsPill = document.getElementById('shopCoinsPill');
+      if (coinsPill) coinsPill.textContent = `🪙 可用金幣：${coins}`;
+
+      const hatItem = SHOP_ITEMS.find(i => i.id === state.equipped.hat);
+      const outfitItem = SHOP_ITEMS.find(i => i.id === state.equipped.outfit);
+      const decorItem = SHOP_ITEMS.find(i => i.id === state.equipped.decor);
+
+      document.getElementById('avatarHatSlot').textContent = hatItem ? hatItem.icon : '';
+      document.getElementById('avatarOutfitSlot').textContent = outfitItem ? `${outfitItem.icon} ${outfitItem.label}` : '基本圍裙';
+      document.getElementById('shopDecorRow').textContent = decorItem ? `${decorItem.icon} 商店已擺設：${decorItem.label} ${decorItem.icon}` : '🪵 基礎店面（快去闖關賺金幣整修吧！）';
+      document.getElementById('shopSignBanner').textContent = `🏪 ${currentStudent.cls}班 ${currentStudent.seat}號 小舖`;
+
+      const grid = document.getElementById('shopItemsGrid');
+      grid.innerHTML = SHOP_ITEMS.map(item => {
+        const owned = state.owned.includes(item.id);
+        const equipped = state.equipped[item.slot] === item.id;
+        const canAfford = coins >= item.cost;
+        let btnHtml = '';
+        if (equipped) {
+          btnHtml = `<button onclick="toggleEquipShopItem('${item.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">穿戴中</button>`;
+        } else if (owned) {
+          btnHtml = `<button onclick="toggleEquipShopItem('${item.id}')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold border border-sky-300">套用</button>`;
+        } else {
+          btnHtml = `<button onclick="buyShopItem('${item.id}')" ${canAfford ? '' : 'disabled'} class="px-3 py-1.5 rounded-xl text-xs font-bold ${canAfford ? 'btn-warm text-amber-950' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">🪙 ${item.cost}</button>`;
+        }
+        return `
+          <div class="rounded-2xl border-2 ${equipped ? 'border-emerald-400 bg-emerald-50/60' : 'border-amber-200 bg-amber-50/40'} p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-900 text-sm">${item.icon} ${item.label}</div>
+              <div class="text-xs text-slate-600 truncate">${item.desc}</div>
+            </div>
+            ${btnHtml}
+          </div>`;
+      }).join('');
+    }
+
+    function buyShopItem(itemId) {
+      const item = SHOP_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+      const coins = getAvailableCoins();
+      if (coins < item.cost) { showToast('金幣不足，先去闖關賺分數吧！', 'warn'); return; }
+      const state = getStudentShopState();
+      if (!state.owned.includes(item.id)) {
+        state.owned.push(item.id);
+        state.spent = (Number(state.spent) || 0) + item.cost;
+      }
+      state.equipped[item.slot] = item.id;
+      saveStudentShopState(state);
+      renderShopPanel();
+      showToast(`已解鎖並套用「${item.label}」！`, 'success');
+    }
+
+    function toggleEquipShopItem(itemId) {
+      const item = SHOP_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+      const state = getStudentShopState();
+      state.equipped[item.slot] = state.equipped[item.slot] === item.id ? '' : item.id;
+      saveStudentShopState(state);
+      renderShopPanel();
     }
 
     function getAllGameProgress() {
@@ -508,6 +658,7 @@
       all[k] = { cls: currentStudent.cls, seat: currentStudent.seat, name: currentStudent.name, scores: gameScores, total, updatedAt: new Date().toLocaleString('zh-TW') };
       saveAllGameProgress(all);
       renderGameStats();
+      renderShopPanel();
 
       try {
         const res = await gasPost({
@@ -550,6 +701,7 @@
         }
       } catch (e) {}
       renderGameStats();
+      renderShopPanel();
     }
 
     function renderGameStats() {
@@ -569,11 +721,11 @@
     function renderGameCards() {
       const grid = document.getElementById('gameCardsGrid');
       grid.innerHTML = GAMES_META.map(g => `
-        <div id="cardGame${g.id}" class="game-card rounded-3xl bg-white border-2 border-sky-300 p-4 flex flex-col justify-between shadow-sm">
+        <div id="cardGame${g.id}" class="game-card rounded-3xl bg-white border-2 border-amber-300 p-4 flex flex-col justify-between shadow-sm">
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-2xl">${g.icon}</span>
-              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">${g.skill}</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">${g.skill}</span>
             </div>
             <h4 class="text-base font-bold text-slate-900">${g.title}</h4>
             <p class="text-xs text-slate-600 mt-1">${g.desc}</p>
@@ -592,6 +744,31 @@
         return `<svg viewBox="0 0 320 140" class="w-full h-32"><rect x="8" y="8" width="304" height="124" rx="20" fill="${info.color}" stroke="#94a3b8" stroke-width="2"/><text x="45" y="94" font-size="42">👉</text><line x1="98" y1="80" x2="182" y2="54" stroke="#64748b" stroke-width="3" stroke-dasharray="6,6"/><text x="242" y="62" text-anchor="middle" font-size="32">${info.emoji}</text><text x="160" y="118" text-anchor="middle" font-size="13" font-family="Arial" fill="#475569" font-weight="bold">Far 手指遠處（遠處）</text></svg>`;
       }
       return `<svg viewBox="0 0 320 140" class="w-full h-32"><rect x="8" y="8" width="304" height="124" rx="20" fill="${info.color}" stroke="#94a3b8" stroke-width="2"/><text x="160" y="80" text-anchor="middle" font-size="50">${info.emoji}</text><text x="160" y="116" text-anchor="middle" font-size="14" font-family="Arial" fill="#475569" font-weight="bold">${info.label}</text></svg>`;
+    }
+
+    function buildReadingSceneSVG(sceneKey) {
+      if (sceneKey === 'tom_snack') {
+        return `<svg viewBox="0 0 300 180" class="w-full h-44 rounded-2xl border-2 border-amber-300 bg-white">
+          <rect x="0" y="0" width="300" height="180" fill="#fffbeb"/>
+          <rect x="24" y="128" width="252" height="32" rx="12" fill="#d97706"/>
+          <text x="58" y="76" font-size="42">🐻</text>
+          <text x="58" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">Tom</text>
+          <text x="128" y="126" font-size="26">🍎</text>
+          <text x="172" y="126" font-size="26">🥪</text>
+          <text x="220" y="126" font-size="26">🍰</text>
+          <text x="262" y="62" font-size="24">🍌</text>
+          <text x="220" y="34" text-anchor="middle" font-size="11" fill="#64748b">✗ 🍕</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 300 180" class="w-full h-44 rounded-2xl border-2 border-amber-300 bg-white">
+        <rect x="0" y="0" width="300" height="180" fill="#f0fdf4"/>
+        <rect x="24" y="128" width="252" height="32" rx="12" fill="#059669"/>
+        <text x="64" y="78" font-size="42">👧</text>
+        <text x="64" y="108" text-anchor="middle" font-size="12" font-weight="bold" fill="#064e3b">Amy</text>
+        <text x="150" y="124" font-size="30">🧃</text>
+        <text x="205" y="124" font-size="30">🍔</text>
+        <text x="248" y="124" font-size="28">🍊</text>
+      </svg>`;
     }
 
     function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
@@ -663,7 +840,6 @@
       return await res.json();
     }
 
-    // 簡化登入：班級＋座號即可；直接開放關卡 1–9，口試過關後解鎖關卡 10
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const cls = document.getElementById('inputClass').value.trim();
@@ -684,20 +860,21 @@
       await restoreGameProgressFromSheet(currentStudent);
 
       try {
-  const lobby = await gasGet({ action: 'pvpLobby', cls, no: seat });
-  if (lobby && lobby.ok) {
-    const scoreVal = Number(lobby.uScore ?? lobby.examScore ?? NaN);
-    const passedByScore = Number.isFinite(scoreVal) ? scoreVal >= 60 : true;
-    if (lobby.myExamDone && passedByScore) {
-      isPvpUnlocked = true;
-      saveOralRecord(true, true, Number.isFinite(scoreVal) ? scoreVal : null);
-    }
-  }
-} catch (err) {
-  console.warn('pvpLobby check failed:', err);
-}
+        const lobby = await gasGet({ action: 'pvpLobby', cls, no: seat });
+        if (lobby && lobby.ok) {
+          const scoreVal = Number(lobby.uScore ?? lobby.examScore ?? NaN);
+          const passedByScore = Number.isFinite(scoreVal) ? scoreVal >= 60 : true;
+          if (lobby.myExamDone && passedByScore) {
+            isPvpUnlocked = true;
+            saveOralRecord(true, true, Number.isFinite(scoreVal) ? scoreVal : null);
+          }
+        }
+      } catch (err) {
+        console.warn('pvpLobby check failed:', err);
+      }
 
       renderGameCards();
+      renderShopPanel();
       updateHubUI();
       showView('hubView');
       showToast(
@@ -738,19 +915,18 @@
       }
 
       renderGameStats();
+      renderShopPanel();
 
-      // 關卡 1–9 永遠開放
       for (let i = 1; i <= 9; i++) {
         const c = document.getElementById(`cardGame${i}`);
         if (!c) continue;
         c.classList.remove('locked-card');
-        c.classList.add('border-sky-300');
+        c.classList.add('border-amber-300');
         const btn = c.querySelector('.game-launch-btn');
         btn.className = 'game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold btn-sky text-sky-950';
         btn.textContent = '進入關卡 →';
       }
 
-      // 只有關卡 10 依口試過關狀態鎖定／解鎖
       if (card10) {
         const btn10 = card10.querySelector('.game-launch-btn');
         if (isPvpUnlocked) {
@@ -763,12 +939,12 @@
           document.getElementById('hubStatusText').textContent = '太棒了！你已完成口試，關卡 1–10 全部開放，可與其他口試考完的同學 PK！';
         } else {
           card10.classList.add('locked-card', 'border-slate-200');
-          card10.classList.remove('border-emerald-400', 'border-sky-300');
+          card10.classList.remove('border-emerald-400', 'border-amber-300');
           btn10.className = 'game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold bg-slate-200 text-slate-500 cursor-not-allowed';
           btn10.textContent = '🔒 待口試過關解鎖';
           unlockBadge.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold';
           unlockBadge.textContent = '🔓 關卡 1–9 已開放 ｜ 🔒 關卡 10 待口試解鎖';
-          document.getElementById('hubStatusText').textContent = '關卡 1–9 已直接開放練習！完成「AI 期末口試小考（10 題）」後即可解鎖關卡 10 跨平板雙人對戰。';
+          document.getElementById('hubStatusText').textContent = '關卡 1–9 已直接開放練習！完成「AI 期末口試小考（10 題）」或 U 欄登錄後即可解鎖關卡 10。';
         }
       }
     }
@@ -782,36 +958,11 @@
       const phonics5 = shuffle(PHONICS_12).slice(0, 5);
 
       const list = [
-        {
-          no: 1, type: 'these', maxScore: 10, target: item1,
-          prompt: 'What are these?', audio: 'What are these?',
-          svg: buildPromptSVG(item1, 'near'),
-          partLabel: '第 1 題 • 近處複數問答（10 分）'
-        },
-        {
-          no: 2, type: 'those', maxScore: 10, target: item2,
-          prompt: 'What are those?', audio: 'What are those?',
-          svg: buildPromptSVG(item2, 'far'),
-          partLabel: '第 2 題 • 遠處複數問答（10 分）'
-        },
-        {
-          no: 3, type: 'like', maxScore: 10, target: item3,
-          prompt: `Do you like ${item3}?`, audio: `Do you like ${item3}?`,
-          svg: buildPromptSVG(item3),
-          partLabel: '第 3 題 • 喜好回答（10 分）'
-        },
-        {
-          no: 4, type: 'want', maxScore: 10, target: item4,
-          prompt: `Do you want some ${item4}?`, audio: `Do you want some ${item4}?`,
-          svg: buildPromptSVG(item4),
-          partLabel: '第 4 題 • 飲食需求（10 分）'
-        },
-        {
-          no: 5, type: 'pizza_cake', maxScore: 10, target: 'cake',
-          prompt: 'Do you want some pizza?', audio: 'Do you want some pizza?',
-          svg: buildPromptSVG('cake'),
-          partLabel: '第 5 題 • 替換表達（10 分）'
-        }
+        { no: 1, type: 'these', maxScore: 10, target: item1, prompt: 'What are these?', audio: 'What are these?', svg: buildPromptSVG(item1, 'near'), partLabel: '第 1 題 • 近處複數問答（10 分）' },
+        { no: 2, type: 'those', maxScore: 10, target: item2, prompt: 'What are those?', audio: 'What are those?', svg: buildPromptSVG(item2, 'far'), partLabel: '第 2 題 • 遠處複數問答（10 分）' },
+        { no: 3, type: 'like', maxScore: 10, target: item3, prompt: `Do you like ${item3}?`, audio: `Do you like ${item3}?`, svg: buildPromptSVG(item3), partLabel: '第 3 題 • 喜好回答（10 分）' },
+        { no: 4, type: 'want', maxScore: 10, target: item4, prompt: `Do you want some ${item4}?`, audio: `Do you want some ${item4}?`, svg: buildPromptSVG(item4), partLabel: '第 4 題 • 飲食需求（10 分）' },
+        { no: 5, type: 'pizza_cake', maxScore: 10, target: 'cake', prompt: 'Do you want some pizza?', audio: 'Do you want some pizza?', svg: buildPromptSVG('cake'), partLabel: '第 5 題 • 替換表達（10 分）' }
       ];
 
       phonics5.forEach((word, idx) => {
@@ -1000,33 +1151,33 @@
     }
 
     function saveOralRecord(importedFlag = false, completedFlag = true, overrideScore = null) {
-  if (!currentStudent) return;
-  const records = getAllRecords();
-  const idx = records.findIndex(r => String(r.cls) === String(currentStudent.cls) && Number(r.seat) === Number(currentStudent.seat));
-  const prev = idx >= 0 ? records[idx] : null;
+      if (!currentStudent) return;
+      const records = getAllRecords();
+      const idx = records.findIndex(r => String(r.cls) === String(currentStudent.cls) && Number(r.seat) === Number(currentStudent.seat));
+      const prev = idx >= 0 ? records[idx] : null;
 
-  const computed = getCurrentOralTotal();
-  let total = computed;
-  if (overrideScore !== null && Number.isFinite(Number(overrideScore))) {
-    total = Math.max(Number(prev?.score) || 0, computed, Number(overrideScore));
-  } else if (prev && !oralResults.length) {
-    total = Number(prev.score) || 0;
-  }
+      const computed = getCurrentOralTotal();
+      let total = computed;
+      if (overrideScore !== null && Number.isFinite(Number(overrideScore))) {
+        total = Math.max(Number(prev?.score) || 0, computed, Number(overrideScore));
+      } else if (prev && !oralResults.length) {
+        total = Number(prev.score) || 0;
+      }
 
-  const entry = {
-    cls: currentStudent.cls,
-    seat: currentStudent.seat,
-    name: prev?.name || currentStudent.name,
-    score: total,
-    completed: completedFlag || (prev ? prev.completed : false),
-    imported: importedFlag || (prev ? prev.imported : false),
-    fromSheetU: overrideScore !== null ? true : Boolean(prev?.fromSheetU),
-    time: prev?.time || new Date().toLocaleString('zh-TW'),
-    details: oralResults.length ? oralResults : (prev?.details || [])
-  };
-  if (idx >= 0) records[idx] = entry; else records.push(entry);
-  saveAllRecords(records);
-}
+      const entry = {
+        cls: currentStudent.cls,
+        seat: currentStudent.seat,
+        name: prev?.name || currentStudent.name,
+        score: total,
+        completed: completedFlag || (prev ? prev.completed : false),
+        imported: importedFlag || (prev ? prev.imported : false),
+        fromSheetU: overrideScore !== null ? true : Boolean(prev?.fromSheetU),
+        time: prev?.time || new Date().toLocaleString('zh-TW'),
+        details: oralResults.length ? oralResults : (prev?.details || [])
+      };
+      if (idx >= 0) records[idx] = entry; else records.push(entry);
+      saveAllRecords(records);
+    }
 
     function showOralSummary() {
       if (!currentStudent) return;
@@ -1102,7 +1253,7 @@
       records.forEach(r => {
         const gRec = allGames[`${r.cls}_${r.seat}`];
         const gTot = gRec ? gRec.total : 0;
-        csv += `${r.cls},${r.seat},${r.name},${r.score},${gTot},${r.imported ? '已匯入' : '已完成'},"${r.time}"\n`;
+        csv += `${r.cls},${r.seat},${r.name},${r.score},${gTot},${r.imported ? (r.fromSheetU ? '已匯入(U欄)' : '已匯入') : '已完成'},"${r.time}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -1131,7 +1282,7 @@
               <td class="p-3 font-bold text-sky-900 underline">${r.name}</td>
               <td class="p-3 text-center font-bold">${r.score}</td>
               <td class="p-3 text-center font-bold text-amber-900">${gTot}</td>
-              <td class="p-3 text-center">${r.imported ? '已匯入 U 欄' : '已完成'}</td>
+              <td class="p-3 text-center">${r.imported ? (r.fromSheetU ? '已匯入 U 欄' : '已匯入') : '已完成'}</td>
               <td class="p-3 text-xs text-slate-500">${r.time}</td>
             </tr>`;
           }).join('')
@@ -1163,7 +1314,7 @@
             <td class="p-2.5 text-slate-600">${d.feedback || '—'}</td>
             <td class="p-2.5 text-center font-bold">${d.score} / ${d.maxScore}</td>
           </tr>`).join('')
-        : '<tr><td colspan="5" class="p-3 text-center text-slate-400">此筆尚無逐題明細</td></tr>';
+        : '<tr><td colspan="5" class="p-3 text-center text-slate-400">此筆為 U 欄直接登錄，無逐題作答明細</td></tr>';
 
       document.getElementById('teacherDetailPanel').classList.remove('hidden');
     }
@@ -1180,13 +1331,14 @@
     function clearAllRecords() {
       localStorage.removeItem(STORAGE_RECORDS_KEY);
       localStorage.removeItem(STORAGE_GAMES_KEY);
+      localStorage.removeItem(STORAGE_SHOP_KEY);
       isPvpUnlocked = false;
       gameScores = {};
       openTeacherModal();
       updateHubUI();
     }
 
-    // ==================== 10 大關卡引擎（關卡 1–9 直接開放，關卡 10 需口試過關） ====================
+    // ==================== 10 大關卡引擎（文法強化＋圖文閱讀題） ====================
     let stageMode = 1, stageIdx = 0, stageScore = 0, stageItems = [], puzzleSelected = [];
 
     function openGame(num) {
@@ -1216,9 +1368,9 @@
       if (num === 2) {
         const pool = [
           { type: 'choice', visual: 'apples', mode: 'near', q: 'What are these?', opts: ["They're apples.", "It's hot.", "It's sunny."], ans: "They're apples." },
-          { type: 'choice', visual: 'sandwiches', mode: 'far', q: 'What are those?', opts: ["They're sandwiches.", 'Yes, I am.', "It's rainy."], ans: "They're sandwiches." },
-          { type: 'choice', visual: 'juice', q: 'Do you want some juice?', opts: ['Yes, I do.', "They're grapes.", "It's windy."], ans: 'Yes, I do.' },
-          { type: 'choice', visual: 'cake', q: 'Do you want some pizza?', opts: ['No, we want cake.', "It's cloudy.", 'Yes, he is.'], ans: 'No, we want cake.' }
+          { type: 'choice', visual: 'sandwiches', mode: 'far', q: 'What are those?', opts: ["They're sandwiches.", "Yes, I am.", "It's rainy."], ans: "They're sandwiches." },
+          { type: 'choice', visual: 'juice', q: 'Do you want some juice?', opts: ["Yes, I do.", "They're grapes.", "It's windy."], ans: "Yes, I do." },
+          { type: 'choice', visual: 'cake', q: 'Do you want some pizza?', opts: ["No, we don't. We want some cake.", "It's cloudy.", "Yes, he is."], ans: "No, we don't. We want some cake." }
         ];
         return shuffle(pool).slice(0, 4);
       }
@@ -1227,14 +1379,36 @@
           { type: 'puzzle', hint: 'Do you like hot dogs?', words: ['Do', 'you', 'like', 'hot dogs', '?'] },
           { type: 'puzzle', hint: 'We want some juice.', words: ['We', 'want', 'some', 'juice', '.'] },
           { type: 'puzzle', hint: 'What are those?', words: ['What', 'are', 'those', '?'] },
-          { type: 'puzzle', hint: 'No, we want cake.', words: ['No,', 'we', 'want', 'cake', '.'] }
+          { type: 'puzzle', hint: "No, we don't want pizza.", words: ['No,', 'we', "don't", 'want', 'pizza', '.'] }
         ];
         return shuffle(pool).slice(0, 4);
       }
       if (num === 4) {
         return [
-          { type: 'choice', passage: 'Tom has apples near him and bananas far away. He likes sandwiches, and he wants some cake instead of pizza.', q: '1. What do they want instead of pizza?', opts: ['Cake', 'Pizza', 'Rice', 'Tea'], ans: 'Cake' },
-          { type: 'choice', passage: 'Tom has apples near him and bananas far away. He likes sandwiches, and he wants some cake instead of pizza.', q: '2. What does Tom like?', opts: ['Sandwiches', 'Milk', 'Water', 'Zack'], ans: 'Sandwiches' }
+          {
+            type: 'choice',
+            readingScene: 'tom_snack',
+            passage: 'Tom has apples and sandwiches near him, and bananas far away. He wants some cake instead of pizza.',
+            q: '1. What does Tom want instead of pizza?',
+            opts: ['Cake', 'Pizza', 'Rice', 'Tea'],
+            ans: 'Cake'
+          },
+          {
+            type: 'choice',
+            readingScene: 'tom_snack',
+            passage: 'Tom has apples and sandwiches near him, and bananas far away. He wants some cake instead of pizza.',
+            q: '2. What is near Tom?',
+            opts: ['Apples and sandwiches', 'Bananas only', 'Juice only', 'Milk'],
+            ans: 'Apples and sandwiches'
+          },
+          {
+            type: 'choice',
+            readingScene: 'amy_shop',
+            passage: 'Amy is at the snack shop. She likes juice and oranges, and she wants a hamburger.',
+            q: '3. What does Amy want at the shop?',
+            opts: ['A hamburger', 'Cake', 'Rice', 'Tea'],
+            ans: 'A hamburger'
+          }
         ];
       }
       if (num === 5) {
@@ -1248,9 +1422,9 @@
       }
       if (num === 6) {
         const pool = [
-          { type: 'text', mic: true, audio: 'What are these?', visual: 'bananas', mode: 'near', q: '請說出複數句型：', ans: 'bananas' },
-          { type: 'text', mic: true, audio: 'Do you want some juice?', visual: 'juice', q: '請用完整句型回答：', ans: 'yes' },
-          { type: 'text', mic: true, audio: 'Do you want some pizza?', visual: 'cake', q: '請用 cake 回答：', ans: 'cake' }
+          { type: 'text', mic: true, audio: 'What are these?', visual: 'bananas', mode: 'near', q: '請說出複數句型（例：They\'re bananas.）：', ans: 'bananas' },
+          { type: 'text', mic: true, audio: 'Do you want some juice?', visual: 'juice', q: '請用完整句型回答（例：Yes, I do.）：', ans: 'yes' },
+          { type: 'text', mic: true, audio: 'Do you want some pizza?', visual: 'cake', q: '請用 cake 回答（例：No, we want some cake.）：', ans: 'cake' }
         ];
         return shuffle(pool).slice(0, 3);
       }
@@ -1288,9 +1462,14 @@
       document.getElementById('stageScore').textContent = `分數：${stageScore}`;
       document.getElementById('stageFeedback').textContent = '';
 
-      const passageBox = document.getElementById('stagePassageBox');
-      if (item.passage) { passageBox.textContent = item.passage; passageBox.classList.remove('hidden'); }
-      else passageBox.classList.add('hidden');
+      const readingLayout = document.getElementById('stageReadingLayout');
+      if (item.passage) {
+        readingLayout.classList.remove('hidden');
+        document.getElementById('stageReadingArt').innerHTML = buildReadingSceneSVG(item.readingScene || 'tom_snack');
+        document.getElementById('stagePassageBox').textContent = item.passage;
+      } else {
+        readingLayout.classList.add('hidden');
+      }
 
       const visBox = document.getElementById('stageVisualBox');
       if (item.visual) { visBox.innerHTML = buildPromptSVG(item.visual, item.mode || 'single'); visBox.classList.remove('hidden'); }
@@ -1317,7 +1496,7 @@
           btn.onclick = () => {
             if (o === item.ans) { stageScore += 20; document.getElementById('stageFeedback').textContent = '✅ 答對了！+20 分'; }
             else document.getElementById('stageFeedback').textContent = `❌ 正確答案：${item.ans}`;
-            setTimeout(() => { stageIdx++; renderStageItem(); }, 900);
+            setTimeout(() => { stageIdx++; renderStageItem(); }, 950);
           };
           optBox.appendChild(btn);
         });
@@ -1394,8 +1573,8 @@
     // ==================== 關卡 10：跨平板同題種子對戰 ====================
     const PVP_BANK = [
       { q: 'What are these? (apples)', audio: 'What are these?', ans: "They're apples.", opts: ["They're apples.", "It's apples.", "It's apple."] },
-      { q: 'Do you like bananas?', audio: 'Do you like bananas?', ans: 'Yes, I do.', opts: ['Yes, I do.', 'Yes, I am.', 'No, I am not.'] },
-      { q: 'Do you want some pizza?', audio: 'Do you want some pizza?', ans: 'No, we want cake.', opts: ['No, we want cake.', 'Yes, we are.', "They're cake."] },
+      { q: 'Do you like bananas?', audio: 'Do you like bananas?', ans: 'Yes, I do.', opts: ['Yes, I do.', 'Yes, I am.', "No, I'm not."] },
+      { q: 'Do you want some pizza?', audio: 'Do you want some pizza?', ans: "No, we don't. We want some cake.", opts: ["No, we don't. We want some cake.", 'Yes, we are.', "They're cake."] },
       { q: 'Listen: "van"', audio: 'van', ans: 'van', opts: ['van', 'fan', 'vat'] },
       { q: 'Listen: "zip"', audio: 'zip', ans: 'zip', opts: ['zip', 'sip', 'zit'] },
       { q: 'Listen: "Zack"', audio: 'Zack', ans: 'Zack', opts: ['Zack', 'sack', 'sock'] }
