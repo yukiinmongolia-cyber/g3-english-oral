@@ -685,9 +685,12 @@
 
       try {
         const lobby = await gasGet({ action: 'pvpLobby', cls, no: seat });
-        if (lobby && lobby.ok && lobby.myExamDone) {
-          isPvpUnlocked = true;
-          saveOralRecord(true, true);
+if (lobby && lobby.ok) {
+  const scoreVal = Number(lobby.uScore ?? lobby.examScore ?? NaN);
+  const passedByScore = Number.isFinite(scoreVal) ? scoreVal >= PASS_SCORE : true;
+  if (lobby.myExamDone && passedByScore) {
+    isPvpUnlocked = true;
+    saveOralRecord(true, true);
         }
       } catch (err) {}
 
