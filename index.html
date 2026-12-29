@@ -1668,9 +1668,6 @@
       document.getElementById('pvpScoreBar').innerHTML = `我方：<b>${me.score}</b> 分 ｜ 對手：<b>${op.score}</b> 分 ${op.done ? '(已完成)' : '(作答中...)'}`;
     }
 
-    renderPadletBoard();
-  
-
     const PADLET_ART = {
       oral: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><rect x="18" y="14" width="84" height="62" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><circle cx="60" cy="40" r="14" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/><rect x="56" y="54" width="8" height="10" rx="2" fill="#7f1d1d"/><path d="M40 70 Q60 60 80 70" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/></svg>`,
       1: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto"><path d="M36 62 C32 42, 54 24, 88 20 C84 44, 72 68, 48 68 Z" fill="#facc15" stroke="#854d0e" stroke-width="3"/><path d="M44 58 C56 46, 70 34, 82 26" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/></svg>`,
@@ -1767,6 +1764,7 @@
         `;
       }).join('');
     }
+    renderPadletBoard();
 </script>
 </body>
 </html>
