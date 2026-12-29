@@ -622,6 +622,11 @@
 
     async function restoreGameProgressFromSheet(student) {
       gameScores = loadLocalGameScores(student);
+      const url = getGasUrl();
+      if (!url || location.protocol === 'file:') {
+        renderGameStats();
+        return;
+      }
       try {
         const res = await gasGet({ action: 'getGameProgress', cls: student.cls, no: student.seat });
         if (res && res.ok && res.scores) {
@@ -764,9 +769,10 @@
       const name = existing?.name || `${seat}號同學`;
 
       currentStudent = { cls, seat, name };
-      document.getElementById('badgeText').textContent = `${cls}班 ${seat}號`;
-      document.getElementById('studentBadge').classList.remove('hidden');
-      document.getElementById('coinBadge').classList.remove('hidden');
+      const badgeText = document.getElementById('badgeText');
+      if (badgeText) badgeText.textContent = `${cls}班 ${seat}號`;
+      document.getElementById('studentBadge')?.classList.remove('hidden');
+      document.getElementById('coinBadge')?.classList.remove('hidden');
 
       // 先清空前一位登入者的殘留狀態，避免切換帳號時延續
       isPvpUnlocked = false;
@@ -781,7 +787,9 @@
       await restoreGameProgressFromSheet(currentStudent);
 
       try {
-        const lobby = await gasGet({ action: 'pvpLobby', cls, no: seat });
+        const lobby = (location.protocol !== 'file:' && getGasUrl())
+          ? await gasGet({ action: 'pvpLobby', cls, no: seat })
+          : null;
         if (lobby && lobby.ok) {
           const scoreVal = Number(lobby.uScore ?? lobby.examScore ?? NaN);
           const passedByScore = Number.isFinite(scoreVal) ? scoreVal >= 60 : true;
@@ -797,8 +805,12 @@
         console.warn('pvpLobby check failed:', err);
       }
 
-      renderPadletBoard();
-      updateHubUI();
+      try {
+        renderPadletBoard();
+        updateHubUI();
+      } catch (err) {
+        console.warn('render hub warning:', err);
+      }
       showView('hubView');
       showToast(
         isPvpUnlocked
@@ -863,8 +875,10 @@
           card10.classList.remove('border-emerald-400', 'border-orange-200');
           btn10.className = 'game-launch-btn mt-4 w-full py-2 rounded-xl text-sm font-bold bg-slate-200 text-slate-500 cursor-not-allowed';
           btn10.textContent = '🔒 待口試過關解鎖';
-          unlockBadge.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold';
-          unlockBadge.textContent = '🔓 關卡 1–9 已開放 ｜ 🔒 關卡 10 待口試解鎖';
+          if (unlockBadge) {
+            unlockBadge.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold';
+            unlockBadge.textContent = '關卡 1–9 已開放';
+          }
         }
       }
     }
