@@ -690,7 +690,7 @@
     const passedByScore = Number.isFinite(scoreVal) ? scoreVal >= 60 : true;
     if (lobby.myExamDone && passedByScore) {
       isPvpUnlocked = true;
-      saveOralRecord(true, true);
+      saveOralRecord(true, true, Number.isFinite(scoreVal) ? scoreVal : null);
     }
   }
 } catch (err) {
@@ -999,24 +999,34 @@
       return Math.min(100, Math.round(raw * 10) / 10);
     }
 
-    function saveOralRecord(importedFlag = false, completedFlag = true) {
-      if (!currentStudent) return;
-      const records = getAllRecords();
-      const total = getCurrentOralTotal();
-      const idx = records.findIndex(r => String(r.cls) === String(currentStudent.cls) && Number(r.seat) === Number(currentStudent.seat));
-      const entry = {
-        cls: currentStudent.cls,
-        seat: currentStudent.seat,
-        name: currentStudent.name,
-        score: total,
-        completed: completedFlag || (idx >= 0 ? records[idx].completed : false),
-        imported: importedFlag || (idx >= 0 ? records[idx].imported : false),
-        time: new Date().toLocaleString('zh-TW'),
-        details: oralResults
-      };
-      if (idx >= 0) records[idx] = entry; else records.push(entry);
-      saveAllRecords(records);
-    }
+    function saveOralRecord(importedFlag = false, completedFlag = true, overrideScore = null) {
+  if (!currentStudent) return;
+  const records = getAllRecords();
+  const idx = records.findIndex(r => String(r.cls) === String(currentStudent.cls) && Number(r.seat) === Number(currentStudent.seat));
+  const prev = idx >= 0 ? records[idx] : null;
+
+  const computed = getCurrentOralTotal();
+  let total = computed;
+  if (overrideScore !== null && Number.isFinite(Number(overrideScore))) {
+    total = Math.max(Number(prev?.score) || 0, computed, Number(overrideScore));
+  } else if (prev && !oralResults.length) {
+    total = Number(prev.score) || 0;
+  }
+
+  const entry = {
+    cls: currentStudent.cls,
+    seat: currentStudent.seat,
+    name: prev?.name || currentStudent.name,
+    score: total,
+    completed: completedFlag || (prev ? prev.completed : false),
+    imported: importedFlag || (prev ? prev.imported : false),
+    fromSheetU: overrideScore !== null ? true : Boolean(prev?.fromSheetU),
+    time: prev?.time || new Date().toLocaleString('zh-TW'),
+    details: oralResults.length ? oralResults : (prev?.details || [])
+  };
+  if (idx >= 0) records[idx] = entry; else records.push(entry);
+  saveAllRecords(records);
+}
 
     function showOralSummary() {
       if (!currentStudent) return;
