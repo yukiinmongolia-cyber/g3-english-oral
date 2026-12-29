@@ -501,6 +501,7 @@
                 <th class="p-3 text-center">10 關總分</th>
                 <th class="p-3 text-center">U 欄狀態</th>
                 <th class="p-3">完成時間</th>
+                <th class="p-3 text-center">操作</th>
               </tr>
             </thead>
             <tbody id="teacherTableBody" class="divide-y divide-slate-100"></tbody>
@@ -897,8 +898,14 @@
       document.getElementById('studentBadge').classList.remove('hidden');
       document.getElementById('coinBadge').classList.remove('hidden');
 
+      // 先清空前一位登入者的殘留狀態，避免切換帳號時延續
+      isPvpUnlocked = false;
+      oralResults = [];
+      gameScores = {};
+      shopState = { coins: 0, basket: [], ninjaBest: 0 };
+
       isPvpUnlocked = !!(existing && (existing.completed || existing.imported));
-      oralResults = (existing && existing.details) ? existing.details : [];
+      oralResults = (existing && Array.isArray(existing.details)) ? existing.details : [];
 
       loadShopState(currentStudent);
       await restoreGameProgressFromSheet(currentStudent);
@@ -911,6 +918,9 @@
           if (lobby.myExamDone && passedByScore) {
             isPvpUnlocked = true;
             saveOralRecord(true, true, Number.isFinite(scoreVal) ? scoreVal : null);
+          } else if (!existing) {
+            isPvpUnlocked = false;
+            oralResults = [];
           }
         }
       } catch (err) {
@@ -1224,9 +1234,9 @@
       tbody.innerHTML = records.length
         ? records.map((r, idx) => {
             const gRec = allGames[`${r.cls}_${r.seat}`];
-            return `<tr onclick="inspectStudentDetail(${idx})" class="cursor-pointer hover:bg-sky-50 transition"><td class="p-3">${r.cls}</td><td class="p-3">${r.seat}</td><td class="p-3 font-bold text-sky-900 underline">${r.name}</td><td class="p-3 text-center font-bold">${r.score}</td><td class="p-3 text-center font-bold text-amber-900">${gRec ? gRec.total : 0}</td><td class="p-3 text-center">${r.imported ? '已匯入 U 欄' : '已完成'}</td><td class="p-3 text-xs text-slate-500">${r.time}</td></tr>`;
+            return `<tr onclick="inspectStudentDetail(${idx})" class="cursor-pointer hover:bg-sky-50 transition"><td class="p-3">${r.cls}</td><td class="p-3">${r.seat}</td><td class="p-3 font-bold text-sky-900 underline">${r.name}</td><td class="p-3 text-center font-bold">${r.score}</td><td class="p-3 text-center font-bold text-amber-900">${gRec ? gRec.total : 0}</td><td class="p-3 text-center">${r.imported ? '已匯入 U 欄' : '已完成'}</td><td class="p-3 text-xs text-slate-500">${r.time}</td><td class="p-3 text-center"><button onclick="event.stopPropagation(); deleteStudentRecord(${idx})" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold">刪除</button></td></tr>`;
           }).join('')
-        : '<tr><td colspan="7" class="p-4 text-center text-slate-400">尚無紀錄</td></tr>';
+        : '<tr><td colspan="8" class="p-4 text-center text-slate-400">尚無紀錄</td></tr>';
       const m = document.getElementById('teacherModal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
 
@@ -1241,6 +1251,38 @@
     }
     function closeTeacherModal() { const m = document.getElementById('teacherModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     function saveGasConfig() { localStorage.setItem(STORAGE_GAS_KEY, document.getElementById('gasUrlInput').value.trim()); localStorage.setItem(STORAGE_KEY_NAME, document.getElementById('bridgeKeyInput').value.trim()); showToast('已儲存 GAS 設定！', 'success'); }
+    function deleteStudentRecord(idx) {
+      const records = getAllRecords();
+      const target = records[idx];
+      if (!target) return;
+      if (!confirm(`確定要刪除 ${target.cls} 班 ${target.seat} 號的本機紀錄嗎？（含口試、10 關與商店資料）`)) return;
+
+      const key = `${target.cls}_${target.seat}`;
+      const nextRecords = records.filter((_, i) => i !== idx);
+      saveAllRecords(nextRecords);
+
+      const allGames = getAllGameProgress();
+      delete allGames[key];
+      saveAllGameProgress(allGames);
+
+      const allShop = getAllShopData();
+      delete allShop[key];
+      localStorage.setItem(STORAGE_SHOP_KEY, JSON.stringify(allShop));
+
+      if (currentStudent && String(currentStudent.cls) === String(target.cls) && Number(currentStudent.seat) === Number(target.seat)) {
+        isPvpUnlocked = false;
+        oralResults = [];
+        gameScores = {};
+        shopState = { coins: 0, basket: [], ninjaBest: 0 };
+        updateShopBadges();
+        updateHubUI();
+      }
+
+      document.getElementById('teacherDetailPanel').classList.add('hidden');
+      openTeacherModal();
+      showToast(`已刪除 ${target.cls} 班 ${target.seat} 號的本機紀錄`, 'success');
+    }
+
     function clearAllRecords() { localStorage.removeItem(STORAGE_RECORDS_KEY); localStorage.removeItem(STORAGE_GAMES_KEY); localStorage.removeItem(STORAGE_SHOP_KEY); isPvpUnlocked = false; gameScores = {}; shopState = { coins: 0, basket: [], ninjaBest: 0 }; openTeacherModal(); updateHubUI(); }
 
     // ==================== 10 大關卡引擎（強化文法＋圖文閱讀） ====================
