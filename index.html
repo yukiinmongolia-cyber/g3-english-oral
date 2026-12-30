@@ -882,21 +882,19 @@
       return await res.json();
     }
 
+    window.__loginSeq = 0;
+
     // 登入
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const cls = document.getElementById('inputClass').value.trim();
       const seat = Number(document.getElementById('inputSeat').value);
       if (!cls || !seat) return;
 
+      const loginSeq = ++window.__loginSeq;
       const records = getAllRecords();
       const existing = records.find(r => String(r.cls) === String(cls) && Number(r.seat) === seat);
       const name = existing?.name || `${seat}號同學`;
-
-      currentStudent = { cls, seat, name };
-      document.getElementById('badgeText').textContent = `${cls}班 ${seat}號`;
-      document.getElementById('studentBadge').classList.remove('hidden');
-      document.getElementById('coinBadge').classList.remove('hidden');
 
       // 先清空前一位登入者的殘留狀態，避免切換帳號時延續
       isPvpUnlocked = false;
@@ -904,16 +902,30 @@
       gameScores = {};
       shopState = { coins: 0, basket: [], ninjaBest: 0 };
 
+      currentStudent = { cls, seat, name };
+      document.getElementById('badgeText').textContent = `${cls}班 ${seat}號`;
+      document.getElementById('studentBadge').classList.remove('hidden');
+      document.getElementById('coinBadge').classList.remove('hidden');
+
       isPvpUnlocked = !!(existing && (existing.completed || existing.imported));
       oralResults = (existing && Array.isArray(existing.details)) ? existing.details : [];
 
+      // 1. 先用本機資料立刻渲染並切換到主畫面（0 等待）
       loadShopState(currentStudent);
-      await restoreGameProgressFromSheet(currentStudent);
+      gameScores = loadLocalGameScores(currentStudent);
+      renderGameCards();
+      updateHubUI();
+      showView('hubView');
+      showToast(`歡迎光臨 ${cls}班 ${seat}號！`, 'success');
 
-      try {
-        const lobby = await gasGet({ action: 'pvpLobby', cls, no: seat });
-        if (lobby && lobby.ok) {
-          const scoreVal = Number(lobby.uScore ?? lobby.examScore ?? NaN);
+      // 2. 背景同時（Parallel）抓雲端資料，抓完再自動更新畫面
+      Promise.allSettled([
+        restoreGameProgressFromSheet(currentStudent),
+        gasGet({ action: 'pvpLobby', cls, no: seat }).then((lobby) => {
+          if (loginSeq !== window.__loginSeq || !currentStudent) return;
+          if (!lobby || !lobby.ok) return;
+          const rawScore = lobby.uScore ?? lobby.examScore;
+          const scoreVal = (rawScore === '' || rawScore === null || rawScore === undefined) ? NaN : Number(rawScore);
           const passedByScore = Number.isFinite(scoreVal) ? scoreVal >= 60 : true;
           if (lobby.myExamDone && passedByScore) {
             isPvpUnlocked = true;
@@ -922,22 +934,12 @@
             isPvpUnlocked = false;
             oralResults = [];
           }
-        }
-      } catch (err) {
-        console.warn('pvpLobby check failed:', err);
-      }
-
-      renderGameCards();
-      updateHubUI();
-      showView('hubView');
-      showToast(
-        isPvpUnlocked
-          ? `歡迎光臨 ${cls}班 ${seat}號！關卡 1–10 已全部解鎖。`
-          : `歡迎光臨 ${cls}班 ${seat}號！玩關卡賺金幣買食物吧！`,
-        'success'
-      );
+        })
+      ]).then(() => {
+        if (loginSeq !== window.__loginSeq || !currentStudent) return;
+        updateHubUI(); // 雲端回來後更新總分、口試分數與關卡 10 鎖頭
+      });
     });
-
     function logoutStudent() {
       stopPvpPolling(); stopNinjaLoop();
       currentStudent = null; isPvpUnlocked = false; oralResults = []; gameScores = {};
